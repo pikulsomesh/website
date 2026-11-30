@@ -170,7 +170,7 @@ GLAMOUR graph representations, deep learning for fast-flow peptide synthesis and
 
 ## Research
 
-Google Scholar (Nov 2026): 726 citations, h-index 12.
+Google Scholar (Nov 2026): 728 citations, h-index 12.
 
 ### Peer-reviewed papers
 
@@ -192,6 +192,7 @@ Google Scholar (Nov 2026): 726 citations, h-index 12.
 
 ### Preprints
 
+- India Iceberg Index: Measuring AI Occupational Exposure Across 744 Districts. SSRN, 2026. https://doi.org/10.2139/ssrn.5943635
 - From Video to Digital Twin: An Exploratory Study of World Models and Gaussian Splatting on In-the-Wild Video. arXiv · cs.CV, 2026. https://arxiv.org/abs/2611.10013
 - Simulating Infant Senses with Age-Tuned Networks. arXiv · cs.LG, 2026. https://arxiv.org/abs/2610.25377
 - Unsupervised Machine Learning Leads to an Abiotic Picomolar Peptide Ligand. ChemRxiv, 2023.
