@@ -1579,6 +1579,7 @@ None of this is new. Interfaces before implementation, clear ownership and conti
 
 ## Writing on LinkedIn
 
+- 2026-12-14 · Models & inference: An atlas of open-weight models you can run on your own laptop. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7538080793982685184
 - 2026-11-04 · Physical AI: From one walkthrough video to a food bank digital twin. https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7523785482208673792
 - 2026-10-31 · Models & inference: Academic Matchmaker, part 2: matching on concepts, not words. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7522101124892549120
 - 2026-10-31 · Models & inference: Academic Matchmaker: who is working on what I care about?. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7522100212362940416

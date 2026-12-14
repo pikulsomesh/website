@@ -2,6 +2,22 @@
   {
     "series": null,
     "vol": null,
+    "title": "An atlas of open-weight models you can run on your own laptop",
+    "date": "2026-12-14",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7538080793982685184",
+    "excerpt": "Which small open-weight model can I actually run locally, and is it any good? I couldn't find a clear answer, so I built one: a free, monthly-updated map of 5,225 open models from Hugging Face and 16,965 quantized versions across 24 AI tasks…",
+    "tags": [
+      "ai",
+      "airesearch",
+      "artificialintelligence",
+      "benchmarks",
+      "computervision"
+    ],
+    "theme": "Models & inference"
+  },
+  {
+    "series": null,
+    "vol": null,
     "title": "From one walkthrough video to a food bank digital twin",
     "date": "2026-11-04",
     "url": "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7523785482208673792",
