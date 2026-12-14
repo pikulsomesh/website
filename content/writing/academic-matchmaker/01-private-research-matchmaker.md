@@ -6,6 +6,7 @@ date: 2026-10-28
 tags: [semantic search, in-browser AI, webgpu, transformers.js, openalex, retrieval]
 image: /assets/img/writing/academic-matchmaker/site.jpg
 image_alt: The Academic Matchmaker home page
+linkedin: https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7522100212362940416
 ---
 
 Finding a PhD or postdoc advisor works roughly the way it did twenty years ago. You open a university's faculty page, read through a few hundred names, open the ones that sound close, skim their recent papers, and repeat for the next university. Twenty universities in, you have a spreadsheet, a headache, and no idea whether the best fit for your work was at the twenty-first.

@@ -17,6 +17,7 @@ facts:
   - 48 bytes | Per person, per vector
   - $0 | Servers to run
 stack: [OpenAlex, ORCID, Python, GitHub Actions, Hugging Face datasets, React + Vite, Transformers.js, WebGPU, MiniLM-L6, Qwen2.5-0.5B]
+linkedin: https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7522100212362940416
 ---
 
 Choosing a PhD or postdoc advisor is one of the biggest decisions in an academic career, and it is still done by hand. Students read faculty pages one university at a time, guess at fit from paper titles, and cold-email people whose research moved on years ago.

@@ -6,6 +6,7 @@ date: 2026-10-28
 tags: [semantic search, embeddings, webgpu, binary quantization, tagging, evaluation]
 image: /assets/img/writing/academic-matchmaker/architecture.svg
 image_alt: Architecture of the Academic Matchmaker
+linkedin: https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7522101124892549120
 ---
 
 [Part 2](/writing/academic-matchmaker/storage-and-data-pipeline/) built an index small enough to ship to a browser. This part is about the search itself: turning a CV into a query, ranking against 48-byte vectors, and the point where semantic similarity alone stopped being good enough.
