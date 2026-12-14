@@ -1,7 +1,7 @@
 {
   "_comment": "Complete record reconciled against the CV (Aug 2025) and Google Scholar (Oct 2026). 'cites' = Google Scholar count; coFirst marks co-first authorship. Add new entries at the top of each list. 'latest' feeds the featured item at the top of the research page; keep it to the newest one or two.",
   "stats": {
-    "citations": "727",
+    "citations": "731",
     "hIndex": 12,
     "i10": 12,
     "asOf": "Dec 2026"
@@ -20,7 +20,7 @@
       "venue": "ACS Central Science",
       "title": "A Model Ensemble Approach Enables Data-Driven Property Prediction for Chemically Deconstructable Thermosets in the Low-Data Regime",
       "url": "https://doi.org/10.1021/acscentsci.3c00502",
-      "cites": 40,
+      "cites": 41,
       "coFirst": true
     },
     {
@@ -28,7 +28,7 @@
       "venue": "Machine Learning: Science and Technology",
       "title": "Chemistry-Informed Macromolecule Graph Representation for Similarity Computation, Unsupervised and Supervised Learning (GLAMOUR)",
       "url": "https://doi.org/10.1088/2632-2153/ac545e",
-      "cites": 87
+      "cites": 88
     },
     {
       "year": 2022,
@@ -42,7 +42,7 @@
       "venue": "Accounts of Materials Research",
       "title": "Learning Matter: Materials Design with Machine Learning and Atomistic Simulations",
       "url": "https://doi.org/10.1021/accountsmr.1c00238",
-      "cites": 136
+      "cites": 137
     },
     {
       "year": 2022,
@@ -56,7 +56,7 @@
       "venue": "Nature Chemistry",
       "title": "Deep Learning to Design Nuclear-Targeting Abiotic Miniproteins",
       "url": "https://doi.org/10.1038/s41557-021-00766-3",
-      "cites": 89,
+      "cites": 90,
       "coFirst": true
     },
     {
