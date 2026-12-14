@@ -19,6 +19,7 @@ facts:
   - $0.00 | AWS backend billed so far
   - ~$12/mo | To run on real sensors
 stack: [World model API, 3D Gaussian splatting, COLMAP, PyTorch, Blender, OpenUSD, AWS SAM + Lambda, Omniverse on EC2, three.js]
+linkedin: https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7523785482208673792
 ---
 
 Digital twins help warehouses plan, schedule and catch failures early, but most of them start from CAD drawings or laser scans. That puts them out of reach for the organizations that could use one and can least afford one, like a regional food bank running a warehouse-scale cold chain on a non-profit budget.

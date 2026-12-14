@@ -6,6 +6,7 @@ date: 2026-10-28
 tags: [digital twin, world models, openusd, research paper]
 image: /assets/img/writing/foodbank-spatial-twin/omniverse-forklift.jpg
 image_alt: The modeled facility rendered in Omniverse
+linkedin: https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7523785482208673792
 ---
 
 Four parts, four layers. This one puts them together, adds up the cost, and points to the paper that writes it all down properly.

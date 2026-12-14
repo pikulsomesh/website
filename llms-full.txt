@@ -1579,7 +1579,11 @@ None of this is new. Interfaces before implementation, clear ownership and conti
 
 ## Writing on LinkedIn
 
+- 2026-11-04 · Physical AI: From one walkthrough video to a food bank digital twin. https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7523785482208673792
+- 2026-10-31 · Models & inference: Academic Matchmaker, part 2: matching on concepts, not words. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7522101124892549120
+- 2026-10-31 · Models & inference: Academic Matchmaker: who is working on what I care about?. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7522100212362940416
 - 2026-10-22 · Physical AI: A digital twin of a three-star kitchen. https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7519170240069427200
+- 2026-10-20 · Models & inference: Simulating infant senses with age-tuned networks. https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7518151293538848768
 - 2026-10-18 · Models & inference: Baby Senses Lab: seeing, hearing and feeling like a baby. https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7517627841350590464
 - 2026-10-09 · Physical AI: An open history of digital twins. https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7514413206941937664
 - 2026-10-06 · Agents & software: LabTrends: on-device AI for scattered lab reports. https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7513335281089970176

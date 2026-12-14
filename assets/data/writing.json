@@ -2,6 +2,54 @@
   {
     "series": null,
     "vol": null,
+    "title": "From one walkthrough video to a food bank digital twin",
+    "date": "2026-11-04",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7523785482208673792",
+    "excerpt": "Can one walkthrough video become a working digital twin? I spent the last few weeks finding out, using a food bank warehouse as the test case. Food banks run on donations and volunteers and depend on cold storage holding temperature…",
+    "tags": [
+      "3dgs",
+      "aiforgood",
+      "aws",
+      "blender",
+      "cloudarchitecture"
+    ],
+    "theme": "Physical AI"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "Academic Matchmaker, part 2: matching on concepts, not words",
+    "date": "2026-10-31",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7522101124892549120",
+    "excerpt": "The first version of the matcher had a problem. It compared your resume to researchers' papers word by word, so generic resume words like \"strategy\" or \"management\" pulled in people who had nothing to do with your research. So the matching…",
+    "tags": [
+      "academicresearch",
+      "ai",
+      "machinelearning",
+      "openalex",
+      "phd"
+    ],
+    "theme": "Models & inference"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "Academic Matchmaker: who is working on what I care about?",
+    "date": "2026-10-31",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7522100212362940416",
+    "excerpt": "If you're applying for a PhD or a postdoc, or you're a student looking for a lab, you usually end up hopping between department pages, Google Scholar, lab websites and LinkedIn just to answer one question: who is actually working on what I…",
+    "tags": [
+      "academicresearch",
+      "gradschool",
+      "openalex",
+      "openscience",
+      "phd"
+    ],
+    "theme": "Models & inference"
+  },
+  {
+    "series": null,
+    "vol": null,
     "title": "A digital twin of a three-star kitchen",
     "date": "2026-10-22",
     "url": "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7519170240069427200",
@@ -14,6 +62,22 @@
       "openusd"
     ],
     "theme": "Physical AI"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "Simulating infant senses with age-tuned networks",
+    "date": "2026-10-20",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7518151293538848768",
+    "excerpt": "What a baby sees, hears, and feels changes drastically month by month. While these milestones have been studied for decades, the measurements live in different units, methods, and domains. This paper brings those measurements together into…",
+    "tags": [
+      "artificialintelligence",
+      "childdevelopment",
+      "cognitivescience",
+      "computationalcognition",
+      "computervision"
+    ],
+    "theme": "Models & inference"
   },
   {
     "series": null,

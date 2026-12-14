@@ -148,6 +148,11 @@ function guessTheme(post) {
   return 'AI & work';
 }
 
+// Store posts in the same canonical form as the rest of writing.json.
+const feedUrl = (url) => {
+  const m = decodeURIComponent(url).match(/(activity|share|ugcPost)[:-](\d{15,})/);
+  return m ? `https://www.linkedin.com/feed/update/urn%3Ali%3A${m[1]}%3A${m[2]}` : null;
+};
 const activityId = (url) => (decodeURIComponent(url).match(/(?:activity|share|ugcPost)[:-](\d{15,})/) || [])[1] || null;
 
 function excerpt(body) {
@@ -161,9 +166,11 @@ async function readPost(url) {
   if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
   const ld = [...res.text.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .map((m) => { try { return JSON.parse(m[1]); } catch { return null; } })
+    // Text posts carry articleBody; video posts (ugcPost) carry the post text as a VideoObject description.
+    .map((j) => (j && !j.articleBody && j['@type'] === 'VideoObject' && j.description ? { ...j, articleBody: j.description } : j))
     .find((j) => j && j.articleBody);
   if (!ld) throw new Error('no public post data (deleted, private or sign-in wall)');
-  const author = ld.author?.name || '';
+  const author = ld.author?.name || ld.creator?.name || '';
   if (!/mohapatra/i.test(author)) throw new Error(`post is by ${author || 'someone else'}`);
   const body = ld.articleBody.normalize('NFKC');
   const [first, ...restLines] = body.split('\n');
@@ -177,7 +184,7 @@ async function readPost(url) {
   return {
     series, vol, title,
     date: (ld.datePublished || '').slice(0, 10),
-    url: url.startsWith('https://www.linkedin.com/feed/update/') ? url : (ld.url || url),
+    url: feedUrl(url) || feedUrl(ld.url || '') || ld.url || url,
     excerpt: excerpt(restLines.join(' ')),
     tags,
   };
@@ -221,7 +228,7 @@ async function linkedin() {
 
   if (out.added.length) {
     posts.sort((a, b) => b.date.localeCompare(a.date));
-    write('writing.json', posts, 1);
+    write('writing.json', posts, 2);
     site.linkedin = today;
     changed = true;
   }
