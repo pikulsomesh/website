@@ -706,3 +706,55 @@ section { padding: clamp(64px, 10vw, 128px) 0; }
 .more-notes li { padding: 12px 0; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 2px; }
 .more-notes a { text-decoration: none; }
 .more-notes span { color: var(--ink-2); font-size: 15px; }
+
+/* ---------- Design pass (Dec 2026): layout and phone fixes ---------- */
+/* <figure> keeps the browser's 40px side margin, which pushed the headshot off the text edge. */
+.portrait { margin: 0; }
+/* The TEDx tile lost its dark backdrop to `.moment .yt` and showed a blank white card. */
+.moment .yt { background: radial-gradient(circle at 50% 40%, #2a1a12, #0b0c0e 70%); border-color: transparent; }
+
+/* Writing feed: paged, with a quieter list on phones. */
+.more-posts { margin: 24px auto 0; cursor: pointer; font: inherit; font-size: 15px; color: var(--ink); }
+.more-posts[hidden] { display: none; }
+#post-list + .more-posts:not([hidden]) { display: flex; }
+
+/* Tap-to-enlarge figures in long-form pages. */
+.zoom { display: block; cursor: zoom-in; }
+
+/* Tables that scroll sideways show a soft edge so readers know there is more. */
+.table-wrap {
+  background:
+    linear-gradient(to right, var(--bg-elev) 30%, transparent) left / 32px 100% no-repeat local,
+    linear-gradient(to left, var(--bg-elev) 30%, transparent) right / 32px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, .12), transparent) left / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, .12), transparent) right / 12px 100% no-repeat scroll,
+    var(--bg-elev);
+}
+
+@media (max-width: 860px) {
+  /* 44px is the comfortable thumb size for the header controls. */
+  .site-header .wrap { gap: 10px; }
+  .icon-btn, .ask-btn { width: 44px; height: 44px; }
+}
+
+@media (max-width: 640px) {
+  .post .tags { display: none; }
+  .post { padding: 18px 0; }
+  .post .meta { display: flex; flex-wrap: wrap; gap: 0 10px; }
+  .post .meta .s, .post .meta .sr { display: inline; }
+  /* Small text links in cards get a taller hit area without changing the look. */
+  .build-links a, .work .press, .crumbs a { display: inline-block; padding: 8px 0; }
+  .build-links { row-gap: 0; padding-top: 6px; }
+}
+
+@media (max-width: 520px) {
+  /* Four stacked photos were a full phone-length of scrolling: swipe them instead. */
+  .moments {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 8px; scroll-padding: 0 var(--gutter);
+    scrollbar-width: none;
+  }
+  .moments::-webkit-scrollbar { display: none; }
+  .moment { flex: 0 0 78%; scroll-snap-align: start; }
+  .moment img, .moment .yt, .moment iframe { aspect-ratio: 4/5; }
+}

@@ -179,12 +179,23 @@ function renderWritingPage(posts) {
       <li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="mono">${esc(fmtDate(p.date))}</span><b>${esc(p.title)}</b></a></li>`).join('');
   }
   let filter = 'all';
+  // A long feed reads as a wall on a phone: show a page of posts, then let the reader ask for more.
+  const PAGE_SIZE = 15;
+  let limit = PAGE_SIZE;
+  const more = document.createElement('button');
+  more.type = 'button';
+  more.className = 'btn more-posts';
+  list.after(more);
+  more.addEventListener('click', () => { limit += PAGE_SIZE * 2; draw(); });
   const draw = () => {
     const term = (q.value || '').trim().toLowerCase();
     const shown = posts.filter((p) => (filter === 'all' || p.theme === filter || p.series === filter) &&
       (!term || `${p.title} ${p.excerpt} ${p.tags.join(' ')}`.toLowerCase().includes(term)));
     $('#post-count').textContent = `${shown.length} of ${posts.length}${posts.length ? ` · latest ${fmtDate(posts[0].date)}` : ''}`;
-    list.innerHTML = shown.length ? shown.map((p) => `
+    const page = term ? shown : shown.slice(0, limit);
+    more.hidden = page.length >= shown.length;
+    more.textContent = `Show more (${shown.length - page.length} left)`;
+    list.innerHTML = shown.length ? page.map((p) => `
       <li class="post">
         <div class="meta">${postMeta(p)}</div>
         <div><h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
@@ -195,6 +206,7 @@ function renderWritingPage(posts) {
   $$('#series-filters .chip').forEach((chip) => chip.addEventListener('click', () => {
     $$('#series-filters .chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
     filter = chip.dataset.filter;
+    limit = PAGE_SIZE;
     draw();
   }));
   q.addEventListener('input', draw);
@@ -439,6 +451,19 @@ async function boot() {
   if (location.hash && document.fonts) document.fonts.ready.then(() => requestAnimationFrame(openFromHash));
   addEventListener('hashchange', openFromHash);
 }
+
+// Architecture diagrams are unreadable at phone width: let a tap open the full-size image.
+$$('.prose figure img, .article-hero img').forEach((img) => {
+  if (img.closest('a')) return;
+  const a = document.createElement('a');
+  a.href = img.getAttribute('src');
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.className = 'zoom';
+  a.setAttribute('aria-label', `Open full-size image: ${img.alt || 'figure'}`);
+  img.replaceWith(a);
+  a.append(img);
+});
 
 $('#year') && ($('#year').textContent = new Date().getFullYear());
 boot();
