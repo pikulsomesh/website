@@ -344,7 +344,7 @@ export function essaysHTML(w) {
   if (!live.length) return '';
   return `
     <section style="padding-top:0" id="essays"><div class="wrap">
-      <div class="section-head" style="margin-bottom:20px"><span class="eyebrow">Essays</span><span></span></div>
+      <div class="section-head" style="margin-bottom:20px"><h2 class="eyebrow">Essays</h2><span></span></div>
       <ul class="post-list">${live.map((e) => `
         <li class="post"><div class="meta"><span class="s">${esc(e.topic || 'Essay')}</span>${esc(fmtDate(e.date))}</div><div><h3><a href="/${esc(e.path)}">${esc(e.title)}</a></h3><p>${esc(e.description)}</p></div></li>`).join('')}
       </ul>
