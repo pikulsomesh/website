@@ -25,9 +25,8 @@
   <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/main.css">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for language models">
   <link rel="alternate" type="application/atom+xml" href="/writing/feed.xml" title="Build notes by Somesh Mohapatra">
@@ -67,12 +66,12 @@
 <p>I wanted that history in one place, with a public source for every claim, so it could be reused in courses, talks and reports. So I built <strong><a href="https://pikulsomesh.github.io/digital-twin-history/" target="_blank" rel="noopener">Digital Twin History</a></strong>, an open dataset and an interactive site built from it. Everything is MIT licensed.</p>
 <figure><img src="/assets/img/writing/essays/digital-twin-history.jpg" alt="The Digital Twin History home page" loading="lazy"><figcaption>The growth spiral: every milestone placed by year, with the spiral widening as more domains take up the idea.</figcaption></figure>
 <h2 id="seven-eras">Seven eras</h2>
-<div class="table-wrap"><table><thead><tr><th>Era</th><th>Years</th><th>In one line</th></tr></thead><tbody><tr><td class="first">Mirrors before the name</td><td>1880–1970</td><td>Time clocks, andon lights, simulators, the Kalman filter, Apollo 13</td></tr><tr><td class="first">The digital model</td><td>1971–1989</td><td>CAD, finite elements, PLCs, SCADA, computer-integrated manufacturing</td></tr><tr><td class="first">Connected models</td><td>1990–2001</td><td><em>Mirror Worlds</em>, MES, OPC, ISA-95, virtual cities</td></tr><tr><td class="first">The idea gets a name</td><td>2002–2013</td><td>The 2002 product-lifecycle model, NASA&#39;s &quot;digital twin&quot; in 2010, Industrie 4.0</td></tr><tr><td class="first">Industrial scale-up</td><td>2014–2019</td><td>Fleet twins, city twins, organ twins, sim-to-real robotics</td></tr><tr><td class="first">Definitions and standards</td><td>2020–2023</td><td>ISO 23247, ISO/IEC 30173, the National Academies report, Destination Earth</td></tr><tr><td class="first">AI-native twins and Physical AI</td><td>2024–now</td><td>Learned forecasting in operations, fast reality capture, twins as training grounds, world models, agents</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Era</th><th scope="col">Years</th><th scope="col">In one line</th></tr></thead><tbody><tr><td class="first">Mirrors before the name</td><td>1880–1970</td><td>Time clocks, andon lights, simulators, the Kalman filter, Apollo 13</td></tr><tr><td class="first">The digital model</td><td>1971–1989</td><td>CAD, finite elements, PLCs, SCADA, computer-integrated manufacturing</td></tr><tr><td class="first">Connected models</td><td>1990–2001</td><td><em>Mirror Worlds</em>, MES, OPC, ISA-95, virtual cities</td></tr><tr><td class="first">The idea gets a name</td><td>2002–2013</td><td>The 2002 product-lifecycle model, NASA&#39;s &quot;digital twin&quot; in 2010, Industrie 4.0</td></tr><tr><td class="first">Industrial scale-up</td><td>2014–2019</td><td>Fleet twins, city twins, organ twins, sim-to-real robotics</td></tr><tr><td class="first">Definitions and standards</td><td>2020–2023</td><td>ISO 23247, ISO/IEC 30173, the National Academies report, Destination Earth</td></tr><tr><td class="first">AI-native twins and Physical AI</td><td>2024–now</td><td>Learned forecasting in operations, fast reality capture, twins as training grounds, world models, agents</td></tr></tbody></table></div>
 <p>The pattern across the eras is that the 3D view was never the point. Each era added a new answer to &quot;what can we know about the machine?&quot;: from &quot;someone has to walk over and look&quot;, to &quot;which alarm fired&quot;, to &quot;which machine is drifting toward failure&quot;, to &quot;what happens if we change the layout&quot;. The current era adds &quot;which policy is most robust before we try it&quot;. That is where Physical AI comes in: twins have become the place where machines learn.</p>
 <h2 id="built-as-data-first">Built as data first</h2>
 <p>The site is the second thing in the repository. The first is a structured dataset: milestones, eras, domains, definitions and the narrative for the 3D factory, all as JSON and Markdown. Every milestone has a year, an era, one or more domains, a kind of change (precursor, enabling technology, concept, standard, deployment or research), a significance level and at least one source.</p>
 <p>A validator runs before every build and fails it if any milestone is malformed or uncited:</p>
-<pre data-lang="js"><code>// Excerpt from scripts/validate-content.mjs
+<pre tabindex="0" data-lang="js"><code>// Excerpt from scripts/validate-content.mjs
 if (!Array.isArray(m.sources) || !m.sources.length) errors.push(`${where}: needs at least one source`);
 else m.sources.forEach((s) =&gt; {
   if (!s.title) errors.push(`${where}: source missing title`);
@@ -82,7 +81,7 @@ if (era &amp;&amp; (m.year &lt; era.range[0] || m.year &gt; era.range[1])) error
 <p>That one rule, no source and no merge, is what makes the dataset safe to reuse. It also makes contributing simple: edit <code>content/timeline.json</code>, cite a public source, and run the validator.</p>
 <h2 id="three-ways-in">Three ways in</h2>
 <p><strong>The growth spiral.</strong> Every milestone is a sphere placed by year. The spiral widens as more domains take up the idea, so you can see the field spread from manufacturing and aerospace to energy, cities, health and Earth systems. Time is compressed before 1960 and stretched after 2000, where most of the activity is:</p>
-<pre data-lang="js"><code>// Time is compressed before 1960 and stretched after 2000, where most activity is.
+<pre tabindex="0" data-lang="js"><code>// Time is compressed before 1960 and stretched after 2000, where most activity is.
 export function yearToY(year) {
   if (year &lt; 1960) return (year - 1880) * 0.06;
   if (year &lt; 2000) return 4.8 + (year - 1960) * 0.2;
@@ -90,7 +89,7 @@ export function yearToY(year) {
 }</code></pre>
 <p><strong>The factory through time.</strong> A walkable 3D production line shown in six eras: lights on the floor, the control room, the connected plant, sensors and dashboards, the live digital twin, and Physical AI. Click any machine to see what people could know about it in that era. The machine values are simulated and labeled as illustrative.</p>
 <p><strong>Growth in research.</strong> Yearly counts of papers with &quot;digital twin&quot; in the title come from OpenAlex at build time. The fetch never fails the build. If the API is unreachable, the page says so instead:</p>
-<pre data-lang="js"><code>// Simplified from scripts/fetch-publication-counts.mjs
+<pre tabindex="0" data-lang="js"><code>// Simplified from scripts/fetch-publication-counts.mjs
 const url = &#39;https://api.openalex.org/works?filter=title.search:%22digital%20twin%22&amp;group_by=publication_year&amp;per_page=200&#39;;
 try {
   const res = await fetch(url);

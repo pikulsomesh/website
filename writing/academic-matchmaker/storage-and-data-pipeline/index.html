@@ -25,9 +25,8 @@
   <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../../assets/css/main.css">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for language models">
   <link rel="alternate" type="application/atom+xml" href="/writing/feed.xml" title="Build notes by Somesh Mohapatra">
@@ -67,7 +66,7 @@
 <h2 id="ingesting-under-a-request-budget">Ingesting under a request budget</h2>
 <p>The source is OpenAlex, which is free and open but meters requests. Without a key the daily budget is about 1,000 list calls. With a free key it is about 10,000. A naive pipeline asks for each researcher&#39;s recent papers one person at a time, which is hundreds of thousands of calls.</p>
 <p>The first fix was to batch. OpenAlex filters accept up to 100 values joined with <code>|</code>, so one request can ask for the recent papers of 25 authors at once, newest first, and stop paging once everyone has enough:</p>
-<pre data-lang="python"><code>for batch in chunks(todo, batch_size):          # 25 authors per request
+<pre tabindex="0" data-lang="python"><code>for batch in chunks(todo, batch_size):          # 25 authors per request
     params = {
         &quot;filter&quot;: f&quot;author.id:{&#39;|&#39;.join(batch)},from_publication_date:{since},to_publication_date:{today_iso()}&quot;,
         &quot;sort&quot;: &quot;publication_date:desc&quot;,
@@ -87,7 +86,7 @@
 <p>For each university, the pipeline takes OpenAlex authors whose last known institution is that university, with at least 20 works, 500 citations, an h-index of 10 and a paper in the last three years, most cited first, up to 1,000 per university. Research areas come from OpenAlex topics. Titles and roles come from faculty pages, then from ORCID employment history. Emails come from faculty pages, then ORCID-linked pages, then the affiliation strings on the person&#39;s own papers. An email is kept only when it matches both the person&#39;s name and the university&#39;s domain.</p>
 <h2 id="storage-from-500-bytes-a-row-to-100">Storage: from 500 bytes a row to 100</h2>
 <p>The first version published one JSON object per person. At 181,568 people that is far too much to download up front, so search rows went to a compact format: field names once, values as arrays, repeated strings as indexes into shared tables, and common URL prefixes stored once.</p>
-<pre data-lang="json"><code>{
+<pre tabindex="0" data-lang="json"><code>{
   &quot;format&quot;: &quot;compact-v1&quot;,
   &quot;fields&quot;: [&quot;id&quot;, &quot;name&quot;, &quot;title&quot;, &quot;institution_id&quot;, &quot;primary_domain&quot;, &quot;domains&quot;, &quot;citation_count&quot;, &quot;email&quot;, &quot;profile_url&quot;],
   &quot;institutions&quot;: [&quot;I63966007&quot;, &quot;I40120149&quot;],
@@ -98,15 +97,15 @@
 <p>Trailing nulls are dropped, and the decoder in the browser rebuilds full objects. The result is about 100 bytes a person instead of about 500. Full records, with publications and contact details, stay in per-university files that load only when someone opens a profile.</p>
 <h2 id="vectors-from-1-536-bytes-to-48">Vectors: from 1,536 bytes to 48</h2>
 <p>Each researcher has a 384-dimension embedding. Here is what that costs at 181,568 people:</p>
-<div class="table-wrap"><table><thead><tr><th>Storage</th><th>Bytes per person</th><th>Whole index</th></tr></thead><tbody><tr><td class="first">float32</td><td>1,536</td><td>about 279 MB</td></tr><tr><td class="first">int8</td><td>384</td><td>about 70 MB</td></tr><tr><td class="first">1 bit per dimension</td><td>48</td><td>about 8.7 MB</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Storage</th><th scope="col">Bytes per person</th><th scope="col">Whole index</th></tr></thead><tbody><tr><td class="first">float32</td><td>1,536</td><td>about 279 MB</td></tr><tr><td class="first">int8</td><td>384</td><td>about 70 MB</td></tr><tr><td class="first">1 bit per dimension</td><td>48</td><td>about 8.7 MB</td></tr></tbody></table></div>
 <p>The int8 version was the first step: scale, round, and keep a per-row norm. The bigger step was to keep only the <strong>sign</strong> of each dimension. A positive value becomes a 1 and a negative one a 0, packed eight to a byte:</p>
-<pre data-lang="python"><code>def pack_bits(q):
+<pre tabindex="0" data-lang="python"><code>def pack_bits(q):
     &quot;&quot;&quot;Sign bits of int8 vectors, packed 8 per byte: dimension i is byte i // 8, mask 0x80 &gt;&gt; (i % 8).&quot;&quot;&quot;
     return np.packbits(q &gt; 0, axis=1)</code></pre>
 <p>Throwing away 31 of every 32 bits sounds reckless. It works because the query is not quantized. The browser keeps the full-precision query vector and scores it against each sign vector, and for a unit query that dot product is, on average, a fixed fraction (the square root of 2/π) of the true cosine. Dividing by that constant puts bit scores back on the same 0 to 1 scale as the full vectors. Part 3 shows how the browser scores 48 bytes with 48 lookups.</p>
 <h2 id="clustering-download-a-few-percent-of-the-index">Clustering: download a few percent of the index</h2>
 <p>8.7 MB is small for a database and large for a first page load. So the build also clusters the vectors, an inverted-file (IVF) index. It runs plain k-means on the unit vectors, with k set to the square root of the number of people, which gives <strong>426 clusters</strong>. Then it writes one centroid file and one file per cluster:</p>
-<pre data-lang="python"><code>k = k or max(1, min(n, round(math.sqrt(n))))
+<pre tabindex="0" data-lang="python"><code>k = k or max(1, min(n, round(math.sqrt(n))))
 unit = q.astype(np.float32) / SCALE
 unit /= np.maximum(np.linalg.norm(unit, axis=1, keepdims=True), 1e-9)
 centroids = kmeans(unit, k)

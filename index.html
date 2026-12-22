@@ -23,9 +23,8 @@
   <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for language models">
   <!-- build:jsonld -->
@@ -61,17 +60,17 @@
             <h1>I build the AI that runs <em>physical</em> industry.</h1>
             <p class="hero-sub">At Caterpillar, our AI, data science and product teams put digital twins and agentic AI to work across global manufacturing. Before that: an MIT machine-learning PhD, a startup I co-founded, and strategy work in mining. I still write code.</p>
             <div class="ask-hero">
-              <button data-ask aria-label="Ask about Somesh">
+              <button data-ask aria-label="Ask anything about my work">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/></svg>
-                <span class="typed">Ask anything about my work…</span>
-                <kbd class="kbd">/</kbd>
+                <span class="typed" aria-hidden="true">Ask anything about my work…</span>
+                <kbd class="kbd" aria-hidden="true">/</kbd>
               </button>
               <p class="ask-hint">Answers are retrieved from this site, not generated: a small embedding model runs in your browser, and nothing you type leaves your device.</p>
             </div>
           </div>
           <aside class="hero-side">
             <figure class="portrait">
-              <img src="assets/img/headshot.jpg" alt="Portrait of Somesh Mohapatra" width="800" height="1000" fetchpriority="high" onerror="this.remove()">
+              <img src="assets/img/headshot-640.jpg" alt="Portrait of Somesh Mohapatra" width="640" height="640" fetchpriority="high" onerror="this.remove()">
               <span class="monogram" aria-hidden="true">SM</span>
               <figcaption>MIT PhD · MIT Sloan MBA · IIT Roorkee Gold Medal</figcaption>
             </figure>
@@ -93,9 +92,9 @@
     <section id="thesis" style="padding-top:0">
       <div class="wrap">
         <div class="thesis reveal">
-          <article><span class="n">01 / Scientist</span><h3>Rigor first</h3><p>An MIT PhD designing molecules with graph neural networks, published in Nature Chemistry and ACS Central Science. I still read the paper before I buy the platform.</p></article>
-          <article><span class="n">02 / Builder</span><h3>Hands on the keyboard</h3><p>I prototype the digital twin assistant, the RAG pipeline and, yes, this site's in-browser model. Credibility with engineers is earned in code reviews.</p></article>
-          <article><span class="n">03 / Operator</span><h3>Value at scale</h3><p>Founder with a P&amp;L, chief of staff in a $15B segment, and now an AI leader accountable for outcomes across 150+ facilities.</p></article>
+          <article><span class="n">01 / Scientist</span><h2>Rigor first</h2><p>An MIT PhD designing molecules with graph neural networks, published in Nature Chemistry and ACS Central Science. I still read the paper before I buy the platform.</p></article>
+          <article><span class="n">02 / Builder</span><h2>Hands on the keyboard</h2><p>I prototype the digital twin assistant, the RAG pipeline and, yes, this site's in-browser model. Credibility with engineers is earned in code reviews.</p></article>
+          <article><span class="n">03 / Operator</span><h2>Value at scale</h2><p>Founder with a P&amp;L, chief of staff in a $15B segment, and now an AI leader accountable for outcomes across 150+ facilities.</p></article>
         </div>
       </div>
     </section>

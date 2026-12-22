@@ -183,17 +183,23 @@ function hrefFor(url) {
 
 function draw() {
   const { list, suggest } = els;
-  suggest.hidden = results.length > 0 || !!els.input.value.trim();
+  const q = els.input.value.trim();
+  suggest.hidden = results.length > 0 || !!q;
+  els.input.setAttribute('aria-expanded', String(results.length > 0));
+  if (results.length) els.input.setAttribute('aria-activedescendant', `ask-opt-${active}`);
+  else els.input.removeAttribute('aria-activedescendant');
+  const count = !q ? '' : results.length ? `${results.length} result${results.length === 1 ? '' : 's'}` : 'No close match';
+  if (els.count.textContent !== count) els.count.textContent = count;
   if (!results.length) {
-    list.innerHTML = els.input.value.trim()
-      ? '<li class="empty" style="padding:14px">No close match. Try “digital twins”, “research” or “leadership”.</li>'
+    list.innerHTML = q
+      ? '<li class="empty" role="option" aria-disabled="true" aria-selected="false" style="padding:14px">No close match. Try “digital twins”, “research” or “leadership”.</li>'
       : '';
     return;
   }
   const showScore = semantic && index.hasVectors;
   list.innerHTML = results.map((r, i) => {
     const ext = /^https?:/.test(r.e.url);
-    return `<li role="option" aria-selected="${i === active}"><a href="${esc(hrefFor(r.e.url))}" ${ext ? 'target="_blank" rel="noopener"' : ''} aria-selected="${i === active}" data-i="${i}">
+    return `<li role="none"><a role="option" id="ask-opt-${i}" tabindex="-1" href="${esc(hrefFor(r.e.url))}" ${ext ? 'target="_blank" rel="noopener"' : ''} aria-selected="${i === active}" data-i="${i}">
       <span class="t">${esc(r.e.title)}</span>
       <span class="k">${esc(r.e.kind)}${showScore ? ` · <span class="score">${(r.score * 100).toFixed(0)}</span>` : ''}</span>
       <span class="d">${esc(r.e.text)}</span></a></li>`;
@@ -214,13 +220,14 @@ function buildDialog() {
   d.setAttribute('aria-label', 'Ask about Somesh');
   d.innerHTML = `
     <div class="ask-top">${ICON_SEARCH}
-      <input type="text" enterkeyhint="search" placeholder="Ask about Somesh…" aria-label="Ask about Somesh" autocomplete="off" spellcheck="false">
-      <button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <input type="text" enterkeyhint="search" placeholder="Ask about Somesh…" aria-label="Ask about Somesh" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="ask-results" aria-expanded="false">
+      <button class="icon-btn" data-close aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="ask-status" data-state="idle" aria-live="polite"><span class="dot"></span><span class="txt">Keyword search ready</span><span class="bar" hidden><i></i></span></div>
-    <ul class="ask-results" role="listbox"></ul>
+    <ul class="ask-results" id="ask-results" role="listbox" aria-label="Results"></ul>
+    <p class="visually-hidden" aria-live="polite" data-count></p>
     <div class="ask-suggest">${SUGGESTIONS.map((s) => `<button class="chip" type="button">${esc(s)}</button>`).join('')}</div>
-    <div class="ask-foot"><span>Runs entirely in your browser · MiniLM-L6 via ONNX</span><span class="keys"><kbd class="kbd">↑↓</kbd> move <kbd class="kbd">↵</kbd> open <kbd class="kbd">esc</kbd> close</span></div>`;
+    <div class="ask-foot"><span>Runs entirely in your browser · MiniLM-L6 via ONNX</span><span class="keys" aria-hidden="true"><kbd class="kbd">↑↓</kbd> move <kbd class="kbd">↵</kbd> open <kbd class="kbd">esc</kbd> close</span></div>`;
   document.body.appendChild(d);
   els = {
     dialog: d,
@@ -230,6 +237,7 @@ function buildDialog() {
     status: d.querySelector('.ask-status'),
     statusText: d.querySelector('.ask-status .txt'),
     bar: d.querySelector('.ask-status .bar i'),
+    count: d.querySelector('[data-count]'),
   };
 
   let timer;
@@ -305,6 +313,13 @@ export function init(opts = {}) {
     }
   });
   // Warm the small index in the background; the model waits for intent.
-  (window.requestIdleCallback || setTimeout)(() => loadIndex().catch(() => {}));
+  // The search index is ~1 MB, so fetch it only when someone shows intent to search
+  // (hover, touch or focus on an Ask button); opening the palette loads it anyway.
+  const warm = (e) => {
+    if (!e.target.closest?.('[data-ask]')) return;
+    ['pointerover', 'focusin', 'touchstart'].forEach((t) => document.removeEventListener(t, warm));
+    loadIndex().catch(() => {});
+  };
+  ['pointerover', 'focusin', 'touchstart'].forEach((t) => document.addEventListener(t, warm, { passive: true }));
   typePlaceholders();
 }

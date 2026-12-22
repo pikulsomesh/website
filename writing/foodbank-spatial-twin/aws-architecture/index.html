@@ -25,9 +25,8 @@
   <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../../assets/css/main.css">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for language models">
   <link rel="alternate" type="application/atom+xml" href="/writing/feed.xml" title="Build notes by Somesh Mohapatra">
@@ -67,10 +66,10 @@
 <figure><img src="/assets/img/writing/foodbank-spatial-twin/aws-architecture.jpg" alt="Reference architecture of the twin on AWS" loading="lazy"><figcaption>Solid boxes are deployed today, with simulated data. Dashed boxes are the real-sensor path, designed and priced but not installed.</figcaption></figure>
 <h2 id="the-backend-is-three-resources">The backend is three resources</h2>
 <p>The whole backend is one AWS SAM template:</p>
-<div class="table-wrap"><table><thead><tr><th>Resource</th><th>What it does</th></tr></thead><tbody><tr><td class="first">S3 bucket</td><td>Holds the twin&#39;s published assets and a copy of the site</td></tr><tr><td class="first">HTTP API</td><td><code>GET /telemetry</code>, <code>GET /operations</code>, <code>GET /health</code>, throttled to 5 requests a second</td></tr><tr><td class="first">Lambda (Python, arm64, 128 MB)</td><td>Computes the current state of the building from the clock. Stateless, so there is no database</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Resource</th><th scope="col">What it does</th></tr></thead><tbody><tr><td class="first">S3 bucket</td><td>Holds the twin&#39;s published assets and a copy of the site</td></tr><tr><td class="first">HTTP API</td><td><code>GET /telemetry</code>, <code>GET /operations</code>, <code>GET /health</code>, throttled to 5 requests a second</td></tr><tr><td class="first">Lambda (Python, arm64, 128 MB)</td><td>Computes the current state of the building from the clock. Stateless, so there is no database</td></tr></tbody></table></div>
 <p><code>/telemetry</code> returns freezer, cooler and dry-storage temperature, humidity, door state and alarms, plus a forklift looping through the building. <code>/operations</code> returns inventory, flows, docks and the kitchen. Every position is in metres in the same frame as the OpenUSD scene, so a viewer can pin a badge to a cold room without a lookup table. Every payload says <code>simulated: true</code>.</p>
 <p>Each cost decision is written into the template, next to the setting it controls:</p>
-<pre data-lang="yaml"><code>Parameters:
+<pre tabindex="0" data-lang="yaml"><code>Parameters:
   ThrottleRate:
     Type: Number
     Default: 5
@@ -87,7 +86,7 @@ Globals:
     MemorySize: 128             # minimum; the handler does a few microseconds of arithmetic
     Timeout: 3                  # fail fast, never bill a runaway invocation</code></pre>
 <p>No NAT gateway, no VPC, no provisioned capacity and no database means nothing bills while nobody is looking.</p>
-<pre data-lang="bash"><code>scripts/deploy.sh   # sam build + deploy, syncs the site to S3, prints the URLs</code></pre>
+<pre tabindex="0" data-lang="bash"><code>scripts/deploy.sh   # sam build + deploy, syncs the site to S3, prints the URLs</code></pre>
 <p>Measured after deployment: 1,000 sequential calls all succeeded, with a 67 ms median round trip. Cost Explorer showed $0.00 for the month, inside the free tier. Past the free tier, a viewer polling every five seconds around the clock is roughly 60 cents a month.</p>
 <h2 id="the-contract-is-the-product">The contract is the product</h2>
 <p>The simulator is deliberately thin. What matters is the JSON contract, because a real feed replaces the simulator without touching any renderer. The real-floor path is designed and priced: LoRaWAN and Bluetooth sensors into AWS IoT Core, a Lambda to normalize, DynamoDB for state. For one facility that is about $2,700 of hardware once and about $12 a month to run.</p>
@@ -99,8 +98,8 @@ Globals:
 <p>A twin that connects to a facility is also a path into it, so the real-floor design treats the plant network the way industrial sites do. It follows the Purdue model&#39;s zones and conduits. Sensors and gateways sit on the floor. A small OT DMZ passes only outbound TLS, with no inbound ports. Every device has its own key or certificate. The cloud side ingests readings and sends no commands, so the twin is read-only. Existing refrigeration and dock controls stay in charge of their own alarms, and the only designed path back toward the floor is a signed, human-approved firmware update. The diagrams draw these trust boundaries as red dashed lines.</p>
 <h2 id="omniverse-on-a-gpu-that-cannot-outlive-the-job">Omniverse on a GPU that cannot outlive the job</h2>
 <p>Omniverse needs a GPU, and a GPU left running is the classic cloud bill surprise. So the render runs on a single EC2 instance launched for one job: no SSH key, no IAM role, inputs and outputs through presigned S3 URLs, a hard shutdown timer, and shutdown set to terminate. Two lines do most of the work. The user-data script starts with a hard cap, and the launch request says that a shutdown means termination, not a stopped instance that keeps its disk:</p>
-<pre data-lang="bash"><code>shutdown -h +{max_minutes}            # first line of user data: the instance cannot outlive the job</code></pre>
-<pre data-lang="python"><code>InstanceInitiatedShutdownBehavior=&quot;terminate&quot;,</code></pre>
+<pre tabindex="0" data-lang="bash"><code>shutdown -h +{max_minutes}            # first line of user data: the instance cannot outlive the job</code></pre>
+<pre tabindex="0" data-lang="python"><code>InstanceInitiatedShutdownBehavior=&quot;terminate&quot;,</code></pre>
 <p>It took seven runs because of these, in the order I hit them:</p>
 <ol><li><strong>Driver too new.</strong> The current Deep Learning AMI&#39;s driver crashed Isaac Sim 5.1 a second after start, even on an empty scene. Plain Ubuntu with the 580 server driver worked.</li><li><strong>Test with a cube first.</strong> A one-cube stage separates &quot;the GPU stack is broken&quot; from &quot;my scene is broken&quot;. It took four runs to learn the scene was never the problem.</li><li><strong>New accounts have zero GPU quota.</strong> Ask on day one. Approval took about an hour, plus 30 minutes to apply.</li><li><strong>Budget 12 minutes to the first frame.</strong> Boot, a 4.5-minute container pull, and a 5-minute shader cache build. Render everything in one session.</li><li><strong>Have a fallback instance type.</strong> On the last run there was no g6.xlarge capacity in the region. A g5.xlarge ran the same setup unchanged.</li><li><strong>Splats rendered blank.</strong> Omniverse rendered the Blender building in RTX, but drew the splat captures as a grey frame. The browser shows the splats instead.</li></ol>
 <figure><img src="/assets/img/writing/foodbank-spatial-twin/omniverse-forklift.jpg" alt="The modeled facility rendered in Omniverse RTX on an AWS GPU" loading="lazy"><figcaption>The Blender facility rendered in Omniverse RTX on an EC2 GPU, with the forklift on its route.</figcaption></figure>

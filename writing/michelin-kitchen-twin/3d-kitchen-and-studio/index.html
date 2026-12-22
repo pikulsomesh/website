@@ -25,9 +25,8 @@
   <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../../assets/css/main.css">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for language models">
   <link rel="alternate" type="application/atom+xml" href="/writing/feed.xml" title="Build notes by Somesh Mohapatra">
@@ -71,14 +70,14 @@
 <p>The scene uses the data&#39;s ids directly. A machine is <code>EQ-*</code>, a station is <code>WC-*</code>, an ingredient is <code>RM-*</code> or <code>INT-*</code>. The simulation, the dashboard and the 3D view never need a mapping table to agree on what they are talking about.</p>
 <h2 id="the-simulation-owns-the-clock">The simulation owns the clock</h2>
 <p>The 3D view does not animate anything on its own. The simulation owns time, and the scene mirrors its state:</p>
-<pre data-lang="js"><code>const twin = await createKitchenScene(el, { quality: &#39;auto&#39; });
+<pre tabindex="0" data-lang="js"><code>const twin = await createKitchenScene(el, { quality: &#39;auto&#39; });
 const binding = bindSim(twin, sim);                 // src/sim drives it; the sim owns the clock
 twin.onFrame((dt) =&gt; { sim.tick(dt); binding.update(dt); });</code></pre>
 <p>The binding syncs a few times a second. Cooks walk to the station the simulation says they are at, along an A* path on a navigation grid. Machines show what the event log says: preheating, busy, idle or faulted, with flames, steam and LEDs to match. Plates appear when a step finishes, ride with the runner to the table, and disappear when the course is eaten. Stock containers empty as ingredients are drawn. Seeking backward replays the simulation from the start with the same seed, so the scene can jump to any second and be right.</p>
 <p>Because every plate is tied to its ticket, you can click one and see its genealogy: which cook made each component, on which machine, and when.</p>
 <h2 id="quality-tiers-measured-not-assumed">Quality tiers, measured not assumed</h2>
 <p>Realism costs frame time, so the scene has four tiers:</p>
-<div class="table-wrap"><table><thead><tr><th>Tier</th><th>What it does</th></tr></thead><tbody><tr><td class="first">Low</td><td>1× pixels, no MSAA, 2K shadows. The default on phones and software GPUs</td></tr><tr><td class="first">Medium</td><td>Up to 1.5× pixels, MSAA, bloom, 2K shadows</td></tr><tr><td class="first">High</td><td>Up to 2× pixels, ground-truth ambient occlusion, 4K shadows</td></tr><tr><td class="first">Pro Max</td><td>For stills. While the camera rests, jittered frames accumulate into a supersampled image with soft shadows and depth of field</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Tier</th><th scope="col">What it does</th></tr></thead><tbody><tr><td class="first">Low</td><td>1× pixels, no MSAA, 2K shadows. The default on phones and software GPUs</td></tr><tr><td class="first">Medium</td><td>Up to 1.5× pixels, MSAA, bloom, 2K shadows</td></tr><tr><td class="first">High</td><td>Up to 2× pixels, ground-truth ambient occlusion, 4K shadows</td></tr><tr><td class="first">Pro Max</td><td>For stills. While the camera rests, jittered frames accumulate into a supersampled image with soft shadows and depth of field</td></tr></tbody></table></div>
 <p>Auto mode picks a tier from what the browser reports and steps down one level if frames stay under about 28 fps. Stainless steel reflects the kitchen itself, from a reflection probe captured after the scene is built.</p>
 <p>Performance is measured, not assumed. A script serves the production build, opens it at each tier in a laptop and a phone viewport, orbits the camera while service plays at 30×, and records time to first frame and frames per second. Run on a GPU-less cloud machine, it gives a worst-case floor. Run on real hardware, it checks the targets.</p>
 <h2 id="the-studio-redesign-the-restaurant-re-run-the-night">The Studio: redesign the restaurant, re-run the night</h2>
@@ -88,7 +87,7 @@ twin.onFrame((dt) =&gt; { sim.tick(dt); binding.update(dt); });</code></pre>
 <h2 id="openusd-out-for-omniverse-and-isaac-sim">OpenUSD out, for Omniverse and Isaac Sim</h2>
 <p>The browser is the delivery surface, but the model has the same shape as an industrial twin, so it exports to OpenUSD from the page. The stage is laid out the way a factory asset would be: materials, the building, one transform per machine with <code>twin:*</code> metadata and a simple collider, the work centers with cook positions, the brigade, and a physics scene. Isaac Sim could drop a robot arm at a station.</p>
 <p>Each machine becomes a USD component that carries its master data, written straight from the scene:</p>
-<pre data-lang="js"><code>// Equipment: one component per machine, carrying its master data.
+<pre tabindex="0" data-lang="js"><code>// Equipment: one component per machine, carrying its master data.
 w.open(&#39;def Xform &quot;Equipment&quot;&#39;);
 equipment.forEach((grp, i) =&gt; {
   const eq = grp.userData.equipment;
