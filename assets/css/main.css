@@ -801,7 +801,7 @@ section { padding: var(--space-section) 0; }
 @media print { .read-progress, .to-top { display: none !important; } }
 
 /* Playbook on phones: chapters fold to title and lead until opened. */
-.chapter.is-folded > :not(.eyebrow):not(h2):not(.chapter-lead):not(.chapter-open) { display: none; }
+.chapter.is-folded > :not(.eyebrow):not(h2):not(.chapter-lead):not(.chapter-open):not(.chapter-permalink) { display: none; }
 .chapter.is-folded { padding-bottom: 40px; }
 .chapter-open { margin-top: 4px; cursor: pointer; font: inherit; font-size: var(--fs-small); color: var(--ink); }
 
@@ -811,3 +811,10 @@ section { padding: var(--space-section) 0; }
 @media (max-width: 860px) {
   .hero-cap { display: none; }
 }
+
+/* Playbook: link to each chapter's own page, and the chapter page itself. */
+.chapter-permalink { display: inline-block; font-size: 12px; color: var(--accent); text-decoration: none; margin: -6px 0 14px; padding: 4px 0; }
+.chapter-permalink:hover { text-decoration: underline; }
+.pb-single { max-width: var(--measure); margin: 0 auto; }
+.pb-single .chapter { padding-bottom: 24px; }
+.pb-chapter-page .pager, .pb-chapter-page .series-box { max-width: var(--measure); }

@@ -10,6 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadWriting, writingPages, seriesCardsHTML, essaysHTML, writingText, GENERATED, SERIES_NAME } from './lib/writing.mjs';
 import { atomFeed, FEED_PATH } from './lib/feed.mjs';
+import { chapterPages, chapterPath, PLAYBOOK_GENERATED } from './lib/playbook.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://someshmohapatra.in/';
@@ -232,7 +233,7 @@ const BLOCKS = {
     thesis: () => esc(playbook.thesis),
     principles: () => rows(playbook.principles.map((x, i) => `<article class="principle"><span class="mono">${String(i + 1).padStart(2, '0')}</span><b>${esc(x.title)}</b><p>${esc(x.text)}</p></article>`)),
     toc: () => rows(playbook.chapters.map((c) => `<a href="#${esc(c.id)}"><span class="mono">${esc(c.num)}</span>${esc(c.title)}</a>`)),
-    chapters: () => rows(playbook.chapters.map((c) => `<section class="chapter" id="${esc(c.id)}"><span class="eyebrow">Chapter ${esc(c.num)}</span><h2>${esc(c.title)}</h2><p class="chapter-lead">${esc(c.lead)}</p>${c.blocks.map(blockHTML).join('')}</section>`)),
+    chapters: () => rows(playbook.chapters.map((c) => `<section class="chapter" id="${esc(c.id)}"><span class="eyebrow">Chapter ${esc(c.num)}</span><h2>${esc(c.title)}</h2><a class="chapter-permalink mono" href="${esc(c.id)}/">Chapter page →</a><p class="chapter-lead">${esc(c.lead)}</p>${c.blocks.map(blockHTML).join('')}</section>`)),
   },
 };
 
@@ -265,6 +266,7 @@ This is his personal site. Every page is static HTML; the content also lives in 
 - [Home](${SITE}): profile, featured work, career timeline and recognition
 - [Work](${SITE}work/): programs at Caterpillar with their business outcomes, open-source builds, and research
 - [Playbook](${SITE}playbook/): a complete point of view on running data and AI in an enterprise, in ${playbook.chapters.length} chapters
+${playbook.chapters.map((c) => `  - [${c.num}. ${c.title}](${SITE}${chapterPath(c)}): ${c.lead}`).join('\n')}
 - [Research](${SITE}research/): ${pubs.papers.length} peer-reviewed papers, preprints, talks and a patent application
 ${longform.series.filter((s) => s.published).map((s) => `- [${s.title}](${SITE}${s.path}): ${SERIES_NAME}, a build series in ${s.planned} parts. ${s.description}`).join('\n')}${longform.pages.some((p) => p.kind === 'series') ? '\n' : ''}- [Writing](${SITE}writing/): long-form build notes and essays, plus ${posts.length} essays published on LinkedIn on models and inference, agents and software, physical AI and AI at work, most in the Lab Series, The Human Loop and Digital Iron series
 - [Resume](${SITE}resume/): experience, education, certifications and FAQ
@@ -387,6 +389,7 @@ function sitemap(dates) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${[...PAGES.map((p) => `  <url><loc>${SITE}${p.path}</loc><lastmod>${dates[p.file]}</lastmod></url>`),
+  ...playbook.chapters.map((c) => `  <url><loc>${SITE}${chapterPath(c)}</loc><lastmod>${dates['playbook/index.html']}</lastmod></url>`),
   ...longform.pages.map((p) => `  <url><loc>${SITE}${p.path}</loc><lastmod>${p.kind === 'series' ? [p.updated, ...p.parts.filter((x) => x.published).map((x) => x.updated)].sort().at(-1) : p.updated}</lastmod></url>`)].join('\n')}
 </urlset>
 `;
@@ -403,6 +406,7 @@ for (const page of PAGES) {
   outputs[page.file] = html;
 }
 Object.assign(outputs, writingPages(SITE, longform));
+Object.assign(outputs, chapterPages(SITE, playbook, blockHTML, dates['playbook/index.html']));
 outputs['sitemap.xml'] = sitemap(dates);
 outputs[FEED_PATH] = atomFeed(SITE, longform);
 outputs['llms.txt'] = llmsTxt();
@@ -423,9 +427,10 @@ for (const [file, content] of Object.entries(outputs)) {
 }
 // Pages generated from content/writing/ whose post was removed or set back to draft.
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
-for (const f of walk(path.join(ROOT, 'writing'))) {
+for (const f of [...walk(path.join(ROOT, 'writing')), ...walk(path.join(ROOT, 'playbook'))]) {
   const rel = path.relative(ROOT, f).split(path.sep).join('/');
-  if (rel.endsWith('index.html') && !outputs[rel] && fs.readFileSync(f, 'utf8').includes(GENERATED)) {
+  const txt = rel.endsWith('index.html') && !outputs[rel] ? fs.readFileSync(f, 'utf8') : '';
+  if (txt.includes(GENERATED) || txt.includes(PLAYBOOK_GENERATED)) {
     stale.push(rel);
     if (!CHECK) { fs.unlinkSync(f); try { fs.rmdirSync(path.dirname(f)); } catch { /* not empty */ } }
   }

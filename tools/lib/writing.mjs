@@ -61,7 +61,8 @@ export function loadWriting(root) {
 }
 
 /* ---------- Page shell ---------- */
-function shell({ site, page, title, description, image, imageAlt, type, published, modified, jsonld, body }) {
+// Shared by the playbook chapter pages: `section` marks the current nav item, `dataPage` sets body[data-page].
+export function shell({ site, page, title, description, image, imageAlt, type, published, modified, jsonld, body, section = 'writing', dataPage = 'article', generated = GENERATED }) {
   const depth = page.path.split('/').filter(Boolean).length;
   const r = '../'.repeat(depth);
   const url = site + page.path;
@@ -71,7 +72,7 @@ function shell({ site, page, title, description, image, imageAlt, type, publishe
   return `<!doctype html>
 <html lang="en">
 <head>
-  ${GENERATED}
+  ${generated}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)} · Somesh Mohapatra</title>
@@ -102,18 +103,14 @@ function shell({ site, page, title, description, image, imageAlt, type, publishe
   <link rel="alternate" type="application/atom+xml" href="/writing/feed.xml" title="Build notes by Somesh Mohapatra">
   <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>
 </head>
-<body data-page="article" data-root="${r}">
+<body data-page="${dataPage}" data-root="${r}">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="${r}"><span class="brand-name">Somesh Mohapatra</span><span class="brand-tag">PhD · MBA</span></a>
       <nav class="nav" id="nav" aria-label="Primary">
-        <a href="${r}work/">Work</a>
-        <a href="${r}playbook/">Playbook</a>
-        <a href="${r}writing/" aria-current="page">Writing</a>
-        <a href="${r}research/">Research</a>
-        <a href="${r}resume/">Resume</a>
+${[['work', 'Work'], ['playbook', 'Playbook'], ['writing', 'Writing'], ['research', 'Research'], ['resume', 'Resume']].map(([k, label]) => `        <a href="${r}${k}/"${k === section ? ' aria-current="page"' : ''}>${label}</a>`).join('\n')}
       </nav>
       <button class="ask-btn" data-ask aria-label="Ask about Somesh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="label">Ask</span><kbd>⌘K</kbd></button>
       <button class="icon-btn theme-toggle" aria-label="Toggle dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>

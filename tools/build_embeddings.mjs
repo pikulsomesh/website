@@ -47,14 +47,14 @@ function collectEntries() {
   const blockText = (b) => [b.text, b.items && b.items.map((x) => (typeof x === 'string' ? x : [x.title, x.text, x.may, x.control].filter(Boolean).join(': '))).join(' '),
     b.rows && b.rows.map((r) => r.join(': ')).join(' ')].filter(Boolean).join(' ');
   playbook.chapters.forEach((c) => {
-    entries.push({ id: `chapter-${c.id}`, kind: 'Playbook', title: c.title, url: `playbook/#${c.id}`, text: c.lead });
+    entries.push({ id: `chapter-${c.id}`, kind: 'Playbook', title: c.title, url: `playbook/${c.id}/`, text: c.lead });
     // One entry per sub-heading section, so specific questions land on the right part of a chapter.
     let current = null;
     c.blocks.forEach((b) => {
-      if (b.type === 'h') { current = { id: `chapter-${c.id}-${entries.length}`, kind: 'Playbook', title: `${c.title}: ${b.text}`, url: `playbook/#${c.id}`, text: '' }; entries.push(current); return; }
+      if (b.type === 'h') { current = { id: `chapter-${c.id}-${entries.length}`, kind: 'Playbook', title: `${c.title}: ${b.text}`, url: `playbook/${c.id}/`, text: '' }; entries.push(current); return; }
       const t = blockText(b);
       if (current) current.text = `${current.text} ${t}`.trim();
-      else entries.push({ id: `chapter-${c.id}-${entries.length}`, kind: 'Playbook', title: c.title, url: `playbook/#${c.id}`, text: t });
+      else entries.push({ id: `chapter-${c.id}-${entries.length}`, kind: 'Playbook', title: c.title, url: `playbook/${c.id}/`, text: t });
     });
   });
   pubs.papers.concat(pubs.preprints, pubs.chapters, pubs.theses || [], pubs.other || []).forEach((p, i) => entries.push({
