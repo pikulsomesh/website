@@ -463,7 +463,7 @@
     {
       "title": "Food Bank Spatial Twin",
       "theme": "Spatial AI",
-      "status": "Live",
+      "status": "Live · paper on arXiv",
       "state": "live",
       "updated": "2026-10-25",
       "problem": "Digital twins usually start from CAD drawings and laser scans, which puts them out of reach for most non-profits. Is a public video tour enough to start one?",
@@ -485,8 +485,8 @@
           "url": "/writing/foodbank-spatial-twin/"
         },
         {
-          "label": "Paper",
-          "url": "https://pikulsomesh.github.io/foodbank-spatial-twin/paper/from-video-to-digital-twin.pdf"
+          "label": "arXiv paper",
+          "url": "https://arxiv.org/abs/2611.10013"
         },
         {
           "label": "Cloud architecture and cost",
@@ -512,6 +512,10 @@
       "url": "https://pikulsomesh.github.io/michelin-kitchen-twin/",
       "repo": "https://github.com/pikulsomesh/michelin-kitchen-twin",
       "links": [
+        {
+          "label": "Build notes",
+          "url": "/writing/michelin-kitchen-twin/"
+        },
         {
           "label": "LinkedIn post",
           "url": "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7519170240069427200"
@@ -561,11 +565,11 @@
     {
       "title": "Academic Matchmaker",
       "theme": "In-browser AI",
-      "status": "In progress",
-      "state": "building",
-      "updated": "2026-10-15",
+      "status": "Live",
+      "state": "live",
+      "updated": "2026-10-31",
       "problem": "Prospective PhD students choose advisors from rankings and cold emails rather than research fit.",
-      "text": "Drop in a CV or paper and a small language model running in the browser on WebGPU extracts research interests; embeddings then rank faculty across the top 100 universities. Nothing leaves the device. A scheduled pipeline is rebuilding the faculty index from open scholarly data.",
+      "text": "Drop in a CV or paper and a small language model running in the browser on WebGPU extracts research interests; embeddings then rank 181,568 researchers across the world's top 200 universities. Nothing leaves the device, and the whole index fits in a static website built from open scholarly data.",
       "stack": [
         "Transformers.js",
         "WebGPU",
@@ -573,8 +577,14 @@
         "Embeddings search",
         "React + Vite"
       ],
-      "url": null,
-      "repo": "https://github.com/pikulsomesh/academic-matchmaker"
+      "url": "https://pikulsomesh.github.io/academic-matchmaker/",
+      "repo": "https://github.com/pikulsomesh/academic-matchmaker",
+      "links": [
+        {
+          "label": "Build notes",
+          "url": "/writing/academic-matchmaker/"
+        }
+      ]
     },
     {
       "title": "Digital Twin History",
@@ -591,12 +601,18 @@
         "Vite"
       ],
       "url": "https://pikulsomesh.github.io/digital-twin-history/",
-      "repo": "https://github.com/pikulsomesh/digital-twin-history"
+      "repo": "https://github.com/pikulsomesh/digital-twin-history",
+      "links": [
+        {
+          "label": "Essay",
+          "url": "/writing/digital-twin-history/"
+        }
+      ]
     },
     {
       "title": "India Iceberg Index",
       "theme": "AI and work",
-      "status": "Technical paper",
+      "status": "Paper on SSRN",
       "state": "paper",
       "updated": "2025-12-15",
       "problem": "Most AI-and-jobs estimates count tech jobs. The larger exposure sits in everyday tasks across the whole economy.",
@@ -608,7 +624,13 @@
         "Labor survey microdata"
       ],
       "url": null,
-      "repo": "https://github.com/pikulsomesh/india-iceberg-index"
+      "repo": "https://github.com/pikulsomesh/india-iceberg-index",
+      "links": [
+        {
+          "label": "SSRN paper",
+          "url": "https://doi.org/10.2139/ssrn.5943635"
+        }
+      ]
     }
   ]
 }
