@@ -276,6 +276,7 @@
   "work": [
     {
       "id": "work-twin",
+      "home": true,
       "feature": true,
       "kicker": "Caterpillar · 2025 – now",
       "title": "A factory you can ask questions",
@@ -303,6 +304,7 @@
     },
     {
       "id": "work-chatdocs",
+      "home": true,
       "feature": true,
       "kicker": "Caterpillar · 2023",
       "title": "ChatDocs: reading 7,000 suppliers' fine print",
@@ -368,6 +370,7 @@
     },
     {
       "id": "work-strategy",
+      "home": true,
       "kicker": "Caterpillar · 2025",
       "title": "Sizing the sustainable-mining market",
       "text": "TAM/SAM with AI-driven adoption curves by propulsion type, used to steer product, M&A and venture bets in a $15B segment.",

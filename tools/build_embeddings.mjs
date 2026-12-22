@@ -31,11 +31,11 @@ function collectEntries() {
     text: `${t.years}. ${t.points.join(' ')}`,
   }));
   profile.pillars.forEach((p, i) => entries.push({
-    id: `pillar-${i}`, kind: 'Expertise', title: p.title, url: '#capabilities',
+    id: `pillar-${i}`, kind: 'Expertise', title: p.title, url: '#thesis',
     text: `${p.text} ${p.tags.join(', ')}.`,
   }));
   profile.work.forEach((w) => entries.push({
-    id: w.id, kind: 'Work', title: w.title, url: w.href || `#${w.id}`,
+    id: w.id, kind: 'Work', title: w.title, url: w.href || `work/#${w.id}`,
     text: `${w.kicker}. ${w.text} ${w.impact.map((m) => `${m.value} ${m.label}`).join('; ')}.`,
   }));
   profile.recognition.forEach((r, i) => entries.push({

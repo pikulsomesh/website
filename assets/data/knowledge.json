@@ -47,7 +47,7 @@
       "id": "hands-on",
       "kind": "Philosophy",
       "title": "A hands-on builder",
-      "url": "#builds",
+      "url": "work/#builds",
       "text": "Still writes code and builds prototypes: digital twin assistants on NVIDIA Omniverse, agentic RAG systems, on-device ML side projects, and this website's in-browser language model."
     },
     {
@@ -61,14 +61,14 @@
       "id": "digital-twins",
       "kind": "Expertise",
       "title": "Digital twins and physical AI",
-      "url": "#work-twin",
+      "url": "work/#work-twin",
       "text": "Builds physics-based digital twins of factories with NVIDIA Omniverse and OpenUSD, with conversational AI so plant managers can query production, inventory and maintenance in natural language. Work shown at NVIDIA GTC and CES 2026."
     },
     {
       "id": "genai",
       "kind": "Expertise",
       "title": "Generative AI and RAG in the enterprise",
-      "url": "#work-chatdocs",
+      "url": "work/#work-chatdocs",
       "text": "Designed ChatDocs, an enterprise GenAI platform using large language models, hybrid retrieval-augmented generation and fine-tuning to extract terms from supplier contracts and quality certificates, saving over a million dollars a year."
     },
     {

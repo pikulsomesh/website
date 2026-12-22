@@ -109,7 +109,7 @@ function shell({ site, page, title, description, image, imageAlt, type, publishe
     <div class="wrap">
       <a class="brand" href="${r}"><span class="brand-name">Somesh Mohapatra</span><span class="brand-tag">PhD · MBA</span></a>
       <nav class="nav" id="nav" aria-label="Primary">
-        <a href="${r}#work">Work</a>
+        <a href="${r}work/">Work</a>
         <a href="${r}playbook/">Playbook</a>
         <a href="${r}writing/" aria-current="page">Writing</a>
         <a href="${r}research/">Research</a>
@@ -127,6 +127,7 @@ ${body}
 
   <footer class="site-footer">
     <div class="wrap">
+      <nav class="footer-nav" aria-label="Footer"><a href="${r}work/">Work</a><a href="${r}playbook/">Playbook</a><a href="${r}writing/">Writing</a><a href="${r}research/">Research</a><a href="${r}resume/">Resume</a><a href="${r}#contact">Contact</a><a href="https://www.linkedin.com/in/pikulsomesh/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/pikulsomesh" target="_blank" rel="noopener">GitHub</a></nav>
       <span>© <span id="year">2026</span> Somesh Mohapatra · Dallas–Fort Worth</span>
       <span>Static HTML, CSS and JS. The assistant retrieves answers with an embedding model that runs in your browser.</span>
     </div>

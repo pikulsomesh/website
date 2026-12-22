@@ -32,9 +32,10 @@ const IMAGE = `${SITE}assets/img/og.jpg`;
 const PAGES = [
   { path: '', file: 'index.html', data: ['profile.json', 'writing.json', 'faq.json'] },
   { path: 'playbook/', file: 'playbook/index.html', data: ['playbook.json'] },
+  { path: 'work/', file: 'work/index.html', data: ['profile.json'] },
   { path: 'research/', file: 'research/index.html', data: ['publications.json'] },
   { path: 'writing/', file: 'writing/index.html', data: ['writing.json', 'content/writing'] },
-  { path: 'resume/', file: 'resume/index.html', data: ['profile.json'] },
+  { path: 'resume/', file: 'resume/index.html', data: ['profile.json', 'faq.json'] },
 ];
 
 /* ---------- Structured data ---------- */
@@ -89,11 +90,16 @@ function jsonld(page, modified) {
   const graph = [];
   const web = (type, name, extra = {}) => ({ '@type': type, '@id': `${SITE + page.path}#webpage`, url: SITE + page.path, name, isPartOf: { '@id': `${SITE}#website` }, inLanguage: 'en', dateModified: modified, ...extra });
   if (page.path === '') {
-    graph.push(web('ProfilePage', 'Somesh Mohapatra, PhD, MBA', { mainEntity: { '@id': PERSON_ID }, about: { '@id': PERSON_ID }, primaryImageOfPage: IMAGE }), website, person, {
-      '@type': 'FAQPage',
-      '@id': `${SITE}#faq`,
-      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-    });
+    graph.push(web('ProfilePage', 'Somesh Mohapatra, PhD, MBA', { mainEntity: { '@id': PERSON_ID }, about: { '@id': PERSON_ID }, primaryImageOfPage: IMAGE }), website, person);
+  } else if (page.path === 'work/') {
+    graph.push(web('CollectionPage', 'Work', {
+      about: { '@id': PERSON_ID },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: [...profile.work.map((w) => ({ name: w.title, url: `${SITE}work/#${w.id}` })), ...profile.builds.map((b) => ({ name: b.title, url: b.url || b.repo }))]
+          .map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
+      },
+    }), crumbs('Work', page.path));
   } else if (page.path === 'playbook/') {
     graph.push(web('WebPage', 'Playbook'), {
       '@type': 'Article',
@@ -123,7 +129,11 @@ function jsonld(page, modified) {
       },
     }), crumbs('Writing', page.path));
   } else if (page.path === 'resume/') {
-    graph.push(web('WebPage', 'Resume', { about: { '@id': PERSON_ID }, mainEntity: { '@id': PERSON_ID } }), person, crumbs('Resume', page.path));
+    graph.push(web('WebPage', 'Resume', { about: { '@id': PERSON_ID }, mainEntity: { '@id': PERSON_ID } }), person, {
+      '@type': 'FAQPage',
+      '@id': `${SITE}resume/#faq`,
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    }, crumbs('Resume', page.path));
   }
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
   return `\n  <script type="application/ld+json">${json}</script>\n  `;
@@ -181,18 +191,34 @@ const resumeHTML = () => profile.timeline.map((t) => `
         <ul>${t.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('') + '\n      ';
 
 // Same markup as buildCard in assets/js/main.js.
-const buildsHTML = () => rows(profile.builds.map((b) => `<article class="card build"><div class="build-top"><span class="kicker mono">${esc(b.theme)}</span><span class="build-status is-${esc(b.state)}">${esc(b.status)}</span></div><h3><a href="${esc(b.url || b.repo)}" target="_blank" rel="noopener">${esc(b.title)}</a></h3><p class="build-problem">${esc(b.problem)}</p><p>${esc(b.text)}</p><ul class="tags build-stack" aria-label="Stack">${b.stack.map((x) => `<li class="tag">${esc(x)}</li>`).join('')}</ul><div class="build-links">${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">Live site ↗</a>` : ''}<a href="${esc(b.repo)}" target="_blank" rel="noopener">Code ↗</a>${(b.links || []).map((l) => (l.url.startsWith('/') ? `<a href="${esc(l.url)}">${esc(l.label)} →</a>` : `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)).join('')}</div></article>`));
+// Stable anchor for a build card, from its repository name.
+const buildId = (b) => b.repo.replace(/\/+$/, '').split('/').pop().toLowerCase();
+const buildsHTML = () => rows(profile.builds.map((b) => `<article class="card build" id="build-${esc(buildId(b))}"><div class="build-top"><span class="kicker mono">${esc(b.theme)}</span><span class="build-status is-${esc(b.state)}">${esc(b.status)}</span></div><h3><a href="${esc(b.url || b.repo)}" target="_blank" rel="noopener">${esc(b.title)}</a></h3><p class="build-problem">${esc(b.problem)}</p><p>${esc(b.text)}</p><ul class="tags build-stack" aria-label="Stack">${b.stack.map((x) => `<li class="tag">${esc(x)}</li>`).join('')}</ul><div class="build-links">${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">Live site ↗</a>` : ''}<a href="${esc(b.repo)}" target="_blank" rel="noopener">Code ↗</a>${(b.links || []).map((l) => (l.url.startsWith('/') ? `<a href="${esc(l.url)}">${esc(l.label)} →</a>` : `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)).join('')}</div></article>`));
+
+const workCardHTML = (w, root) => `<article class="card work${w.feature ? ' feature' : ''}" id="${esc(w.id)}"><span class="kicker mono">${esc(w.kicker)}</span><h3>${w.href ? `<a href="${root}${esc(w.href)}">${esc(w.title)}</a>` : esc(w.title)}</h3><p>${esc(w.text)}</p><div class="impact">${w.impact.map((m) => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('')}</div>${w.press || w.href ? `<div class="build-links">${w.press ? `<a href="${esc(w.press.url)}" target="_blank" rel="noopener">${esc(w.press.label)} ↗</a>` : ''}${w.href ? `<a href="${root}${esc(w.href)}">Papers, talks and patent →</a>` : ''}</div>` : ''}</article>`;
+const buildStripHTML = () => rows(profile.builds.map((b) => `<li><a href="work/#build-${esc(buildId(b))}"><span class="kicker mono">${esc(b.theme)}</span><b>${esc(b.title)}</b></a></li>`));
+const latestWritingHTML = () => rows(posts.filter((p) => p.theme !== 'Talks & appearances').slice(0, 3).map((p) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="mono">${esc(fmtDate(p.date))}</span><b>${esc(p.title)}</b></a></li>`));
 
 const BLOCKS = {
-  'index.html': { timeline: timelineHTML, faq: faqHTML, builds: buildsHTML },
-  'research/index.html': {
+  'index.html': {
+    timeline: timelineHTML,
+    featured: () => rows(profile.work.filter((w) => w.home).map((w) => workCardHTML({ ...w, feature: false }, ''))),
+    buildstrip: buildStripHTML,
+    latestwriting: latestWritingHTML,
+  },
+  'work/index.html': {
+    work: () => rows(profile.work.filter((w) => !w.href).map((w) => workCardHTML(w, '../'))),
     builds: buildsHTML,
+    researchcard: () => rows(profile.work.filter((w) => w.href).map((w) => workCardHTML({ ...w, feature: true }, '../'))),
+  },
+  'research/index.html': {
     latest: () => rows((pubs.latest || []).map((p) => `<article class="card latest-pub"><span class="kicker mono">${esc(p.kind)} · ${esc(p.venue)} · ${esc(p.date)}</span><h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3><p>${esc(p.text)}</p><div class="build-links"><a href="${esc(p.url)}" target="_blank" rel="noopener">Read the paper ↗</a>${(p.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div></article>`)),
     pubs: () => rows(pubs.papers.map((p) => pubRow(p, 'Journal'))),
     talks: () => rows(pubs.talks.map((t) => `<li class="pub"><span class="yr">${esc(t.year)}</span><div><b>${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>` : esc(t.title)}</b><span>Invited</span></div><span class="venue">${esc(t.venue)}</span></li>`)),
     patents: () => rows(pubs.patents.map((p) => `<li class="pub"><span class="yr">Patent</span><div><b><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></b><span>${esc(p.number)}</span></div><span class="venue">USPTO</span></li>`)),
   },
   'resume/index.html': {
+    faq: faqHTML,
     jobs: resumeHTML,
     certs: () => rows(profile.certifications.map((c) => `<li>${esc(c)}</li>`)),
     recog: () => rows(profile.recognition.map((r) => `<li>${esc(r.year)} · <b>${esc(r.title)}</b>. ${esc(r.text)}</li>`)),
@@ -236,11 +262,12 @@ This is his personal site. Every page is static HTML; the content also lives in 
 
 ## Pages
 
-- [Home](${SITE}): profile, career timeline, selected work, recognition and FAQ
+- [Home](${SITE}): profile, featured work, career timeline and recognition
+- [Work](${SITE}work/): programs at Caterpillar with their business outcomes, open-source builds, and research
 - [Playbook](${SITE}playbook/): a complete point of view on running data and AI in an enterprise, in ${playbook.chapters.length} chapters
 - [Research](${SITE}research/): ${pubs.papers.length} peer-reviewed papers, preprints, talks and a patent application
 ${longform.series.filter((s) => s.published).map((s) => `- [${s.title}](${SITE}${s.path}): ${SERIES_NAME}, a build series in ${s.planned} parts. ${s.description}`).join('\n')}${longform.pages.some((p) => p.kind === 'series') ? '\n' : ''}- [Writing](${SITE}writing/): long-form build notes and essays, plus ${posts.length} essays published on LinkedIn on models and inference, agents and software, physical AI and AI at work, most in the Lab Series, The Human Loop and Digital Iron series
-- [Resume](${SITE}resume/): experience, education and certifications
+- [Resume](${SITE}resume/): experience, education, certifications and FAQ
 ${buildNotesTxt()}
 ## Data
 

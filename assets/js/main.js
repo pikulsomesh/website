@@ -110,30 +110,36 @@ function renderTimeline(p) {
   });
 }
 
-function renderPillars(p) {
-  const el = $('#pillars');
-  if (!el) return;
-  el.innerHTML = p.pillars.map((x) => `
-    <article class="card reveal">
-      <div class="glyph">${ICONS[x.icon] || ''}</div>
-      <h3>${esc(x.title)}</h3>
-      <p>${esc(x.text)}</p>
-      <div class="tags">${x.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-    </article>`).join('');
+// Keep in step with workCardHTML in tools/build_seo.mjs.
+function workCard(w) {
+  const links = (w.press ? `<a href="${esc(w.press.url)}" target="_blank" rel="noopener">${esc(w.press.label)} ↗</a>` : '')
+    + (w.href ? `<a href="${ROOT}${esc(w.href)}">Papers, talks and patent →</a>` : '');
+  return `<article class="card work reveal${w.feature ? ' feature' : ''}" id="${esc(w.id)}"><span class="kicker mono">${esc(w.kicker)}</span>
+    <h3>${w.href ? `<a href="${ROOT}${esc(w.href)}">${esc(w.title)}</a>` : esc(w.title)}</h3>
+    <p>${esc(w.text)}</p>
+    <div class="impact">${w.impact.map((m) => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('')}</div>
+    ${links ? `<div class="build-links">${links}</div>` : ''}</article>`;
 }
-
 function renderWork(p) {
   const el = $('#work-grid');
   if (!el) return;
-  el.innerHTML = p.work.map((w) => `
-    <article class="card work reveal${w.feature ? ' feature' : ''}" id="${esc(w.id)}">
-      ${w.icon ? `<div class="glyph">${ICONS[w.icon] || ''}</div>` : ''}
-      <span class="kicker">${esc(w.kicker)}</span>
-      <h3>${w.href ? `<a href="${ROOT}${esc(w.href)}">${esc(w.title)}</a>` : esc(w.title)}</h3>
-      <p>${esc(w.text)}</p>
-      <div class="impact">${w.impact.map((m) => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('')}</div>
-      ${w.press ? `<a class="press" href="${esc(w.press.url)}" target="_blank" rel="noopener">${esc(w.press.label)} ↗</a>` : ''}
-    </article>`).join('');
+  if (el.hasAttribute('data-home')) {
+    el.innerHTML = p.work.filter((w) => w.home).map((w) => workCard({ ...w, feature: false })).join('');
+    return;
+  }
+  el.innerHTML = p.work.filter((w) => !w.href).map(workCard).join('');
+  const rc = $('#research-card');
+  if (rc) rc.innerHTML = p.work.filter((w) => w.href).map((w) => workCard({ ...w, feature: true })).join('');
+}
+
+function renderWorkFilters() {
+  const chips = $$('#work-filters .chip');
+  if (!chips.length) return;
+  const apply = (f) => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === f)));
+    $$('[data-group]').forEach((sec) => { sec.hidden = f !== 'all' && sec.dataset.group !== f; });
+  };
+  chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.filter)));
 }
 
 function renderRecognition(p) {
@@ -144,28 +150,15 @@ function renderRecognition(p) {
 }
 
 // Topics run from the most technical to the most organizational; series are kept as a secondary filter.
-const THEMES = [
-  { name: 'Models & inference', blurb: 'Open weights, architectures, inference cost and what the newest models change.' },
-  { name: 'Agents & software', blurb: 'Agent harnesses, evals, spec-driven development and the engineering around them.' },
-  { name: 'Physical AI', blurb: 'Digital twins, sensing and AI inside heavy equipment and plants.' },
-  { name: 'AI & work', blurb: 'What AI does to teams, judgment and how organizations run.' },
-];
 const TALKS = 'Talks & appearances';
 const postMeta = (p) => `<span class="s">${esc(p.theme || '')}</span>${esc(fmtDate(p.date))}${p.series ? `<span class="sr">${esc(p.series)}</span>` : ''}`;
 
-function renderSeriesTeaser(posts) {
-  const el = $('#series');
+// Keep in step with latestWritingHTML in tools/build_seo.mjs.
+function renderLatestWriting(posts) {
+  const el = $('#latest-writing');
   if (!el) return;
-  el.innerHTML = THEMES.map((t) => {
-    const items = posts.filter((p) => p.theme === t.name);
-    if (!items.length) return '';
-    return `<article class="card series reveal">
-      <span class="count">${items.length} essays</span>
-      <h3><a href="writing/#${encodeURIComponent(t.name)}">${esc(t.name)}</a></h3>
-      <p>${esc(t.blurb)}</p>
-      <ol>${items.slice(0, 3).map((p) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="v">${esc(fmtDate(p.date).replace(/, \d{4}$/, ''))}</span><span>${esc(p.title)}</span></a></li>`).join('')}</ol>
-    </article>`;
-  }).join('');
+  el.innerHTML = posts.filter((p) => p.theme !== TALKS).slice(0, 3).map((p) => `
+    <li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="mono">${esc(fmtDate(p.date))}</span><b>${esc(p.title)}</b></a></li>`).join('');
 }
 
 /* ---------- Writing page ---------- */
@@ -335,6 +328,8 @@ function renderPlaybook(pb) {
     if (b) b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'));
   });
 
+  collapseChapters(host);
+
   // Scrollspy for the chapter index
   const links = $$('#toc a');
   if ('IntersectionObserver' in window) {
@@ -350,21 +345,85 @@ function renderPlaybook(pb) {
   }
 }
 
-/* ---------- Builds (home + research) ---------- */
+/* On phones the Playbook is ~40 screens long: chapters start folded to their title and lead,
+   and open on tap, from the chapter index, or from a link to the chapter. */
+function collapseChapters(host) {
+  if (!matchMedia('(max-width: 700px)').matches) return;
+  const words = (el) => el.textContent.trim().split(/\s+/).length;
+  $$('.chapter', host).forEach((c) => {
+    const mins = Math.max(1, Math.round(words(c) / 230));
+    c.classList.add('is-folded');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn chapter-open';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = `Read chapter · ${mins} min`;
+    btn.addEventListener('click', () => unfold(c));
+    c.querySelector('.chapter-lead').after(btn);
+  });
+  const unfold = (c) => {
+    if (!c || !c.classList.contains('is-folded')) return;
+    c.classList.remove('is-folded');
+    const b = $('.chapter-open', c);
+    if (b) b.remove();
+  };
+  const fromHash = () => unfold(document.getElementById(decodeURIComponent(location.hash.slice(1))));
+  fromHash();
+  addEventListener('hashchange', fromHash);
+  $('#toc') && $('#toc').addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (a) unfold(document.getElementById(a.getAttribute('href').slice(1)));
+  });
+}
+
+/* Reading progress under the header, and a back-to-top button, on long pages. */
+function readingAids() {
+  const long = PAGE === 'playbook' || PAGE === 'article';
+  const header = $('.site-header');
+  if (!long || !header) return;
+  const bar = document.createElement('div');
+  bar.className = 'read-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  header.append(bar);
+  const top = document.createElement('a');
+  top.href = '#top';
+  top.className = 'to-top icon-btn';
+  top.setAttribute('aria-label', 'Back to top');
+  top.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+  top.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0 }); history.replaceState(null, '', location.pathname); });
+  document.body.append(top);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const f = max > 0 ? Math.min(1, scrollY / max) : 0;
+    bar.style.transform = `scaleX(${f})`;
+    top.classList.toggle('show', scrollY > innerHeight * 2);
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+}
+
+/* ---------- Builds (home + work) ---------- */
 // Keep in step with buildCard in tools/build_seo.mjs, which prerenders the same markup.
 // `updated` stays in the data for ordering; cards show no dates so the section reads as ongoing work.
+const buildId = (b) => b.repo.replace(/\/+$/, '').split('/').pop().toLowerCase();
 function buildCard(b) {
   const links = (b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">Live site ↗</a>` : '') + `<a href="${esc(b.repo)}" target="_blank" rel="noopener">Code ↗</a>`
     + (b.links || []).map((l) => (l.url.startsWith('/') ? `<a href="${esc(l.url)}">${esc(l.label)} →</a>` : `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)).join('');
-  return `<article class="card build reveal"><div class="build-top"><span class="kicker mono">${esc(b.theme)}</span><span class="build-status is-${esc(b.state)}">${esc(b.status)}</span></div>
+  return `<article class="card build reveal" id="build-${esc(buildId(b))}"><div class="build-top"><span class="kicker mono">${esc(b.theme)}</span><span class="build-status is-${esc(b.state)}">${esc(b.status)}</span></div>
     <h3><a href="${esc(b.url || b.repo)}" target="_blank" rel="noopener">${esc(b.title)}</a></h3>
     <p class="build-problem">${esc(b.problem)}</p><p>${esc(b.text)}</p>
     <ul class="tags build-stack" aria-label="Stack">${b.stack.map((x) => `<li class="tag">${esc(x)}</li>`).join('')}</ul>
     <div class="build-links">${links}</div></article>`;
 }
 function renderBuilds(p) {
-  const el = $('#builds-grid') || $('#code');
+  const el = $('#builds-grid');
   if (el && p.builds) el.innerHTML = p.builds.map(buildCard).join('');
+  const strip = $('#build-strip');
+  if (strip && p.builds) {
+    strip.innerHTML = p.builds.map((b) => `<li><a href="${ROOT}work/#build-${esc(buildId(b))}"><span class="kicker mono">${esc(b.theme)}</span><b>${esc(b.title)}</b></a></li>`).join('');
+  }
 }
 
 /* ---------- Research page ---------- */
@@ -445,23 +504,22 @@ async function boot() {
   const site = await getJSON('site.json').catch(() => null);
   renderUpdated(site);
   try {
-    if (['home', 'resume'].includes(PAGE) || $('[data-email]')) {
+    if (['home', 'resume', 'work'].includes(PAGE) || $('[data-email]')) {
       const profile = await getJSON('profile.json');
-      renderProof(profile); renderTimeline(profile); renderPillars(profile);
+      renderProof(profile); renderTimeline(profile);
       renderWork(profile); renderBuilds(profile); renderRecognition(profile); renderResume(profile); wireEmail(profile);
+      renderWorkFilters();
     }
     if (PAGE === 'home' || PAGE === 'writing') {
       const posts = await getJSON('writing.json');
-      renderSeriesTeaser(posts); renderWritingPage(posts);
+      renderLatestWriting(posts); renderWritingPage(posts);
     }
     if (PAGE === 'playbook') renderPlaybook(await getJSON('playbook.json'));
-    if (PAGE === 'research') {
-      renderResearch(await getJSON('publications.json'), site);
-      renderBuilds(await getJSON('profile.json'));
-    }
+    if (PAGE === 'research') renderResearch(await getJSON('publications.json'), site);
   } catch (err) {
     console.error('Content failed to load', err);
   }
+  readingAids();
   observeReveals();
   openFromHash();
   // Web fonts can reflow long pages after the first jump; land on the target again once they settle.
