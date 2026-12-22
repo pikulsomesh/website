@@ -25,9 +25,8 @@
   <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../../assets/css/main.css">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for language models">
   <link rel="alternate" type="application/atom+xml" href="/writing/feed.xml" title="Build notes by Somesh Mohapatra">
@@ -66,7 +65,7 @@
 <p>Four parts, four layers. This one puts them together, adds up the cost, and points to the paper that writes it all down properly.</p>
 <h2 id="the-pipeline-on-one-page">The pipeline on one page</h2>
 <figure><img src="/assets/img/writing/foodbank-spatial-twin/pipeline.svg" alt="The pipeline from video to world model to Blender to AWS to Omniverse" loading="lazy"><figcaption>Step 1 captures, step 1b the building, step 2 data on AWS, step 3 any renderer. OpenUSD is the only interface between them.</figcaption></figure>
-<pre><code>video (MP4)
+<pre tabindex="0"><code>video (MP4)
   -&gt; frames, people masked                       ffmpeg, MediaPipe
   -&gt; world model: poses + metric depth           20 frames, 200 credits
   -&gt; fused splats, and locally trained 3DGS      COLMAP + PyTorch, 0 credits
@@ -82,10 +81,10 @@ AWS: S3 + HTTP API + Lambda                      /telemetry, /operations
   -&gt; browser on GitHub Pages | Omniverse on EC2 | Blender</code></pre>
 <p>OpenUSD is the only interface between the steps. That is what makes the renderer a deployment choice: the browser for anyone with a link, Omniverse when you need RTX and simulation, Blender on a laptop.</p>
 <h2 id="what-it-cost">What it cost</h2>
-<div class="table-wrap"><table><thead><tr><th></th><th>Cost</th></tr></thead><tbody><tr><td class="first">This build: world model, local training, Blender, AWS, GPU trials</td><td>about $1.54</td></tr><tr><td class="first">Capture to deployed twin for a full facility of about 135,000 sq ft</td><td>about $25 to $50 of cloud spend</td></tr><tr><td class="first">Real sensors on the floor</td><td>about $2,700 once, about $12 a month</td></tr><tr><td class="first">Omniverse on demand, 10 hours a week</td><td>about $124 a month</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><td></td><th scope="col">Cost</th></tr></thead><tbody><tr><td class="first">This build: world model, local training, Blender, AWS, GPU trials</td><td>about $1.54</td></tr><tr><td class="first">Capture to deployed twin for a full facility of about 135,000 sq ft</td><td>about $25 to $50 of cloud spend</td></tr><tr><td class="first">Real sensors on the floor</td><td>about $2,700 once, about $12 a month</td></tr><tr><td class="first">Omniverse on demand, 10 hours a week</td><td>about $124 a month</td></tr></tbody></table></div>
 <p>These are directional, from public list prices and one individual AWS account. Enterprise discounts, quotas and policies will differ.</p>
 <h2 id="what-is-real-and-what-is-not">What is real, and what is not</h2>
-<div class="table-wrap"><table><thead><tr><th>Part</th><th>Kind</th></tr></thead><tbody><tr><td class="first">Racking aisle, sorting room, client market, community kitchen</td><td>Captured from the video, partial</td></tr><tr><td class="first">Absolute scale</td><td>Estimated from the world model&#39;s metric depth</td></tr><tr><td class="first">Building shell, cold rooms, staging, kitchen annex</td><td>Designed</td></tr><tr><td class="first">Volumes, capacities, recipes, step times</td><td>Published figures or flagged estimates</td></tr><tr><td class="first">Temperatures, doors, forklifts, inventory</td><td>Simulated, and every payload says so</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Part</th><th scope="col">Kind</th></tr></thead><tbody><tr><td class="first">Racking aisle, sorting room, client market, community kitchen</td><td>Captured from the video, partial</td></tr><tr><td class="first">Absolute scale</td><td>Estimated from the world model&#39;s metric depth</td></tr><tr><td class="first">Building shell, cold rooms, staging, kitchen annex</td><td>Designed</td></tr><tr><td class="first">Volumes, capacities, recipes, step times</td><td>Published figures or flagged estimates</td></tr><tr><td class="first">Temperatures, doors, forklifts, inventory</td><td>Simulated, and every payload says so</td></tr></tbody></table></div>
 <h2 id="what-failed">What failed</h2>
 <p>Generating views of unfilmed space failed twice on the provider&#39;s side. Omniverse loaded the splat captures and drew them blank. Both are listed in the repo with what I tried. Filling in unseen space is the open step, and it is the one I expect the next round of world models to close.</p>
 <h2 id="the-paper">The paper</h2>

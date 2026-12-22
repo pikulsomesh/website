@@ -9,6 +9,7 @@
 // and show on a series hub as "coming" without a link.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseFrontMatter, renderMarkdown } from './markdown.mjs';
 
 export const SERIES_NAME = 'Build notes';
@@ -94,9 +95,8 @@ function shell({ site, page, title, description, image, imageAlt, type, publishe
   <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="${r}assets/img/favicon.svg" type="image/svg+xml">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="${r}assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${r}assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${r}assets/css/main.css">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for language models">
   <link rel="alternate" type="application/atom+xml" href="/writing/feed.xml" title="Build notes by Somesh Mohapatra">
@@ -321,13 +321,21 @@ export function writingPages(site, w) {
 }
 
 // Cards on /writing/ for each published series, and rows for published essays.
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+
+// Series cards show the image at ~460px wide, so prefer a 960px "-card" copy when one exists.
+function cardImage(src) {
+  const card = src.replace(/\.(jpe?g|png|webp)$/i, '-card.$1');
+  return card !== src && fs.existsSync(path.join(REPO, card)) ? card : src;
+}
+
 export function seriesCardsHTML(w) {
   const live = w.series.filter((s) => s.published);
   return live.map((s) => {
     const parts = s.parts.filter((p) => p.published);
     const latest = parts.at(-1);
     return `
-        <article class="card series-card">${s.image ? `<a class="series-card-img" href="/${esc(s.path)}" tabindex="-1" aria-hidden="true"><img src="${esc(s.image)}" alt="" loading="lazy"></a>` : ''}<div class="series-card-body"><div class="build-top"><span class="kicker mono">${esc(s.topic || SERIES_NAME)}</span><span class="build-status ${parts.length < s.planned ? 'is-building' : 'is-live'}">${parts.length} of ${s.planned} parts</span></div><h3><a href="/${esc(s.path)}">${esc(s.title)}</a></h3><p>${esc(s.description)}</p>${latest ? `<p class="series-latest mono">Latest: <a href="/${esc(latest.path)}">Part ${latest.n}, ${esc(latest.title)}</a></p>` : ''}<div class="build-links"><a href="/${esc(s.path)}">Read the series</a>${s.repo ? extLink(s.repo, 'Code') : ''}</div></div></article>`;
+        <article class="card series-card">${s.image ? `<a class="series-card-img" href="/${esc(s.path)}" tabindex="-1" aria-hidden="true"><img src="${esc(cardImage(s.image))}" alt="" loading="lazy" decoding="async"></a>` : ''}<div class="series-card-body"><div class="build-top"><span class="kicker mono">${esc(s.topic || SERIES_NAME)}</span><span class="build-status ${parts.length < s.planned ? 'is-building' : 'is-live'}">${parts.length} of ${s.planned} parts</span></div><h3><a href="/${esc(s.path)}">${esc(s.title)}</a></h3><p>${esc(s.description)}</p>${latest ? `<p class="series-latest mono">Latest: <a href="/${esc(latest.path)}">Part ${latest.n}, ${esc(latest.title)}</a></p>` : ''}<div class="build-links"><a href="/${esc(s.path)}">Read the series</a>${s.repo ? extLink(s.repo, 'Code') : ''}</div></div></article>`;
   }).join('') + '\n      ';
 }
 
@@ -336,7 +344,7 @@ export function essaysHTML(w) {
   if (!live.length) return '';
   return `
     <section style="padding-top:0" id="essays"><div class="wrap">
-      <div class="section-head" style="margin-bottom:20px"><span class="eyebrow">Essays</span><span></span></div>
+      <div class="section-head" style="margin-bottom:20px"><h2 class="eyebrow">Essays</h2><span></span></div>
       <ul class="post-list">${live.map((e) => `
         <li class="post"><div class="meta"><span class="s">${esc(e.topic || 'Essay')}</span>${esc(fmtDate(e.date))}</div><div><h3><a href="/${esc(e.path)}">${esc(e.title)}</a></h3><p>${esc(e.description)}</p></div></li>`).join('')}
       </ul>

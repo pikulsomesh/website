@@ -25,9 +25,8 @@
   <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../../assets/css/main.css">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for language models">
   <link rel="alternate" type="application/atom+xml" href="/writing/feed.xml" title="Build notes by Somesh Mohapatra">
@@ -66,7 +65,7 @@
 <p><a href="/writing/academic-matchmaker/storage-and-data-pipeline/">Part 2</a> built an index small enough to ship to a browser. This part is about the search itself: turning a CV into a query, ranking against 48-byte vectors, and the point where semantic similarity alone stopped being good enough.</p>
 <h2 id="a-language-model-that-loads-only-when-it-has-to">A language model that loads only when it has to</h2>
 <p>A CV is messy text. Before it can be matched, it has to become a short list of research interests. That job goes to Qwen2.5-0.5B-Instruct, quantized to 4 bits and run with Transformers.js in a Web Worker. The worker checks for WebGPU first, uses half-precision weights when the GPU supports them, and falls back to WebAssembly on the CPU:</p>
-<pre data-lang="js"><code>const gpu = await webgpuSupport()
+<pre tabindex="0" data-lang="js"><code>const gpu = await webgpuSupport()
 const attempts = gpu
   ? [
       { device: &#39;webgpu&#39;, dtype: gpu.fp16 ? &#39;q4f16&#39; : &#39;q4&#39; },
@@ -77,14 +76,14 @@ const attempts = gpu
 <p>Even at 4 bits the model is a few hundred megabytes. Early versions ran every upload through it. Now an uploaded CV is matched with the embedding model alone, and the language model loads only when someone types in the chat box. For most visitors, the large download never happens.</p>
 <h2 id="coarse-to-fine-centroids-then-clusters">Coarse to fine: centroids, then clusters</h2>
 <p>The profile is embedded with the same MiniLM model that built the index, so query and index share one vector space. Then the search runs in two stages. It scores the 426 cluster centroids, loads the nearest 24 clusters, and ranks the people in them. When a country or university filter leaves too few people in those clusters, it widens the search, up to 192 clusters, until it has at least 200 candidates.</p>
-<pre data-lang="js"><code>const PROBE_START = 24      // clusters searched first
+<pre tabindex="0" data-lang="js"><code>const PROBE_START = 24      // clusters searched first
 const PROBE_MAX = 192       // widest search when a filter leaves few people per cluster
 const ENOUGH_FILTERED = 200 // a filtered search stops widening once it has this many</code></pre>
 <p>Each cluster file is fetched once and cached as a promise, so a second search in the same area costs nothing.</p>
 <h2 id="scoring-48-bytes-with-48-lookups">Scoring 48 bytes with 48 lookups</h2>
 <p>Each person&#39;s vector is 384 sign bits. The obvious way to score one is to loop over 384 dimensions and add or subtract the query&#39;s value at each. Doing that for 10,000 people means about 4 million branches.</p>
 <p>The trick is to precompute. For each of the 48 bytes in a vector, there are only 256 possible values. So before scoring anyone, the browser builds a 48 × 256 table with the query&#39;s partial dot product for every possible byte. After that, a person&#39;s score is 48 lookups and 47 additions:</p>
-<pre data-lang="js"><code>// table[j * 256 + b] is q·s over the 8 dimensions of byte j when that byte holds b.
+<pre tabindex="0" data-lang="js"><code>// table[j * 256 + b] is q·s over the 8 dimensions of byte j when that byte holds b.
 function bitsTable(q, dim) {
   const bytes = dim / 8
   const table = new Float32Array(bytes * 256)
@@ -111,7 +110,7 @@ const score = Math.min(1, dot / (Math.sqrt(dim) * BITS_SCALE))</code></pre>
 <p>Every researcher now carries up to eight tags. Up to six are their strongest OpenAlex topics and up to three are keywords OpenAlex assigned to their recent papers, all with a confidence score above 0.3. The tag names live in one shared <code>tags.json</code>, most common first, so search rows store small integer ids instead of strings.</p>
 <p>On the site, a concept like &quot;gastrointestinal&quot; matches a tag when every significant word of the concept, or of one of its synonyms, appears in the tag&#39;s name, in OpenAlex&#39;s keywords for that topic, or in its subfield. Three details do most of the work:</p>
 <ul><li><strong>Generic words never count on their own.</strong> A stop list removes words like &quot;strategy&quot;, &quot;analysis&quot;, &quot;model&quot; and &quot;framework&quot; before matching, and a light stemmer makes &quot;peptides&quot; meet &quot;peptide&quot;.</li><li><strong>Synonyms are explicit.</strong> &quot;Gastrointestinal&quot; also means GI, gut, digestive, intestinal and bowel. Colorectal, IBD and Crohn&#39;s count as narrower terms and score slightly lower.</li><li><strong>Concepts are ANDed, and rare tags count more.</strong> A person matches only if every concept finds one of their tags. A tag that half the database carries is worth half as much as a rare one:</li></ul>
-<pre data-lang="js"><code>/** 1 for a rare tag down to 0.5 for one that half the database or more carries. */
+<pre tabindex="0" data-lang="js"><code>/** 1 for a rare tag down to 0.5 for one that half the database or more carries. */
 export function rarity(count, total) {
   if (!count || !total) return 1
   const share = count / total

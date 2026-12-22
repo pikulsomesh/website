@@ -25,9 +25,8 @@
   <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../../assets/css/main.css">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for language models">
   <link rel="alternate" type="application/atom+xml" href="/writing/feed.xml" title="Build notes by Somesh Mohapatra">
@@ -66,11 +65,11 @@
 <p>The captures from Part 2 are real, but they are fragments. Each one looks right from its source cameras and breaks up anywhere else, and together they cover a small fraction of the building. The world model was supposed to fill the gaps, and that step failed. A twin that only exists where a news crew happened to walk is not a twin.</p>
 <h2 id="model-the-building-from-the-data-not-from-the-video">Model the building from the data, not from the video</h2>
 <p>The fix was to stop asking the video for things it never showed. The operations data already describes the site: the footprint of each area, the cold rooms and their temperature probes, the docks, the racking rows. So the building is modeled from that data, by one script, with Blender running headless as a Python library.</p>
-<pre data-lang="bash"><code>pip install bpy pillow numpy   # bpy wheels need Python 3.13
+<pre tabindex="0" data-lang="bash"><code>pip install bpy pillow numpy   # bpy wheels need Python 3.13
 python scripts/build_facility.py --blend renders/facility.blend --render docs/img/facility.jpg</code></pre>
 <p>The script builds the shell and dock doors with a trailer, a cut-away freezer and cooler racked inside, four rows of red selective racking with pallets, receiving and order staging, the volunteer sorting room with roller conveyors and scales, the client market, the community kitchen annex, painted lanes, signage and forklifts. The fit-out is inspired by what the video shows. The layout is designed, and labeled as designed.</p>
 <p>Every area is a few lines of data-driven calls. The racking aisles, for example, are four rows placed in the same coordinates the telemetry uses:</p>
-<pre data-lang="python"><code>def racking():
+<pre tabindex="0" data-lang="python"><code>def racking():
     B.area = &quot;DryStorage&quot;
     rack_row(17.2, 1.1, 1.0, 8.6, &quot;A1&quot;)
     rack_row(21.5, 1.1, 1.0, 8.6, &quot;A2&quot;)

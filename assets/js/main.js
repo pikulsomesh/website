@@ -232,7 +232,7 @@ const BLOCKS = {
     <div class="layer-span"><span class="mono">All</span><div><b>${esc(x.title)}</b><p>${esc(x.text)}</p>${svcHTML(x.on)}</div></div>`).join('')}${b.note ? `
     <p class="cloud-note">${esc(b.note)}</p>` : ''}</div>`,
   tiers: (b) => `<div class="pb-tiers" data-tiers='${esc(JSON.stringify(b.items))}'>
-    <div class="tier-tabs" role="tablist">${b.items.map((t, i) => `<button role="tab" class="tier-tab" aria-selected="${i === 0}" data-i="${i}"><span class="mono">${esc(t.n)}</span>${esc(t.title)}</button>`).join('')}</div>
+    <div class="tier-tabs" role="tablist" aria-label="Agent autonomy tiers">${b.items.map((t, i) => `<button role="tab" class="tier-tab" aria-selected="${i === 0}" data-i="${i}"><span class="mono">${esc(t.n)}</span>${esc(t.title)}</button>`).join('')}</div>
     <div class="tier-scale" aria-hidden="true"><span>More reversible</span><i></i><span>Higher consequence</span></div>
     <div class="tier-panel" role="tabpanel"></div></div>`,
   timeline: (b) => `<ol class="pb-timeline">${b.items.map((t) => `<li><span class="when mono">${esc(t.when)}</span><div><b>${esc(t.title)}</b><p>${esc(t.text)}</p>${t.out ? `<p class="out"><span class="mono">Deliverable</span> ${esc(t.out)}</p>` : ''}</div></li>`).join('')}</ol>`,
@@ -270,7 +270,12 @@ function drawDecide(wrap) {
 function drawTier(wrap, i) {
   const items = JSON.parse(wrap.dataset.tiers);
   const t = items[i];
-  $$('.tier-tab', wrap).forEach((b) => b.setAttribute('aria-selected', String(Number(b.dataset.i) === i)));
+  $$('.tier-tab', wrap).forEach((b) => {
+    const on = Number(b.dataset.i) === i;
+    b.setAttribute('aria-selected', String(on));
+    b.tabIndex = on ? 0 : -1; // roving tabindex: Tab enters the tab list once, arrows move within it
+  });
+  wrap.querySelector('.tier-panel').setAttribute('aria-label', `${t.n} ${t.title}`);
   wrap.querySelector('.tier-scale i').style.setProperty('--pos', `${(i / (items.length - 1)) * 100}%`);
   wrap.querySelector('.tier-panel').innerHTML = `
     <div class="tier-head"><span class="tier-n">${esc(t.n)}</span><div><b>${esc(t.title)}</b><span>${esc(t.risk)}</span></div></div>
@@ -295,6 +300,18 @@ function renderPlaybook(pb) {
   $$('.pb-tiers', host).forEach((w) => {
     drawTier(w, 0);
     w.addEventListener('click', (e) => { const b = e.target.closest('.tier-tab'); if (b) drawTier(w, Number(b.dataset.i)); });
+    w.addEventListener('keydown', (e) => {
+      const b = e.target.closest('.tier-tab');
+      if (!b) return;
+      const n = $$('.tier-tab', w).length;
+      const cur = Number(b.dataset.i);
+      const next = { ArrowRight: cur + 1, ArrowDown: cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, Home: 0, End: n - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      const i = (next + n) % n;
+      drawTier(w, i);
+      w.querySelector(`.tier-tab[data-i="${i}"]`).focus();
+    });
   });
   $$('.pb-decide', host).forEach((w) => {
     drawDecide(w);

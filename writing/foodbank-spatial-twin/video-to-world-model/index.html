@@ -25,9 +25,8 @@
   <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../../assets/css/main.css">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for language models">
   <link rel="alternate" type="application/atom+xml" href="/writing/feed.xml" title="Build notes by Somesh Mohapatra">
@@ -66,22 +65,22 @@
 <p>Part 1 was the why. This part is the first step of the pipeline: turning an 18-minute local news tour into 3D captures that sit in real metres. It is also the step where most of the judgment lives, because the video was shot for television, not for reconstruction.</p>
 <h2 id="start-by-reading-the-video-like-a-surveyor">Start by reading the video like a surveyor</h2>
 <p>A world model needs overlapping views of one space, so the first job is to pick zones, not to process the whole tour. I sampled one frame every ten seconds and scored each stretch of the video for camera movement, people in shot, and surfaces that reconstruct badly.</p>
-<div class="table-wrap"><table><thead><tr><th>Zone</th><th>Verdict</th></tr></thead><tbody><tr><td class="first">Pallet-racking aisle</td><td>Picked first. The camera moves around a bay and down the aisle, and one stretch has no people at all</td></tr><tr><td class="first">Volunteer sorting room</td><td>Picked. Clean shots, but the camera barely moves</td></tr><tr><td class="first">Client market</td><td>Picked. Good shelves, people block the centre</td></tr><tr><td class="first">Freezer and cooler doors</td><td>Skipped. Blank walls and fog</td></tr><tr><td class="first">Community kitchen</td><td>Trained later. Stainless steel is hard for splats</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Zone</th><th scope="col">Verdict</th></tr></thead><tbody><tr><td class="first">Pallet-racking aisle</td><td>Picked first. The camera moves around a bay and down the aisle, and one stretch has no people at all</td></tr><tr><td class="first">Volunteer sorting room</td><td>Picked. Clean shots, but the camera barely moves</td></tr><tr><td class="first">Client market</td><td>Picked. Good shelves, people block the centre</td></tr><tr><td class="first">Freezer and cooler doors</td><td>Skipped. Blank walls and fog</td></tr><tr><td class="first">Community kitchen</td><td>Trained later. Stainless steel is hard for splats</td></tr></tbody></table></div>
 <p>The racking aisle is also the zone that matters most for a warehouse twin: inventory locations, forklift paths and temperature zones all live there.</p>
 <h2 id="frames-and-why-the-automatic-picker-failed">Frames, and why the automatic picker failed</h2>
 <p>The script keeps the sharpest frame in each time bucket and crops off the broadcast graphics at the bottom of the screen.</p>
-<pre data-lang="bash"><code>scripts/ingest_and_build.sh --video-file tour.mp4 \
+<pre tabindex="0" data-lang="bash"><code>scripts/ingest_and_build.sh --video-file tour.mp4 \
     --start 305 --interval 4 --crop-bottom 264 --ingest-only</code></pre>
 <p>The obvious way to pick eight inputs from forty is to split the clip into equal segments and take the sharpest frame in each. On interview footage that fails: sharpness rewards in-focus faces, so it picked six nearly identical shots of the two hosts. I chose the inputs by hand for viewpoint spread and fewest people, and masked the hosts out with boxes.</p>
 <h2 id="the-world-model-poses-and-metric-depth-for-20-cents">The world model: poses and metric depth for 20 cents</h2>
 <p>The world model&#39;s pose task takes the frames and returns, for each one, where the camera was, a depth map in metres, and a confidence map. It costs 10 credits per image, and 1,000 credits is a dollar. Three zones from 20 frames came to 200 credits.</p>
 <p>The depth passed a simple sanity check. The first racking beam lands about 0.4 m above the lens, which is what you would expect on a real beam about 1.9 m off the floor.</p>
 <p>The fusion step is local and free. It unprojects every depth map, keeps the most confident sample per 1 cm voxel, and writes the result as Gaussians in both a browser format and OpenUSD.</p>
-<pre data-lang="bash"><code>.venv/bin/python scripts/atlas_twin.py pose
+<pre tabindex="0" data-lang="bash"><code>.venv/bin/python scripts/atlas_twin.py pose
 .venv/bin/python scripts/atlas_twin.py fuse
 .venv/bin/python scripts/atlas_twin.py site   # place the zones on one plan</code></pre>
 <p>Every paid stage writes its operation id to a state file before it waits, and sends an idempotency key derived from the request body, so a re-run resumes instead of paying again. The client also backs off on rate limits and gateway errors, honoring <code>Retry-After</code>:</p>
-<pre data-lang="python"><code>def req(self, method, path, body=None, *, idem=None, params=None, timeout=120):
+<pre tabindex="0" data-lang="python"><code>def req(self, method, path, body=None, *, idem=None, params=None, timeout=120):
     headers = {&quot;Idempotency-Key&quot;: idem} if idem else {}
     for attempt in range(6):
         r = self.s.request(method, self.base + path, json=body, params=params,
@@ -99,7 +98,7 @@
 <p>The fused captures look right from their source cameras and fall apart when you move. So the second route trains a real 3D Gaussian Splatting model per zone from 49 to 72 frames.</p>
 <p>The standard trainers rasterize with CUDA kernels, and the machine that builds this repo has no GPU. So <code>scripts/splat_train.py</code> implements the same method in plain PyTorch tensor code: project each Gaussian to the image, composite front to back, and optimize color, shape and opacity against the frames. With sparse rasterization it runs at about one second per step at 480 pixels on four CPU cores.</p>
 <p>The heart of it is compositing. Each pixel&#39;s color is a sum over the Gaussians that cover it, front to back, each weighted by its own opacity times the transmittance left by everything in front of it. On a GPU that is a loop per pixel. In tensor code it becomes one sorted list of (pixel, Gaussian) pairs and a <strong>segmented cumulative sum of log(1 − alpha)</strong>, so transmittance for every pair comes out of one <code>cumsum</code>:</p>
-<pre data-lang="python"><code>alpha = (opac[gid] * torch.exp(power.clamp(max=0.0))).clamp(max=0.99)
+<pre tabindex="0" data-lang="python"><code>alpha = (opac[gid] * torch.exp(power.clamp(max=0.0))).clamp(max=0.99)
 l1m = torch.log1p(-alpha).double()              # log(1 - alpha), stable for small alpha
 cs = torch.cumsum(l1m, 0)                       # running sum across all pairs, sorted by pixel then depth
 with torch.no_grad():                           # index of the first pair of each pixel&#39;s segment
@@ -114,7 +113,7 @@ img = torch.zeros(H * W, 3, device=dev).index_add(0, pix, w[:, None] * col[gid])
 <p>Pairs that would add less than 1/255 alpha are dropped before this step, and each Gaussian only touches pixels inside its visible extent. That is what keeps the work proportional to real coverage instead of image size times splat count.</p>
 <p>Two details made the difference on news footage:</p>
 <ul><li><strong>Background plates.</strong> The hosts are in nearly every frame. Under their masks, the loss sees pixels warped in from frames up to 15 seconds away, where the hosts had moved on. Without that, the space behind them trains to haze.</li><li><strong>Visual-hull carving.</strong> Because the hosts walk with the camera, the space they occupy gets densified into grey columns of splats. Every 250 steps the trainer removes splats that land on a host mask in most of the frames that see them.</li></ul>
-<pre data-lang="bash"><code>for z in racking market kitchen sorting; do
+<pre tabindex="0" data-lang="bash"><code>for z in racking market kitchen sorting; do
   python scripts/photoreal_twin.py frames --zone $z --video tour.mp4
   python scripts/photoreal_twin.py masks  --zone $z
   python scripts/photoreal_twin.py pose   --zone $z   # COLMAP

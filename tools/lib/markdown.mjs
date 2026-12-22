@@ -69,7 +69,7 @@ export function renderMarkdown(src, opts = {}) {
       const buf = [];
       for (i++; i < lines.length && !lines[i].startsWith('```'); i++) buf.push(lines[i]);
       i++;
-      out.push(`<pre${m[1] ? ` data-lang="${esc(m[1])}"` : ''}><code>${esc(buf.join('\n'))}</code></pre>`);
+      out.push(`<pre tabindex="0"${m[1] ? ` data-lang="${esc(m[1])}"` : ''}><code>${esc(buf.join('\n'))}</code></pre>`);
       continue;
     }
     if ((m = line.match(/^(#{2,4})\s+(.*)$/))) {
@@ -99,7 +99,7 @@ export function renderMarkdown(src, opts = {}) {
       const cells = (r) => r.trim().slice(1, -1).split('|').map((c) => c.trim());
       const head = cells(rows[0]);
       const body = rows.slice(/^\|[\s:|-]+\|$/.test(rows[1] || '') ? 2 : 1).map(cells);
-      out.push(`<div class="table-wrap"><table><thead><tr>${head.map((h) => `<th>${inline(h, opts)}</th>`).join('')}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c, j) => `<td${j === 0 ? ' class="first"' : ''}>${inline(c, opts)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      out.push(`<div class="table-wrap"><table><thead><tr>${head.map((h) => (h.trim() ? `<th scope="col">${inline(h, opts)}</th>` : '<td></td>')).join('')}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c, j) => `<td${j === 0 ? ' class="first"' : ''}>${inline(c, opts)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
       continue;
     }
     if ((m = line.match(/^\s*([-*]|\d+\.)\s/))) {
