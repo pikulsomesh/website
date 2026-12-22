@@ -215,11 +215,14 @@ function fill(html, name, content) {
 }
 
 /* ---------- Dates ---------- */
+// A data or content file edited but not yet committed counts as changed today, so a data
+// edit and the rebuild that follows it land in the same commit with the right date. Pages are
+// left out because this script itself rewrites them.
+const TODAY = new Date().toISOString().slice(0, 10);
 function lastModified(files) {
-  const dates = files.map((f) => {
-    try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', f], { cwd: ROOT, encoding: 'utf8' }).trim(); } catch { return ''; }
-  }).filter(Boolean).sort();
-  return dates.at(-1) || new Date().toISOString().slice(0, 10);
+  const git = (args) => { try { return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim(); } catch { return ''; } };
+  const dates = files.map((f) => (!f.endsWith('.html') && git(['status', '--porcelain', '--', f]) ? TODAY : git(['log', '-1', '--format=%cs', '--', f]))).filter(Boolean).sort();
+  return dates.at(-1) || TODAY;
 }
 
 /* ---------- llms.txt ---------- */
@@ -383,7 +386,10 @@ for (const [file, content] of Object.entries(outputs)) {
   const current = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '';
   // lastmod dates depend on commit history, so ignore them when checking.
   const norm = (s) => s.replace(/<lastmod>[^<]*<\/lastmod>|"dateModified":"[^"]*"/g, '');
-  if (norm(current) === norm(content)) continue;
+  if (current === content) continue;
+  // Only the dates moved: write them so sitemap lastmod and dateModified stay true,
+  // but don't fail the check, since they depend on commit history.
+  if (norm(current) === norm(content)) { if (!CHECK) fs.writeFileSync(target, content); continue; }
   stale.push(file);
   if (!CHECK) { fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, content); }
 }

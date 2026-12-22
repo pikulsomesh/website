@@ -513,6 +513,10 @@
       "repo": "https://github.com/pikulsomesh/michelin-kitchen-twin",
       "links": [
         {
+          "label": "Build notes",
+          "url": "/writing/michelin-kitchen-twin/"
+        },
+        {
           "label": "LinkedIn post",
           "url": "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7519170240069427200"
         }
@@ -574,7 +578,13 @@
         "React + Vite"
       ],
       "url": null,
-      "repo": "https://github.com/pikulsomesh/academic-matchmaker"
+      "repo": "https://github.com/pikulsomesh/academic-matchmaker",
+      "links": [
+        {
+          "label": "Build notes",
+          "url": "/writing/academic-matchmaker/"
+        }
+      ]
     },
     {
       "title": "Digital Twin History",
@@ -591,7 +601,13 @@
         "Vite"
       ],
       "url": "https://pikulsomesh.github.io/digital-twin-history/",
-      "repo": "https://github.com/pikulsomesh/digital-twin-history"
+      "repo": "https://github.com/pikulsomesh/digital-twin-history",
+      "links": [
+        {
+          "label": "Essay",
+          "url": "/writing/digital-twin-history/"
+        }
+      ]
     },
     {
       "title": "India Iceberg Index",
