@@ -286,10 +286,30 @@ function renderPlaybook(pb) {
     <section class="chapter" id="${esc(c.id)}">
       <span class="eyebrow">Chapter ${esc(c.num)}</span>
       <h2>${esc(c.title)}</h2>
+      <a class="chapter-permalink mono" href="${esc(c.id)}/">Chapter page →</a>
       <p class="chapter-lead">${esc(c.lead)}</p>
-      ${c.blocks.map((b) => (BLOCKS[b.type] ? BLOCKS[b.type](b) : '')).join('')}
+      ${chapterBlocks(c)}
     </section>`).join('');
 
+  wireBlocks(host);
+  collapseChapters(host);
+  spyChapters(host);
+}
+
+const chapterBlocks = (c) => c.blocks.map((b) => (BLOCKS[b.type] ? BLOCKS[b.type](b) : '')).join('');
+
+// A chapter on its own page (/playbook/<id>/): same blocks, same interactions.
+function renderChapter(pb) {
+  const host = $('#chapter-body');
+  if (!host) return;
+  const c = pb.chapters.find((x) => x.id === host.dataset.chapter);
+  if (!c) return;
+  host.innerHTML = `<section class="chapter" id="${esc(c.id)}">${chapterBlocks(c)}</section>`;
+  wireBlocks(host);
+}
+
+// Tiers, decision helper, cloud picker and expandable layers inside playbook blocks.
+function wireBlocks(host) {
   $$('.pb-tiers', host).forEach((w) => {
     drawTier(w, 0);
     w.addEventListener('click', (e) => { const b = e.target.closest('.tier-tab'); if (b) drawTier(w, Number(b.dataset.i)); });
@@ -327,9 +347,9 @@ function renderPlaybook(pb) {
     const b = e.target.closest('.layer-btn');
     if (b) b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'));
   });
+}
 
-  collapseChapters(host);
-
+function spyChapters(host) {
   // Scrollspy for the chapter index
   const links = $$('#toc a');
   if ('IntersectionObserver' in window) {
@@ -378,7 +398,7 @@ function collapseChapters(host) {
 
 /* Reading progress under the header, and a back-to-top button, on long pages. */
 function readingAids() {
-  const long = PAGE === 'playbook' || PAGE === 'article';
+  const long = ['playbook', 'playbook-chapter', 'article'].includes(PAGE);
   const header = $('.site-header');
   if (!long || !header) return;
   const bar = document.createElement('div');
@@ -515,6 +535,7 @@ async function boot() {
       renderLatestWriting(posts); renderWritingPage(posts);
     }
     if (PAGE === 'playbook') renderPlaybook(await getJSON('playbook.json'));
+    if (PAGE === 'playbook-chapter') renderChapter(await getJSON('playbook.json'));
     if (PAGE === 'research') renderResearch(await getJSON('publications.json'), site);
   } catch (err) {
     console.error('Content failed to load', err);
