@@ -456,8 +456,8 @@ function pubRow(p, label) {
 function renderResearch(pubs, site) {
   const list = $('#pubs');
   if (!list) return;
-  const asOf = site && site.scholar ? fmtDate(site.scholar) : pubs.stats.asOf;
-  $('#pub-stats').textContent = `${pubs.stats.citations} citations · h-index ${pubs.stats.hIndex} · i10-index ${pubs.stats.i10} · Google Scholar, as of ${asOf}`;
+  const asOf = site && site.citations ? fmtDate(site.citations) : pubs.stats.asOf;
+  $('#pub-stats').textContent = `${pubs.stats.citations} citations · h-index ${pubs.stats.hIndex} · i10-index ${pubs.stats.i10} · ${pubs.stats.source || 'Google Scholar'}, as of ${asOf}`;
   const groups = [
     ['Peer-reviewed', pubs.papers, 'Journal'],
     ['Preprints', pubs.preprints, 'Preprint'],

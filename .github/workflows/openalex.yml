@@ -1,0 +1,107 @@
+# Weekly citation refresh from OpenAlex (tools/sync_openalex.mjs).
+# Updates the numbers on the research page, rebuilds the static SEO files,
+# runs the site check and commits to main only when something changed.
+# Works OpenAlex credits to Somesh that the site does not list yet are added
+# automatically, unless tools/inbox/openalex-ignore.txt names them.
+# A failed scheduled run opens a GitHub issue so it does not go unnoticed.
+#
+# Uses the OPENALEX_API_KEY repository secret when it is set.
+name: OpenAlex refresh
+
+on:
+  schedule:
+    - cron: '0 11 * * 1' # Mondays 11:00 UTC (5 AM Chicago), before the Monday site refresh
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - tools/sync_openalex.mjs
+      - .github/workflows/openalex.yml
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+concurrency:
+  group: openalex-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+    steps:
+      # Full history: build_seo.mjs takes page dates from git log.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # On a pull request, only prove that the fetch (and the key) works.
+      - name: Dry run
+        if: github.event_name == 'pull_request'
+        run: node tools/sync_openalex.mjs --dry > "$RUNNER_TEMP/report.json" 2> "$RUNNER_TEMP/openalex.log"
+
+      - name: Fetch from OpenAlex
+        if: github.event_name != 'pull_request'
+        run: node tools/sync_openalex.mjs > "$RUNNER_TEMP/report.json" 2> "$RUNNER_TEMP/openalex.log"
+
+      - name: Rebuild and check
+        if: github.event_name != 'pull_request'
+        run: |
+          node tools/build_seo.mjs
+          node tools/check_site.mjs
+
+      - name: Summary
+        if: always()
+        run: |
+          # Shows whether the key was used (an invalid key fails the fetch with HTTP 401).
+          while IFS= read -r line; do echo "::notice title=OpenAlex::$line"; done < "$RUNNER_TEMP/openalex.log"
+          [ -s "$RUNNER_TEMP/report.json" ] || exit 0
+          {
+            echo '### OpenAlex refresh'
+            echo '```json'
+            node -e 'const r=require(process.argv[1]); console.log(JSON.stringify({stats:r.statsChanged||"unchanged", citesChanged:r.citesChanged.length, unmatchedOnSite:r.unmatchedOnSite, added:r.added},null,2))' "$RUNNER_TEMP/report.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit if changed
+        id: commit
+        if: github.event_name != 'pull_request'
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          before=$(git rev-parse HEAD)
+          git commit -q -m "Update citation counts from OpenAlex" -m "$(node -e 'const r=require(process.argv[1]); console.log(r.added.map(w=>`Added: ${w.title} (${w.year})`).join("\n"))' "$RUNNER_TEMP/report.json")"
+          git push origin HEAD:main
+          echo "before=$before" >> "$GITHUB_OUTPUT"
+          echo "after=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN do not start other workflows, so ping IndexNow here.
+      - name: IndexNow
+        if: steps.commit.outputs.after
+        continue-on-error: true
+        run: |
+          node tools/indexnow.mjs ${{ steps.commit.outputs.before }} ${{ steps.commit.outputs.after }}
+
+      # Make sure GitHub Pages republishes after a bot push.
+      - name: Request Pages build
+        if: steps.commit.outputs.after
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+
+      - name: Open an issue if the scheduled run failed
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "OpenAlex refresh failed ($(date -u +%F))" \
+            --assignee "${{ github.repository_owner }}" \
+            --body "The weekly citation refresh failed, so the research page numbers were not updated. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

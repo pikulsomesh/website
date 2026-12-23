@@ -1,10 +1,11 @@
 {
-  "_comment": "Complete record reconciled against the CV (Aug 2025) and Google Scholar (Oct 2026). 'cites' = Google Scholar count; coFirst marks co-first authorship. Add new entries at the top of each list. 'latest' feeds the featured item at the top of the research page; keep it to the newest one or two.",
+  "_comment": "Complete record reconciled against the CV (Aug 2025) and Google Scholar (Oct 2026). 'cites' = OpenAlex count, refreshed weekly by tools/sync_openalex.mjs; coFirst marks co-first authorship. Add new entries at the top of each list. 'latest' feeds the featured item at the top of the research page; keep it to the newest one or two.",
   "stats": {
-    "citations": "737",
-    "hIndex": 12,
-    "i10": 12,
-    "asOf": "Dec 2026"
+    "citations": "749",
+    "hIndex": 13,
+    "i10": 13,
+    "asOf": "Dec 2026",
+    "source": "OpenAlex"
   },
   "papers": [
     {
@@ -12,15 +13,22 @@
       "venue": "ACS Central Science",
       "title": "Design of Cytotoxic T Cell Epitopes by Machine Learning of Human Degrons",
       "url": "https://doi.org/10.1021/acscentsci.3c01544",
-      "cites": 3,
+      "cites": 4,
       "coFirst": true
+    },
+    {
+      "year": 2023,
+      "venue": "Database",
+      "title": "DISPEL: Database for Ascertaining the Best Medicinal Plants to Cure Human Diseases",
+      "url": "https://doi.org/10.1093/database/baad073",
+      "cites": 20
     },
     {
       "year": 2023,
       "venue": "ACS Central Science",
       "title": "A Model Ensemble Approach Enables Data-Driven Property Prediction for Chemically Deconstructable Thermosets in the Low-Data Regime",
       "url": "https://doi.org/10.1021/acscentsci.3c00502",
-      "cites": 41,
+      "cites": 44,
       "coFirst": true
     },
     {
@@ -28,35 +36,35 @@
       "venue": "Machine Learning: Science and Technology",
       "title": "Chemistry-Informed Macromolecule Graph Representation for Similarity Computation, Unsupervised and Supervised Learning (GLAMOUR)",
       "url": "https://doi.org/10.1088/2632-2153/ac545e",
-      "cites": 89
+      "cites": 70
     },
     {
       "year": 2022,
       "venue": "Advanced Science",
       "title": "Machine Learning Guides Peptide Nucleic Acid Flow Synthesis and Sequence Design",
       "url": "https://doi.org/10.1002/advs.202201988",
-      "cites": 24
+      "cites": 25
     },
     {
       "year": 2022,
       "venue": "Accounts of Materials Research",
       "title": "Learning Matter: Materials Design with Machine Learning and Atomistic Simulations",
       "url": "https://doi.org/10.1021/accountsmr.1c00238",
-      "cites": 137
+      "cites": 131
     },
     {
       "year": 2022,
       "venue": "Nature Chemistry",
       "title": "Bottlebrush Polymers with Flexible Enantiomeric Side Chains Display Differential Biological Properties",
       "url": "https://doi.org/10.1038/s41557-021-00826-8",
-      "cites": 102
+      "cites": 101
     },
     {
       "year": 2021,
       "venue": "Nature Chemistry",
       "title": "Deep Learning to Design Nuclear-Targeting Abiotic Miniproteins",
       "url": "https://doi.org/10.1038/s41557-021-00766-3",
-      "cites": 90,
+      "cites": 94,
       "coFirst": true
     },
     {
@@ -64,14 +72,14 @@
       "venue": "JACS Au",
       "title": "Deep Learning Enables Discovery of a Short Nuclear Targeting Peptide for Efficient Delivery of Antisense Oligomers",
       "url": "https://doi.org/10.1021/jacsau.1c00327",
-      "cites": 27
+      "cites": 30
     },
     {
       "year": 2021,
       "venue": "JACS Au",
       "title": "Synthetic Glycomacromolecules of Defined Valency, Absolute Configuration, and Topology Distinguish between Human Lectins",
       "url": "https://doi.org/10.1021/jacsau.1c00255",
-      "cites": 54
+      "cites": 52
     },
     {
       "year": 2020,
@@ -93,7 +101,7 @@
       "venue": "ACS Central Science",
       "title": "Quantitative Mapping of Molecular Substituents to Macroscopic Properties Enables Predictive Design of Oligoethylene Glycol-Based Lithium Electrolytes",
       "url": "https://doi.org/10.1021/acscentsci.0c00475",
-      "cites": 22,
+      "cites": 25,
       "coFirst": true
     },
     {
@@ -101,7 +109,7 @@
       "venue": "Journal of Materials Science",
       "title": "Systematic Investigation and In Vitro Biocompatibility Studies on Implantable Magnetic Nanocomposites for Hyperthermia Treatment of Osteoarthritic Knee Joints",
       "url": "https://doi.org/10.1007/s10853-017-1136-0",
-      "cites": 27
+      "cites": 23
     },
     {
       "year": 2017,
@@ -113,8 +121,7 @@
       "year": 2016,
       "venue": "J. Biotechnology and Biomaterials",
       "title": "Implantable Magnetic-Dielectric Composites for Prolonged Hyperthermia Treatment of Hepatic Lesions",
-      "url": "https://doi.org/10.4172/2155-952X.1000230",
-      "cites": 1
+      "url": "https://doi.org/10.4172/2155-952X.1000230"
     }
   ],
   "preprints": [
@@ -134,14 +141,15 @@
       "year": 2026,
       "venue": "arXiv · cs.LG",
       "title": "Simulating Infant Senses with Age-Tuned Networks",
-      "url": "https://arxiv.org/abs/2610.25377"
+      "url": "https://arxiv.org/abs/2610.25377",
+      "cites": 1
     },
     {
       "year": 2023,
       "venue": "ChemRxiv",
       "title": "Unsupervised Machine Learning Leads to an Abiotic Picomolar Peptide Ligand",
       "url": "https://scholar.google.com/citations?user=xIx9ENcAAAAJ&hl=en",
-      "cites": 3
+      "cites": 5
     },
     {
       "year": 2022,
@@ -155,7 +163,7 @@
       "venue": "ChemRxiv",
       "title": "AI-Assisted Chemical Reaction Impurity Prediction and Propagation",
       "url": "https://scholar.google.com/citations?user=xIx9ENcAAAAJ&hl=en",
-      "cites": 2
+      "cites": 1
     },
     {
       "year": 2022,
@@ -167,7 +175,8 @@
       "year": 2022,
       "venue": "arXiv",
       "title": "The (In)Effectiveness of Intermediate Task Training for Domain Adaptation and Cross-Lingual Transfer Learning",
-      "url": "https://arxiv.org/abs/2210.01091"
+      "url": "https://arxiv.org/abs/2210.01091",
+      "cites": 1
     },
     {
       "year": 2022,
@@ -181,7 +190,7 @@
       "venue": "arXiv",
       "title": "ICLR 2021 Challenge for Computational Geometry & Topology: Design and Results",
       "url": "https://arxiv.org/abs/2108.09810",
-      "cites": 18
+      "cites": 14
     }
   ],
   "chapters": [
@@ -190,7 +199,7 @@
       "venue": "Sustainable Agriculture Reviews, Springer",
       "title": "Impact of Cyclodextrin in Drug Delivery System: Current Status and Future Perspective",
       "url": "https://doi.org/10.1007/978-3-319-75190-0_10",
-      "cites": 4
+      "cites": 2
     },
     {
       "year": 2017,
@@ -460,7 +469,6 @@
       "venue": "Society of Operations Management, XVIII Annual International Conference",
       "title": "Passenger Demand Forecasting of Indian Aviation Industry",
       "url": "https://scholar.google.com/citations?user=xIx9ENcAAAAJ&hl=en",
-      "cites": 2,
       "kind": "Conference paper"
     }
   ],

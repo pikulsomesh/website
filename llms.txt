@@ -21,7 +21,7 @@ This is his personal site. Every page is static HTML; the content also lives in 
   - [10. How a program matures](https://someshmohapatra.in/playbook/maturity/): Data and AI programs that last move through recognizable stages, and each stage has a different job: understand, decide, ship, prove, widen and industrialize. Skipping a stage is how most programs stall. The early work is weighted toward listening and toward domain knowledge: architecture can be proposed quickly, but understanding how the business actually runs cannot.
   - [11. The scorecard](https://someshmohapatra.in/playbook/scorecard/): Model count, pilot count and people trained are activity metrics. They tell a leadership team nothing about whether the investment was worth making. These are the measures a program should be held to.
   - [12. What I avoid](https://someshmohapatra.in/playbook/not-do/): These are the commitments that are easy to make at the start of a program and hard to keep in month eight, when something is behind and a shortcut is available.
-- [Research](https://someshmohapatra.in/research/): 15 peer-reviewed papers, preprints, talks and a patent application
+- [Research](https://someshmohapatra.in/research/): 16 peer-reviewed papers, preprints, talks and a patent application
 - [Food Bank Spatial Twin](https://someshmohapatra.in/writing/foodbank-spatial-twin/): Build notes, a build series in 5 parts. A working digital twin of a representative Texas food bank, built from a public news video in seven days for about $1.54 of compute. No CAD drawings, no laser scans, no site visit. Five parts, from why to the full pipeline and the paper.
 - [Academic Matchmaker](https://someshmohapatra.in/writing/academic-matchmaker/): Build notes, a build series in 3 parts. How I built a private, in-browser search that matches a CV against 181,568 researchers at the world's top 200 universities. Covers fitting the index into a static site, semantic matching with a small model, and why concept tags had to come next.
 - [Michelin Kitchen Twin](https://someshmohapatra.in/writing/michelin-kitchen-twin/): Build notes, a build series in 5 parts. A browser-based digital twin of The French Laundry, a three-Michelin-star kitchen, running a full dinner service, modeled the way a factory is. Recipes are bills of materials, covers are the build plan, and a deterministic simulation drives a photoreal 3D kitchen and an operations dashboard.
@@ -53,7 +53,7 @@ Long-form write-ups of his own builds, with code and architecture. Feed: https:/
 ## Data
 
 - [Profile](https://someshmohapatra.in/assets/data/profile.json): roles, outcomes, recognition, certifications
-- [Publications](https://someshmohapatra.in/assets/data/publications.json): papers, talks, patent, Google Scholar metrics
+- [Publications](https://someshmohapatra.in/assets/data/publications.json): papers, talks, patent, citation metrics (OpenAlex)
 - [Playbook](https://someshmohapatra.in/assets/data/playbook.json): full playbook text
 - [Writing](https://someshmohapatra.in/assets/data/writing.json): essay titles, dates, excerpts and links
 - [FAQ](https://someshmohapatra.in/assets/data/faq.json): short answers about who he is and what he does
