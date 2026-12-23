@@ -416,8 +416,10 @@ const stale = [];
 for (const [file, content] of Object.entries(outputs)) {
   const target = path.join(ROOT, file);
   const current = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '';
-  // lastmod dates depend on commit history, so ignore them when checking.
-  const norm = (s) => s.replace(/<lastmod>[^<]*<\/lastmod>|"dateModified":"[^"]*"/g, '');
+  // lastmod dates depend on commit history, so ignore them when checking. Playbook
+  // chapter pages also take their published date from history, so ignore it there too.
+  const norm = (s) => s.replace(/<lastmod>[^<]*<\/lastmod>|"dateModified":"[^"]*"|<meta property="article:modified_time" content="[^"]*">/g, '')
+    .replace(file.startsWith('playbook/') ? /<meta property="article:published_time" content="[^"]*">/g : /$^/g, '');
   if (current === content) continue;
   // Only the dates moved: write them so sitemap lastmod and dateModified stay true,
   // but don't fail the check, since they depend on commit history.
