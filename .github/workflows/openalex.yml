@@ -32,7 +32,10 @@ jobs:
     env:
       OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
     steps:
+      # Full history: build_seo.mjs takes page dates from git log.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -80,7 +83,6 @@ jobs:
         if: steps.commit.outputs.after
         continue-on-error: true
         run: |
-          git fetch -q --deepen=1 origin main || true
           node tools/indexnow.mjs ${{ steps.commit.outputs.before }} ${{ steps.commit.outputs.after }}
 
       # Make sure GitHub Pages republishes after a bot push.
