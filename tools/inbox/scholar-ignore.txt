@@ -9,7 +9,6 @@ Cartilage Regeneration for treatment of Osteoarthritis using
 A Fault-Tolerant Inverter Using a New Fuzzy-Based Detection Algorithm
 Abstract 3106: Integrated in vitro and machine learning approaches for targeted drug screening in gliomas with concurrent NF1 and ATRX loss
 Observation of interfacial magnetic interaction in Eu-doped BiFeO3 and YMnO3 nanocomposites
-DISPEL: database for ascertaining the best medicinal plants to cure human diseases
 Bottlebrush Polymers with Discrete Sidechains Display Stereochemistry- and Conformation-Dependent Biological Properties
 Chemistry-informed Macromolecule Graph Representation for Similarity Computation and Supervised Learning
 learningmatter-mit/peptimizer: Initial Release

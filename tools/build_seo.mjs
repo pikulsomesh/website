@@ -274,7 +274,7 @@ ${buildNotesTxt()}
 ## Data
 
 - [Profile](${SITE}assets/data/profile.json): roles, outcomes, recognition, certifications
-- [Publications](${SITE}assets/data/publications.json): papers, talks, patent, Google Scholar metrics
+- [Publications](${SITE}assets/data/publications.json): papers, talks, patent, citation metrics (OpenAlex)
 - [Playbook](${SITE}assets/data/playbook.json): full playbook text
 - [Writing](${SITE}assets/data/writing.json): essay titles, dates, excerpts and links
 - [FAQ](${SITE}assets/data/faq.json): short answers about who he is and what he does
@@ -340,7 +340,7 @@ ${profile.certifications.map((c) => `- ${c}`).join('\n')}
 
 ## Research
 
-Google Scholar (${pubs.stats.asOf}): ${pubs.stats.citations} citations, h-index ${pubs.stats.hIndex}.
+${pubs.stats.source || 'Google Scholar'} (${pubs.stats.asOf}): ${pubs.stats.citations} citations, h-index ${pubs.stats.hIndex}.
 
 ### Peer-reviewed papers
 

@@ -170,11 +170,12 @@ GLAMOUR graph representations, deep learning for fast-flow peptide synthesis and
 
 ## Research
 
-Google Scholar (Dec 2026): 737 citations, h-index 12.
+OpenAlex (Dec 2026): 749 citations, h-index 13.
 
 ### Peer-reviewed papers
 
 - Design of Cytotoxic T Cell Epitopes by Machine Learning of Human Degrons. ACS Central Science, 2024. https://doi.org/10.1021/acscentsci.3c01544
+- DISPEL: Database for Ascertaining the Best Medicinal Plants to Cure Human Diseases. Database, 2023. https://doi.org/10.1093/database/baad073
 - A Model Ensemble Approach Enables Data-Driven Property Prediction for Chemically Deconstructable Thermosets in the Low-Data Regime. ACS Central Science, 2023. https://doi.org/10.1021/acscentsci.3c00502
 - Chemistry-Informed Macromolecule Graph Representation for Similarity Computation, Unsupervised and Supervised Learning (GLAMOUR). Machine Learning: Science and Technology, 2022. https://doi.org/10.1088/2632-2153/ac545e
 - Machine Learning Guides Peptide Nucleic Acid Flow Synthesis and Sequence Design. Advanced Science, 2022. https://doi.org/10.1002/advs.202201988

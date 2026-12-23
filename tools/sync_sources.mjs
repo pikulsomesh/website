@@ -1,15 +1,16 @@
 // Pulls fresh numbers and posts into assets/data/ from public sources.
 // No dependencies; Node 22+.
 //
-//   node sync_sources.mjs scholar            # citation stats + per-paper counts
+//   node sync_sources.mjs scholar            # papers missing from the site
 //   node sync_sources.mjs linkedin [url...]  # add LinkedIn posts (args or inbox)
 //   node sync_sources.mjs all                # both
 //
 // Add --dry to print what would change without writing.
 //
-// Google Scholar: parses the public profile page. If Scholar blocks the
-// request (captcha), counts are left alone and Semantic Scholar is used only
-// to spot papers the site does not list yet.
+// Google Scholar: parses the public profile page only to spot papers the site
+// does not list yet; it never changes counts. Citation numbers come from
+// OpenAlex (tools/sync_openalex.mjs, run weekly by GitHub Actions). If Scholar
+// blocks the request (captcha), Semantic Scholar is used for the same check.
 //
 // LinkedIn: there is no way to list a profile's posts without signing in, so
 // new posts come from links. Paste post URLs, one per line, into
@@ -89,7 +90,7 @@ function parseScholar(html) {
 async function scholar() {
   const pubs = read('publications.json');
   const listed = ['papers', 'preprints', 'chapters', 'patents', 'theses', 'other'].flatMap((k) => (pubs[k] || []).map((p) => ({ list: k, p })));
-  const out = { source: 'Google Scholar', statsChanged: false, citesChanged: [], newOnScholar: [] };
+  const out = { source: 'Google Scholar (new papers only; counts come from OpenAlex)', newOnScholar: [] };
   // Scholar items left off the site on purpose (thesis, reviews, other authors' merges).
   const ignored = fs.existsSync(IGNORE) ? fs.readFileSync(IGNORE, 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')) : [];
   const isIgnored = (t) => ignored.some((i) => sameTitle(i, t));
@@ -102,25 +103,15 @@ async function scholar() {
   } catch (e) { out.blocked = e.message; }
 
   if (page) {
-    const asOf = new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-    const stats = { citations: String(page.citations), hIndex: page.hIndex, i10: page.i10, asOf };
-    if (['citations', 'hIndex', 'i10'].some((k) => String(pubs.stats[k]) !== String(stats[k]))) {
-      out.statsChanged = { from: { ...pubs.stats }, to: stats };
-      pubs.stats = stats;
-    }
+    // Counts on the site come from OpenAlex (tools/sync_openalex.mjs); Scholar
+    // is only read here to spot papers the site does not list yet.
+    out.scholarStats = { citations: page.citations, hIndex: page.hIndex, i10: page.i10 };
     for (const row of page.rows) {
-      const hit = listed.find(({ p }) => sameTitle(p.title, row.title));
-      if (!hit) { if (!isIgnored(row.title)) out.newOnScholar.push(row); continue; }
-      if (row.cites && row.cites !== hit.p.cites) {
-        out.citesChanged.push({ title: hit.p.title, from: hit.p.cites ?? 0, to: row.cites });
-        hit.p.cites = row.cites;
-      }
+      if (!listed.some(({ p }) => sameTitle(p.title, row.title)) && !isIgnored(row.title)) out.newOnScholar.push(row);
     }
-    if (out.statsChanged || out.citesChanged.length) { write('publications.json', pubs, 2); changed = true; }
-    site.scholar = today;
   } else {
-    // Scholar blocked: only look for papers the site is missing; leave counts alone.
-    out.source = 'Semantic Scholar (Scholar blocked; counts not changed)';
+    // Scholar blocked: same check against Semantic Scholar.
+    out.source = 'Semantic Scholar (Scholar blocked)';
     try {
       const res = await get(`https://api.semanticscholar.org/graph/v1/author/${S2_AUTHOR}/papers?fields=title,year,venue,externalIds,citationCount&limit=200`);
       const data = JSON.parse(res.text).data || [];
@@ -241,9 +232,9 @@ async function linkedin() {
 
 if (cmd === 'scholar' || cmd === 'all') await scholar();
 if (cmd === 'linkedin' || cmd === 'all') await linkedin();
-// "updated" moves when content changed or a source was read successfully, so
-// the footer never claims freshness a run did not check.
-if (changed || site.scholar === today) site.updated = today;
+// "updated" moves when content changed, so the footer never claims freshness
+// a run did not bring.
+if (changed) site.updated = today;
 if (!DRY) fs.writeFileSync(SITE, `${JSON.stringify(site, null, 2)}\n`);
 report.site = site;
 console.log(JSON.stringify(report));

@@ -1,0 +1,4 @@
+# OpenAlex records the weekly refresh (tools/sync_openalex.mjs) should stop flagging
+# as missing from the research page. One DOI (10.xxxx/...) or title per line.
+# Book review, already on the site under "Other" with a shorter title.
+10.1557/mrs.2020.159
