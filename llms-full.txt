@@ -1437,7 +1437,7 @@ The full story, with links to every pull request, is in the repository's docs/ho
 
 ### Most small AI models have no independent score, what I learned building an open-weight model atlas
 
-https://someshmohapatra.in/writing/open-weight-model-atlas/ · 2026-12-24
+https://someshmohapatra.in/writing/open-weight-model-atlas/ · 2026-12-23
 
 I built a free atlas of open-weight AI models that run on ordinary devices. The most useful thing it found is not a ranking. It is how little evidence exists for most of the models people actually download, and what to do about that when you have to pick one.
 

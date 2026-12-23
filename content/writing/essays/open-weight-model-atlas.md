@@ -2,7 +2,7 @@
 title: Most small AI models have no independent score, what I learned building an open-weight model atlas
 description: I built a free atlas of open-weight AI models that run on ordinary devices. The most useful thing it found is not a ranking. It is how little evidence exists for most of the models people actually download, and what to do about that when you have to pick one.
 status: published
-date: 2026-12-24
+date: 2026-12-23
 topic: Models & inference
 tags: [open-weight models, small language models, edge ai, benchmarks, model selection, ai licensing]
 image: /assets/img/writing/essays/open-weight-model-atlas.jpg
