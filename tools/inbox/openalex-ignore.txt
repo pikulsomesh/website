@@ -2,3 +2,5 @@
 # as missing from the research page. One DOI (10.xxxx/...) or title per line.
 # Book review, already on the site under "Other" with a shorter title.
 10.1557/mrs.2020.159
+# Not Somesh's (confirmed 2026-12-23); OpenAlex credits it by mistake.
+Graph Theoritic Modelling and Analysis of Computer Integrated Manufacturing System

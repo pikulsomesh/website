@@ -1,8 +1,9 @@
 # Weekly citation refresh from OpenAlex (tools/sync_openalex.mjs).
 # Updates the numbers on the research page, rebuilds the static SEO files,
 # runs the site check and commits to main only when something changed.
-# Works the site does not list yet are never added automatically: they go
-# into one GitHub issue for a person to decide.
+# Works OpenAlex credits to Somesh that the site does not list yet are added
+# automatically, unless tools/inbox/openalex-ignore.txt names them.
+# A failed scheduled run opens a GitHub issue so it does not go unnoticed.
 #
 # Uses the OPENALEX_API_KEY repository secret when it is set.
 name: OpenAlex refresh
@@ -19,6 +20,7 @@ on:
 permissions:
   contents: write
   issues: write
+  pages: write
 
 concurrency:
   group: openalex-refresh
@@ -29,8 +31,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
-      # Where sync_openalex.mjs writes works the site does not list (runner temp dir).
-      OPENALEX_REPORT: /tmp/openalex-new.md
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -57,7 +57,7 @@ jobs:
           {
             echo '### OpenAlex refresh'
             echo '```json'
-            node -e 'const r=require(process.argv[1]); console.log(JSON.stringify({stats:r.statsChanged||"unchanged", citesChanged:r.citesChanged.length, unmatchedOnSite:r.unmatchedOnSite, newOnOpenAlex:r.newOnOpenAlex.map(w=>w.title)},null,2))' "$RUNNER_TEMP/report.json"
+            node -e 'const r=require(process.argv[1]); console.log(JSON.stringify({stats:r.statsChanged||"unchanged", citesChanged:r.citesChanged.length, unmatchedOnSite:r.unmatchedOnSite, added:r.added},null,2))' "$RUNNER_TEMP/report.json"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -70,7 +70,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           before=$(git rev-parse HEAD)
-          git commit -q -m "Update citation counts from OpenAlex"
+          git commit -q -m "Update citation counts from OpenAlex" -m "$(node -e 'const r=require(process.argv[1]); console.log(r.added.map(w=>`Added: ${w.title} (${w.year})`).join("\n"))' "$RUNNER_TEMP/report.json")"
           git push origin HEAD:main
           echo "before=$before" >> "$GITHUB_OUTPUT"
           echo "after=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -83,19 +83,19 @@ jobs:
           git fetch -q --deepen=1 origin main || true
           node tools/indexnow.mjs ${{ steps.commit.outputs.before }} ${{ steps.commit.outputs.after }}
 
-      - name: Flag works the site does not list
-        if: github.event_name != 'pull_request'
+      # Make sure GitHub Pages republishes after a bot push.
+      - name: Request Pages build
+        if: steps.commit.outputs.after
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+
+      - name: Open an issue if the scheduled run failed
+        if: failure() && github.event_name == 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          title='New papers on OpenAlex to review'
-          num=$(gh issue list --state open --search "\"$title\" in:title" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
-          if [ ! -f "$OPENALEX_REPORT" ]; then
-            if [ -n "$num" ]; then gh issue close "$num" --comment "All flagged works are now on the site or in tools/inbox/openalex-ignore.txt."; fi
-            exit 0
-          fi
-          if [ -n "$num" ]; then
-            gh issue edit "$num" --body-file "$OPENALEX_REPORT"
-          else
-            gh issue create --title "$title" --body-file "$OPENALEX_REPORT" --assignee "${{ github.repository_owner }}"
-          fi
+          gh issue create --title "OpenAlex refresh failed ($(date -u +%F))" \
+            --assignee "${{ github.repository_owner }}" \
+            --body "The weekly citation refresh failed, so the research page numbers were not updated. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

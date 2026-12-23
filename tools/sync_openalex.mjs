@@ -8,11 +8,11 @@
 // h-index, i10-index and per-paper counts), so they never mix with Google
 // Scholar's. A paper on the site that OpenAlex does not have shows no count.
 //
-// Papers OpenAlex credits to Somesh that the site does not list are never
-// added here: they are reported (and written as Markdown to the file named by
-// $OPENALEX_REPORT, which the workflow turns into a GitHub issue) so a person
-// decides. List a DOI or title in tools/inbox/openalex-ignore.txt to stop
-// flagging a record that is a duplicate or not wanted on the site.
+// Works OpenAlex credits to Somesh that the site does not list yet are added
+// automatically (journal articles to papers, preprints to preprints, and so
+// on). A work already on the site under another record (same DOI or title,
+// including the talks list) is not added twice. List a DOI or title in
+// tools/inbox/openalex-ignore.txt to keep a work off the site for good.
 //
 // Set OPENALEX_API_KEY to use a free OpenAlex key; without one the requests
 // share the anonymous limit, which is enough for this but can run out.
@@ -85,7 +85,7 @@ if (works.length < 20 || !author.summary_stats || author.cited_by_count < prev *
   throw new Error(`OpenAlex reply looks incomplete (${works.length} works, ${author.cited_by_count} citations, site has ${prev}); nothing changed`);
 }
 
-const report = { source: 'OpenAlex', author: author.id, statsChanged: false, citesChanged: [], unmatchedOnSite: [], newOnOpenAlex: [] };
+const report = { source: 'OpenAlex', author: author.id, statsChanged: false, citesChanged: [], unmatchedOnSite: [], added: [] };
 
 const asOf = new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const stats = { citations: String(author.cited_by_count), hIndex: author.summary_stats.h_index, i10: author.summary_stats.i10_index, asOf, source: 'OpenAlex' };
@@ -119,31 +119,38 @@ const ignored = fs.existsSync(IGNORE)
   ? fs.readFileSync(IGNORE, 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'))
   : [];
 const isIgnored = (w) => ignored.some((i) => (/^10\./.test(i) ? (w.doi || '').toLowerCase().endsWith(i.toLowerCase()) : sameTitle(i, w.title)));
+// Where a new work goes, by OpenAlex type; anything else lands in "other".
+const PLACE = { article: ['papers'], preprint: ['preprints'], 'book-chapter': ['chapters'], dissertation: ['theses'] };
+// Record types that are not publications to list on the site.
+const SKIP_TYPES = new Set(['paratext', 'erratum', 'retraction', 'peer-review', 'supplementary-materials', 'editorial', 'letter', 'dataset', 'other', 'book-review', 'conference-abstract']);
 const listedTitles = [...LISTS, 'conference'].flatMap((k) => (pubs[k] || []).map((p) => p.title));
-report.newOnOpenAlex = works
-  .filter((w) => !used.has(w.id) && !isIgnored(w) && !listedTitles.some((t) => sameTitle(t, w.title)))
-  .map((w) => ({ title: w.title, year: w.publication_year, type: w.type, venue: w.primary_location?.source?.display_name || null, doi: w.doi, cites: w.cited_by_count, openalex: w.id }));
+const found = works.filter((w) => w.title && !used.has(w.id) && !isIgnored(w)
+  && !SKIP_TYPES.has(w.type) && !listedTitles.some((t) => sameTitle(t, w.title)));
+for (const w of found) {
+  const [list, kind] = PLACE[w.type] || ['other', w.type.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())];
+  const entry = {
+    year: w.publication_year,
+    venue: w.primary_location?.source?.display_name || '',
+    title: w.title.replace(/<[^>]+>/g, '').trim(),
+    url: w.doi || w.primary_location?.landing_page_url || w.id,
+    ...(kind ? { kind } : {}),
+    ...(w.cited_by_count ? { cites: w.cited_by_count } : {}),
+  };
+  pubs[list] = pubs[list] || [];
+  // Newest first, like the rest of the file.
+  const at = pubs[list].findIndex((p) => (p.year || 0) <= entry.year);
+  pubs[list].splice(at < 0 ? pubs[list].length : at, 0, entry);
+  listedTitles.push(entry.title);
+  report.added.push({ list, title: entry.title, year: entry.year, venue: entry.venue, url: entry.url });
+}
 
 console.error(`OpenAlex: read ${works.length} works; ${author.cited_by_count} citations, h-index ${stats.hIndex}`);
-const changed = report.statsChanged || report.citesChanged.length || report.unmatchedOnSite.length;
-pubs._comment = (pubs._comment || '').replace(/'cites' = [^;.]+/, "'cites' = OpenAlex count, refreshed weekly by tools/sync_openalex.mjs");
+const changed = report.statsChanged || report.citesChanged.length || report.unmatchedOnSite.length || report.added.length;
+pubs._comment = (pubs._comment || '').replace("'cites' = Google Scholar count", "'cites' = OpenAlex count, refreshed weekly by tools/sync_openalex.mjs");
 writeJSON('publications.json', pubs);
 site.citations = today;
 if (changed) site.updated = today;
 delete site.scholar;
 if (!DRY) fs.writeFileSync(SITE, `${JSON.stringify(site, null, 2)}\n`);
-
-if (process.env.OPENALEX_REPORT && report.newOnOpenAlex.length && !DRY) {
-  const lines = report.newOnOpenAlex.map((w) => `- [ ] **${w.title}** (${w.year}${w.venue ? `, ${w.venue}` : ''}; ${w.type}; ${w.cites} citations) ${w.doi || w.openalex}`);
-  fs.writeFileSync(process.env.OPENALEX_REPORT, [
-    'OpenAlex credits these works to [Somesh Mohapatra](https://openalex.org/' + AUTHOR + ') but the site does not list them. They count toward the totals on the research page either way; nothing is added to the list without a person deciding.',
-    '',
-    ...lines,
-    '',
-    'For each one, either add it to `assets/data/publications.json` (then run `node tools/build_seo.mjs`), or put its DOI or title in `tools/inbox/openalex-ignore.txt` so the weekly run stops flagging it. If a work is not yours, also report it to OpenAlex so it leaves the totals.',
-    '',
-    `_Updated by the weekly OpenAlex refresh on ${today}._`,
-  ].join('\n'));
-}
 
 console.log(JSON.stringify(report));
