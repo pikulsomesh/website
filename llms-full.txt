@@ -1459,7 +1459,7 @@ Small models are also scored less often than larger ones. Among models with at l
 
 Even when a score exists, it frequently describes a different file. Of the 455 scored small models, 31% were scored as original weights that do not fit a 16 GB computer. What you would actually run is a compressed version, and none of the nearly 10,000 compressed files in the catalog has a benchmark score of its own.
 
-Only 93 of 3,981 small models (2.3%) have all three things a real decision needs: a score, a license someone has read, and a measured speed. Half have none of the three.
+Only 93 of 3,981 small models (2.3%) have all three things a real decision needs: a score, a license tier from the audit, and a measured speed. Half have none of the three.
 
  Five things that change how you pick a model
 
@@ -1500,8 +1500,6 @@ Writing these down is what makes the rest believable. It also saves the next per
  Built to run itself, at no cost
 
 The whole system runs on free infrastructure. GitHub Actions looks for new models every day, rebuilds every score every week as a pull request a person reviews, runs a watchdog four times a day that restarts missed updates and opens an issue on failure, and hosts the site on GitHub Pages. Dated snapshots of the data never change; corrections go into the next one. A reader can run a one-command speed test on their own machine and see the result before deciding to share it.
-
-I built it with AI coding agents doing much of the code, the data pipeline and the analysis, and I reviewed and own the result. The repository says so plainly, including which analyses no person has checked yet. An independent check by people is running now, and some per-model results are held back until it ends.
 
  What I would tell a team choosing a model
 
