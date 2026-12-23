@@ -10,6 +10,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+// Google wants a full ISO 8601 datetime with a timezone in JSON-LD dates (a bare date is
+// flagged as invalid for ProfilePage). Dates here are days, so pin them to midnight UTC,
+// which keeps the output the same on every build.
+export const ldDate = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d || '') ? `${d}T00:00:00+00:00` : d);
 import { parseFrontMatter, renderMarkdown } from './markdown.mjs';
 
 export const SERIES_NAME = 'Build notes';
@@ -162,8 +167,8 @@ function articleLD(site, p) {
         headline: p.title,
         description: p.description,
         image: imageList(site, p),
-        datePublished: p.date,
-        dateModified: p.updated,
+        datePublished: ldDate(p.date),
+        dateModified: ldDate(p.updated),
         author: author(site),
         publisher: { '@id': `${site}#person` },
         mainEntityOfPage: { '@id': `${site + p.path}#webpage` },
@@ -195,11 +200,11 @@ function seriesLD(site, s) {
         url: site + s.path,
         image: imageUrl(site, s),
         author: author(site),
-        datePublished: s.date,
-        dateModified: [s.updated, ...parts.map((p) => p.updated)].sort().at(-1),
+        datePublished: ldDate(s.date),
+        dateModified: ldDate([s.updated, ...parts.map((p) => p.updated)].sort().at(-1)),
         inLanguage: 'en',
         ...(s.topic ? { genre: s.topic } : {}),
-        hasPart: parts.map((p) => ({ '@type': 'TechArticle', '@id': `${site + p.path}#article`, headline: p.title, url: site + p.path, position: p.n, datePublished: p.date })),
+        hasPart: parts.map((p) => ({ '@type': 'TechArticle', '@id': `${site + p.path}#article`, headline: p.title, url: site + p.path, position: p.n, datePublished: ldDate(p.date) })),
         ...(ld ? { about: ld } : {}),
         ...(s.paper ? { citation: { '@type': 'ScholarlyArticle', name: s.paper_title || s.title, url: s.paper, author: { '@id': `${site}#person` } } } : {}),
       },

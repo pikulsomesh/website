@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { loadWriting, writingPages, seriesCardsHTML, essaysHTML, writingText, GENERATED, SERIES_NAME } from './lib/writing.mjs';
+import { loadWriting, writingPages, seriesCardsHTML, essaysHTML, writingText, GENERATED, SERIES_NAME, ldDate } from './lib/writing.mjs';
 import { atomFeed, FEED_PATH } from './lib/feed.mjs';
 import { chapterPages, chapterPath, PLAYBOOK_GENERATED } from './lib/playbook.mjs';
 
@@ -89,7 +89,7 @@ const article = (p) => ({
 
 function jsonld(page, modified) {
   const graph = [];
-  const web = (type, name, extra = {}) => ({ '@type': type, '@id': `${SITE + page.path}#webpage`, url: SITE + page.path, name, isPartOf: { '@id': `${SITE}#website` }, inLanguage: 'en', dateModified: modified, ...extra });
+  const web = (type, name, extra = {}) => ({ '@type': type, '@id': `${SITE + page.path}#webpage`, url: SITE + page.path, name, isPartOf: { '@id': `${SITE}#website` }, inLanguage: 'en', dateModified: ldDate(modified), ...extra });
   if (page.path === '') {
     graph.push(web('ProfilePage', 'Somesh Mohapatra, PhD, MBA', { mainEntity: { '@id': PERSON_ID }, about: { '@id': PERSON_ID }, primaryImageOfPage: IMAGE }), website, person);
   } else if (page.path === 'work/') {
@@ -110,7 +110,7 @@ function jsonld(page, modified) {
       image: IMAGE,
       author: { '@id': PERSON_ID },
       publisher: { '@id': PERSON_ID },
-      dateModified: modified,
+      dateModified: ldDate(modified),
       mainEntityOfPage: { '@id': `${SITE}playbook/#webpage` },
       articleSection: playbook.chapters.map((c) => c.title),
     }, crumbs('Playbook', page.path));
