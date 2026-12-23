@@ -29,7 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
-      OPENALEX_REPORT: ${{ runner.temp }}/openalex-new.md
+      # Where sync_openalex.mjs writes works the site does not list (runner temp dir).
+      OPENALEX_REPORT: /tmp/openalex-new.md
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
