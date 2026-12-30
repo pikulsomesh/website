@@ -48,7 +48,7 @@ const person = {
   url: SITE,
   image: `${SITE}assets/img/headshot.jpg`,
   jobTitle: 'Director, Analytics',
-  description: 'AI, data science and product leader. Director of Analytics at Caterpillar Inc.; MIT PhD in machine learning for molecular design and MIT Sloan MBA.',
+  description: 'AI and data leader. Director, Analytics at Caterpillar Inc.; MIT PhD in AI for Materials Science and Manufacturing and MIT Sloan MBA.',
   worksFor: { '@type': 'Organization', name: 'Caterpillar Inc.', url: 'https://www.caterpillar.com/' },
   homeLocation: { '@type': 'Place', name: profile.location, address: { '@type': 'PostalAddress', addressLocality: 'Dallas–Fort Worth', addressRegion: 'TX', addressCountry: 'US' } },
   alumniOf: [
@@ -57,13 +57,13 @@ const person = {
     { '@type': 'CollegeOrUniversity', name: 'Indian Institute of Technology Roorkee', sameAs: 'https://en.wikipedia.org/wiki/IIT_Roorkee' },
   ],
   hasCredential: [
-    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'PhD, Machine Learning for Molecular Design', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Massachusetts Institute of Technology' } },
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'PhD, AI for Materials Science and Manufacturing', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Massachusetts Institute of Technology' } },
     { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'MBA, Leaders for Global Operations', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'MIT Sloan School of Management' } },
     { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'B.Tech', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Indian Institute of Technology Roorkee' } },
     ...profile.certifications.map((name) => ({ '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name })),
   ],
-  award: profile.recognition.filter((r) => /award|medal/i.test(r.title)).map((r) => `${r.title} (${r.year})`),
-  knowsAbout: ['Artificial intelligence', 'Industrial AI', 'Digital twins', 'Agentic AI', 'Generative AI', 'Retrieval-augmented generation', 'Data science', 'Machine learning', 'Manufacturing analytics', 'Supply chain analytics', 'Product management', 'Molecular design', 'Graph neural networks'],
+  award: profile.awards.filter((r) => /award|medal/i.test(r.title)).map((r) => `${r.title} (${r.year})`),
+  knowsAbout: ['Artificial intelligence', 'Data strategy', 'Data governance', 'Knowledge graphs', 'AI platforms', 'Industrial AI', 'Digital twins', 'Agentic AI', 'Generative AI', 'Retrieval-augmented generation', 'Data science', 'Machine learning', 'Manufacturing analytics', 'Supply chain analytics', 'Product management', 'Molecular design', 'Graph neural networks'],
   knowsLanguage: ['English', 'Hindi', 'Odia', 'Bengali'],
   sameAs: [profile.links.linkedin, profile.links.scholar, profile.links.github, 'https://gomezbombarelli.mit.edu/someshm/'],
 };
@@ -196,12 +196,15 @@ const resumeHTML = () => profile.timeline.map((t) => `
 const buildId = (b) => b.repo.replace(/\/+$/, '').split('/').pop().toLowerCase();
 const buildsHTML = () => rows(profile.builds.map((b) => `<article class="card build" id="build-${esc(buildId(b))}"><div class="build-top"><span class="kicker mono">${esc(b.theme)}</span><span class="build-status is-${esc(b.state)}">${esc(b.status)}</span></div><h3><a href="${esc(b.url || b.repo)}" target="_blank" rel="noopener">${esc(b.title)}</a></h3><p class="build-problem">${esc(b.problem)}</p><p>${esc(b.text)}</p><ul class="tags build-stack" aria-label="Stack">${b.stack.map((x) => `<li class="tag">${esc(x)}</li>`).join('')}</ul><div class="build-links">${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">Live site ↗</a>` : ''}<a href="${esc(b.repo)}" target="_blank" rel="noopener">Code ↗</a>${(b.links || []).map((l) => (l.url.startsWith('/') ? `<a href="${esc(l.url)}">${esc(l.label)} →</a>` : `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)).join('')}</div></article>`));
 
-const workCardHTML = (w, root) => `<article class="card work${w.feature ? ' feature' : ''}" id="${esc(w.id)}"><span class="kicker mono">${esc(w.kicker)}</span><h3>${w.href ? `<a href="${root}${esc(w.href)}">${esc(w.title)}</a>` : esc(w.title)}</h3><p>${esc(w.text)}</p><div class="impact">${w.impact.map((m) => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('')}</div>${w.press || w.href ? `<div class="build-links">${w.press ? `<a href="${esc(w.press.url)}" target="_blank" rel="noopener">${esc(w.press.label)} ↗</a>` : ''}${w.href ? `<a href="${root}${esc(w.href)}">Papers, talks and patent →</a>` : ''}</div>` : ''}</article>`;
+const workCardHTML = (w, root) => `<article class="card work${w.feature ? ' feature' : ''}" id="${esc(w.id)}"><span class="kicker mono">${esc(w.kicker)}</span><h3>${w.href ? `<a href="${root}${esc(w.href)}">${esc(w.title)}</a>` : esc(w.title)}</h3><p>${esc(w.text)}</p>${w.impact.length ? `<div class="impact">${w.impact.map((m) => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('')}</div>` : ''}${w.press || w.href ? `<div class="build-links">${w.press ? `<a href="${esc(w.press.url)}" target="_blank" rel="noopener">${esc(w.press.label)} ↗</a>` : ''}${w.href ? `<a href="${root}${esc(w.href)}">Papers, talks and patent →</a>` : ''}</div>` : ''}</article>`;
 const buildStripHTML = () => rows(profile.builds.map((b) => `<li><a href="work/#build-${esc(buildId(b))}"><span class="kicker mono">${esc(b.theme)}</span><b>${esc(b.title)}</b></a></li>`));
 const latestWritingHTML = () => rows(posts.filter((p) => p.theme !== 'Talks & appearances').slice(0, 3).map((p) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="mono">${esc(fmtDate(p.date))}</span><b>${esc(p.title)}</b></a></li>`));
 
+const awardsHTML = () => rows(profile.awards.map((r) => `<li><span class="yr">${esc(r.year)}</span><div><b>${esc(r.title)}</b><span>${esc(r.text)}</span></div></li>`));
+
 const BLOCKS = {
   'index.html': {
+    awards: awardsHTML,
     timeline: timelineHTML,
     featured: () => rows(profile.work.filter((w) => w.home).map((w) => workCardHTML({ ...w, feature: false }, ''))),
     buildstrip: buildStripHTML,
@@ -220,6 +223,7 @@ const BLOCKS = {
   },
   'resume/index.html': {
     faq: faqHTML,
+    awards: awardsHTML,
     jobs: resumeHTML,
     certs: () => rows(profile.certifications.map((c) => `<li>${esc(c)}</li>`)),
     recog: () => rows(profile.recognition.map((r) => `<li>${esc(r.year)} · <b>${esc(r.title)}</b>. ${esc(r.text)}</li>`)),
@@ -257,7 +261,7 @@ function lastModified(files) {
 function llmsTxt() {
   return `# Somesh Mohapatra
 
-> Somesh Mohapatra, PhD, MBA, is an AI, data science and product leader: Director of Analytics at Caterpillar Inc., where his teams build digital twins and agentic AI for global manufacturing. MIT PhD in machine learning for molecular design, MIT Sloan MBA (Leaders for Global Operations), IIT Roorkee gold medalist. Based in Dallas–Fort Worth, Texas.
+> Somesh Mohapatra, PhD, MBA, is an AI and data leader: Director, Analytics at Caterpillar Inc., leading enterprise data strategy, an enterprise AI platform, rapid prototyping, and data science and AI for manufacturing. MIT PhD in AI for Materials Science and Manufacturing, MIT Sloan MBA (Leaders for Global Operations), IIT Roorkee gold medalist. Based in Dallas–Fort Worth, Texas.
 
 This is his personal site. Every page is static HTML; the content also lives in plain JSON under /assets/data/. A full plain-text version of the site is at ${SITE}llms-full.txt.
 
@@ -267,7 +271,7 @@ This is his personal site. Every page is static HTML; the content also lives in 
 - [Work](${SITE}work/): programs at Caterpillar with their business outcomes, open-source builds, and research
 - [Playbook](${SITE}playbook/): a complete point of view on running data and AI in an enterprise, in ${playbook.chapters.length} chapters
 ${playbook.chapters.map((c) => `  - [${c.num}. ${c.title}](${SITE}${chapterPath(c)}): ${c.lead}`).join('\n')}
-- [Research](${SITE}research/): ${pubs.papers.length} peer-reviewed papers, preprints, talks and a patent application
+- [Research](${SITE}research/): 15+ publications, preprints, talks and a US patent
 ${longform.series.filter((s) => s.published).map((s) => `- [${s.title}](${SITE}${s.path}): ${SERIES_NAME}, a build series in ${s.planned} parts. ${s.description}`).join('\n')}${longform.pages.some((p) => p.kind === 'series') ? '\n' : ''}- [Writing](${SITE}writing/): long-form build notes and essays, plus ${posts.length} essays published on LinkedIn on models and inference, agents and software, physical AI and AI at work, most in the Lab Series, The Human Loop and Digital Iron series
 - [Resume](${SITE}resume/): experience, education, certifications and FAQ
 ${buildNotesTxt()}
@@ -318,11 +322,15 @@ ${profile.timeline.map((t) => `### ${t.role} · ${t.org} (${t.years})\n\n${t.poi
 
 ## Selected work
 
-${profile.work.map((w) => `### ${w.title} (${w.kicker})\n\n${w.text} Impact: ${w.impact.map((m) => `${m.value} ${m.label}`).join('; ')}.${w.press ? ` Press: ${w.press.url}` : ''}`).join('\n\n')}
+${profile.work.map((w) => `### ${w.title} (${w.kicker})\n\n${w.text}${w.impact.length ? ` Impact: ${w.impact.map((m) => `${m.value} ${m.label}`).join('; ')}.` : ''}${w.press ? ` Press: ${w.press.url}` : ''}`).join('\n\n')}
 
 ## Capabilities
 
 ${profile.pillars.map((p) => `- ${p.title}: ${p.text}`).join('\n')}
+
+## Awards
+
+${profile.awards.map((r) => `- ${r.year}: ${r.title}. ${r.text}`).join('\n')}
 
 ## Recognition
 
@@ -330,7 +338,7 @@ ${profile.recognition.map((r) => `- ${r.year}: ${r.title}. ${r.text}`).join('\n'
 
 ## Education
 
-- PhD, Machine Learning for Molecular Design, Massachusetts Institute of Technology (2018 – 2022). Advisor: Prof. Rafael Gómez-Bombarelli.
+- PhD, AI for Materials Science and Manufacturing, Massachusetts Institute of Technology (2018 – 2022). Advisor: Prof. Rafael Gómez-Bombarelli.
 - MBA, Leaders for Global Operations (dual degree), MIT Sloan School of Management (2021 – 2022).
 - B.Tech, Indian Institute of Technology Roorkee (2014 – 2017). Institute Gold Medal, rank 1 of 110.
 

@@ -2,6 +2,22 @@
   {
     "series": null,
     "vol": null,
+    "title": "Three flips through every stack of pancakes",
+    "date": "2026-12-30",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7544130615764267008",
+    "excerpt": "Can three flips take you through every possible stack of pancakes? Take a stack of pancakes, all of different sizes. You can flip the whole stack, flip all but the bottom pancake, or flip all but the bottom two. In 2016, Joe Sawada at University of…",
+    "tags": [
+      "combinatorics",
+      "graphtheory",
+      "leanprover",
+      "mathematics",
+      "pancakesorting"
+    ],
+    "theme": "Models & inference"
+  },
+  {
+    "series": null,
+    "vol": null,
     "title": "An atlas of open-weight models you can run on your own laptop",
     "date": "2026-12-14",
     "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7538080793982685184",
@@ -14,6 +30,32 @@
       "computervision"
     ],
     "theme": "Models & inference"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "Ed Rapp and leadership",
+    "date": "2026-12-10",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7536634721263312896",
+    "excerpt": "Ed Rapp and Leadership. I have never met Ed, nor have we overlapped at Caterpillar Inc., however, his anecdotes have always been one of the strongest leadership examples for me. On my first day at Caterpillar, Parthasarathi Lakshmanan gifted me the…",
+    "tags": [],
+    "theme": "AI & work"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "Day 1 at NVIDIA GTC in Washington, D.C.",
+    "date": "2026-12-02",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7533925192012775424",
+    "excerpt": "Day 1 at GTC here in Washington, D.C. has been super fun, with Caterpillar Inc. being highlighted in the NVIDIA spotlights a number of times. I am looking forward to the rest of GTC and seeing how everything plays out around the conference.",
+    "tags": [
+      "ai",
+      "caterpillar",
+      "digitaltwins",
+      "gtc",
+      "nvidia"
+    ],
+    "theme": "AI & work"
   },
   {
     "series": null,
@@ -152,6 +194,60 @@
     "excerpt": "System One Models or Contrastive Language Models have taken the feeds by storm with Jev by TypeSafe AI (super-cheap API), Julia-1 by Supersonic Labs (at 144M), and recently CLM-8B by Stanford University and NVIDIA(open source, 8B). What…",
     "tags": [],
     "theme": "Models & inference"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "An MBA in 2026/27: to do or not to do",
+    "date": "2026-09-15",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7505597564180643840",
+    "excerpt": "MBA in 2026/27 - To do or not to do! I decided to apply for an MBA at MIT Sloan School of Management as a part of the MIT Leaders for Global Operations (LGO) in 2020 - in the middle of the pandemic, and right after an internship (and return offer)…",
+    "tags": [
+      "linkedintopmba",
+      "m7",
+      "mba"
+    ],
+    "theme": "AI & work"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "Reading Addy's work on agentic engineering",
+    "date": "2026-09-11",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7504313028306432001",
+    "excerpt": "Have been a fan of Addy's whitepapers on Agentic Engineering at Google, and now this book. Going to be a fun read!",
+    "tags": [],
+    "theme": "Agents & software"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "Operationalizing AI safely at scale",
+    "date": "2026-09-08",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7502913778188144640",
+    "excerpt": "Having spent years building generative AI architectures and leading enterprise AI teams, one reality is clear: technical depth and traditional business strategy are only the baseline. The real challenge for enterprise leaders today is…",
+    "tags": [
+      "agenticai",
+      "aigovernance",
+      "aileadership",
+      "chiefaiofficer",
+      "enterpriseai"
+    ],
+    "theme": "AI & work"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "With MIT LGO alumni and interns at Caterpillar",
+    "date": "2026-09-04",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7501431793787498496",
+    "excerpt": "Amazing time spent with MIT Leaders for Global Operations (LGO) alumni and interns at Caterpillar Inc. Thank you for the great conversations - Melissa, Paige, Kyle, Mark, M. Patrick, Donald, Marine, Panayiota, Krishna and Edward!",
+    "tags": [
+      "mitalumni",
+      "mitsloan",
+      "teamcaterpillar"
+    ],
+    "theme": "AI & work"
   },
   {
     "series": "Lab Series",
@@ -586,6 +682,22 @@
     "theme": "AI & work"
   },
   {
+    "series": null,
+    "vol": null,
+    "title": "Meeting the incoming MIT LGO interns",
+    "date": "2026-05-08",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7458621491811708928",
+    "excerpt": "Great conversations this week with the incredible MIT Leaders for Global Operations (LGO) community — and especially energizing to meet the incoming interns and future leaders who will be joining Caterpillar soon.",
+    "tags": [
+      "caterpillarcareers",
+      "engineeringleadership",
+      "manufacturingtransformation",
+      "mitlgo",
+      "mining"
+    ],
+    "theme": "AI & work"
+  },
+  {
     "series": "Digital Iron",
     "vol": 18,
     "title": "Powering Up the Predictive Plant",
@@ -714,6 +826,22 @@
     "theme": "Agents & software"
   },
   {
+    "series": null,
+    "vol": null,
+    "title": "Weekend read: The Infinity Machine",
+    "date": "2026-04-24",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7453495477934804992",
+    "excerpt": "Weekend Read: The Infinity Machine and the Vision Behind DeepMind The long commute to the Caterpillar Inc. Irving office provides the perfect window for Audible, and my latest listen has been phenomenal.",
+    "tags": [
+      "artificialintelligence",
+      "bookrecommendation",
+      "deepmind",
+      "demishassabis",
+      "techleadership"
+    ],
+    "theme": "AI & work"
+  },
+  {
     "series": "The Human Loop",
     "vol": 15,
     "title": "Ground Truth in Manufacturing",
@@ -762,6 +890,22 @@
     "theme": "Physical AI"
   },
   {
+    "series": null,
+    "vol": null,
+    "title": "Completing the CMA and CFA Level I",
+    "date": "2026-04-17",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7450922775130845184",
+    "excerpt": "Completed CMA and CFA L1 - Deep dive into accounting and finance. I recently completed both parts of the Certified Management Accountant: CMA® certification through the Institute of Management Accountants (IMA). The backstory: This journey started…",
+    "tags": [
+      "businessstrategy",
+      "cma",
+      "finance",
+      "managementaccounting",
+      "mitsloan"
+    ],
+    "theme": "AI & work"
+  },
+  {
     "series": "Lab Series",
     "vol": 17,
     "title": "Eliminating the KV Cache Bottleneck",
@@ -791,6 +935,32 @@
       "engineeringleadership",
       "gtc2026"
     ],
+    "theme": "AI & work"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "Congratulations to Soumya on SpaceRelays",
+    "date": "2026-04-14",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7449874087868391424",
+    "excerpt": "Huge congratulations to Soumya on starting SpaceRelays and scaling the team significantly in India. Soumya is wrapping up his PhD at Massachusetts Institute of Technology / MIT Media Lab / MIT.nano and brings a rare combination of deep academic…",
+    "tags": [
+      "deeptech",
+      "india",
+      "opticalcommunication",
+      "satellitecommunication",
+      "startup"
+    ],
+    "theme": "AI & work"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "An interactive view of the India Iceberg Index",
+    "date": "2026-04-09",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7448109825173008384",
+    "excerpt": "Thank you, Param Chavan, for the shout-out! Also, I wanted to share the Streamlit application to interactively visualize the data",
+    "tags": [],
     "theme": "AI & work"
   },
   {
@@ -1334,6 +1504,22 @@
   {
     "series": null,
     "vol": null,
+    "title": "The digital twin isn't just a concept",
+    "date": "2026-01-30",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7422849791123980288",
+    "excerpt": "The Digital Twin isn't just a concept. It’s powering our $67B year. I’ll pause my usual technical \"Lab\" series today because something massive just happened on the Caterpillar Inc. Q4 Earnings Call.",
+    "tags": [
+      "caterpillar",
+      "digitaltwin",
+      "industrialai",
+      "nvidia",
+      "omniverse"
+    ],
+    "theme": "Physical AI"
+  },
+  {
+    "series": null,
+    "vol": null,
     "title": "From the keynote vision to the booth demo at CES 2026",
     "date": "2026-01-28",
     "url": "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7422276261064126465",
@@ -1492,6 +1678,22 @@
     "theme": "Physical AI"
   },
   {
+    "series": null,
+    "vol": null,
+    "title": "CES 2026: from the keynote stage to the shop floor",
+    "date": "2026-01-09",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7415482675425136640",
+    "excerpt": "From the Keynote Stage to the Shop Floor. That’s a wrap on #CES2026! It’s one thing to talk about \"Industrial AI\" in the abstract. It’s another to stand next to the machines that build the world—and show exactly how we are digitizing them.",
+    "tags": [
+      "caterpillar",
+      "ces2026",
+      "digitaltwin",
+      "industrialai",
+      "nvidia"
+    ],
+    "theme": "Talks & appearances"
+  },
+  {
     "series": "Lab Series",
     "vol": 2,
     "title": "Vector Search at 1.5 Billion Scale: It’s Not About the Embeddings, It’s About the Plumbing",
@@ -1522,6 +1724,38 @@
       "hbr"
     ],
     "theme": "AI & work"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "Presenting at CES 2026: Caterpillar and NVIDIA",
+    "date": "2026-01-06",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7414131502076162049",
+    "excerpt": "Building the Future of Manufacturing: Caterpillar x NVIDIA at #CES2026 I’m thrilled to be in Las Vegas for CES representing Caterpillar Inc.! I am presenting on our work leveraging NVIDIA Omniverse to create a high-fidelity digital twin of our…",
+    "tags": [
+      "caterpillar",
+      "ces2026",
+      "digitaltwin",
+      "nvidia",
+      "omniverse"
+    ],
+    "theme": "Talks & appearances"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "Caterpillar in Jensen Huang's CES 2026 keynote",
+    "date": "2026-01-05",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7414074299692539905",
+    "excerpt": "Big moment at CES 2026! Caterpillar’s autonomous equipment took center stage during Jensen Huang’s keynote, showcasing how NVIDIA-enabled robotics and AI are transforming construction and mining.",
+    "tags": [
+      "autonomousequipment",
+      "ces2026",
+      "constructiontech",
+      "innovation",
+      "miningtech"
+    ],
+    "theme": "Physical AI"
   },
   {
     "series": "Digital Iron",
@@ -1574,6 +1808,22 @@
   {
     "series": null,
     "vol": null,
+    "title": "A shout-out to Junru on a Nike internship",
+    "date": "2025-12-23",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7409081566813073410",
+    "excerpt": "Shout out to Junru for such an amazing internship at Nike! Looking forward to reading your thesis - Multi-agent buyer–seller negotiation framework under limited information!",
+    "tags": [
+      "ai",
+      "internship",
+      "mit",
+      "nike",
+      "research"
+    ],
+    "theme": "AI & work"
+  },
+  {
+    "series": null,
+    "vol": null,
     "title": "42% of India’s workforce is exposed to AI. But not where you think",
     "date": "2025-12-19",
     "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7407910847194361856",
@@ -1584,6 +1834,68 @@
       "futureofwork",
       "generativeai",
       "india"
+    ],
+    "theme": "AI & work"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "Trying Google Labs' Disco",
+    "date": "2025-12-12",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7405099821230886913",
+    "excerpt": "Just discovered Google Labs’ new experiment – Disco – and I’m blown away! The first feature, GenTabs, feels like a game changer. Imagine turning your open tabs into a custom, interactive web app that automatically pulls relevant info from across the…",
+    "tags": [
+      "ai",
+      "disco",
+      "gentabs",
+      "googlelabs",
+      "innovation"
+    ],
+    "theme": "Agents & software"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "Resilient systems beat fast recovery",
+    "date": "2025-12-11",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7404773185839439875",
+    "excerpt": "When we launched our supply resilience initiatives at Caterpillar Inc., the goal was never about recovering faster from disruptions - it was about building systems robust enough that we wouldn't face constant recovery mode in the first place.",
+    "tags": [
+      "leadership",
+      "manufacturing",
+      "operationalexcellence",
+      "supplychainresilience"
+    ],
+    "theme": "AI & work"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "Quiet excellence in GenAI leadership",
+    "date": "2025-12-08",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7403769067901317121",
+    "excerpt": "Quiet excellence in GenAI leadership! What impresses me most about JPMorganChase’s GenAI journey is how thoughtfully they’ve scaled both internal and client-facing capabilities and stayed firmly within the necessary guardrails",
+    "tags": [
+      "compliance",
+      "financialservices",
+      "genai",
+      "leadership",
+      "responsibleai"
+    ],
+    "theme": "AI & work"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "Leadership is neurological",
+    "date": "2025-12-04",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7402319522965168128",
+    "excerpt": "Leadership Is Neurological Most leaders unknowingly overload one part of their brain—the prefrontal cortex (PFC). It’s the hub for planning, decision-making, and self-regulation, but it fatigues quickly.",
+    "tags": [
+      "cognitiveload",
+      "leadership",
+      "neuroscience",
+      "productivity"
     ],
     "theme": "AI & work"
   },
@@ -1654,6 +1966,38 @@
   {
     "series": null,
     "vol": null,
+    "title": "A new frontier for 3D modeling",
+    "date": "2025-11-22",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7397813419216834560",
+    "excerpt": "A New Frontier for 3D Modeling: From Painful CAD to Limitless Possibilities For years, the most painful aspect of 3D modeling in manufacturing and design has been the creation and maintenance of the models themselves.",
+    "tags": [
+      "ai",
+      "digitaltwin",
+      "innovation",
+      "manufacturing",
+      "nvidiaomniverse"
+    ],
+    "theme": "Physical AI"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "A textbook on machine learning systems",
+    "date": "2025-11-19",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7396966750744952832",
+    "excerpt": "Excited to see \"Introduction to Machine Learning Systems\" by Prof. Vijay Janapa Reddi (Harvard University) shaping up to be a magnum opus for the field!",
+    "tags": [
+      "ai",
+      "engineering",
+      "machinelearning",
+      "mlsystems",
+      "technicaleducation"
+    ],
+    "theme": "Models & inference"
+  },
+  {
+    "series": null,
+    "vol": null,
     "title": "Machine Learning is Just Nested Optimization",
     "date": "2025-11-11",
     "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7393833999363764225",
@@ -1666,6 +2010,16 @@
       "datascience"
     ],
     "theme": "Models & inference"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "We have all the data, but where is the information?",
+    "date": "2025-11-11",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7393831928539488256",
+    "excerpt": "\"We have all the data, but where is the information?\" This question from Brian Weller stuck with me during my work on information architecture for electrified minesites. We were drowning in data streams, yet insights remained elusive.",
+    "tags": [],
+    "theme": "AI & work"
   },
   {
     "series": null,
@@ -1702,6 +2056,54 @@
   {
     "series": null,
     "vol": null,
+    "title": "Back at MIT for the LGO Operating Committee",
+    "date": "2025-09-17",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7374132397799321600",
+    "excerpt": "Back on campus at Massachusetts Institute of Technology for the LGO Operating Committee meeting! As an alumnus of the MIT Leaders for Global Operations (LGO) program, it’s always inspiring to return and see the incredible work happening here.",
+    "tags": [
+      "caterpillar",
+      "innovation",
+      "leadership",
+      "lgo",
+      "mit"
+    ],
+    "theme": "AI & work"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "Finding our peptide patent on Google Patents",
+    "date": "2025-09-14",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7372848640937099264",
+    "excerpt": "What a pleasant surprise! Just stumbled upon our patent \"Designing Antisense Oligonucleotide Delivery Peptides by Interpretable Machine Learning\" on Google Patents (US20250228954A1).",
+    "tags": [
+      "biotechnology",
+      "drugdelivery",
+      "machinelearning",
+      "patents",
+      "research"
+    ],
+    "theme": "AI & work"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "100 years of Caterpillar",
+    "date": "2025-08-28",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7366633225055555585",
+    "excerpt": "Celebrating 100 Years of Making Progress Possible! 🎉🚜 We’re proud to honor the Caterpillar Centennial with our iconic Centennial Trailer right here in Irving, Texas!",
+    "tags": [
+      "cat100",
+      "caterpillar",
+      "centennialcelebration",
+      "innovation",
+      "irvingtexas"
+    ],
+    "theme": "AI & work"
+  },
+  {
+    "series": null,
+    "vol": null,
     "title": "Context Engineering >> Prompt Engineering",
     "date": "2025-07-24",
     "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7354146292031238147",
@@ -1714,6 +2116,22 @@
       "generativeai"
     ],
     "theme": "Agents & software"
+  },
+  {
+    "series": null,
+    "vol": null,
+    "title": "Christopher Mark and mine safety",
+    "date": "2025-07-19",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7352440403779837952",
+    "excerpt": "Reading Michael Lewis's book - What Is Government - on #ChristopherMark — a former coal miner turned government engineer who revolutionized mine safety—has me reflecting on our industry's transformation.",
+    "tags": [
+      "autonomy",
+      "electrification",
+      "innovation",
+      "mining",
+      "safety"
+    ],
+    "theme": "AI & work"
   },
   {
     "series": null,

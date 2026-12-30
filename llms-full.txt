@@ -8,23 +8,23 @@ Dallas–Fort Worth, Texas. LinkedIn: https://www.linkedin.com/in/pikulsomesh/ �
 
 ### Who is Somesh Mohapatra?
 
-Somesh Mohapatra, PhD, MBA, is an AI, data science and product leader. He is Director of Analytics at Caterpillar Inc., where his teams build digital twins and agentic AI for global manufacturing. He holds a PhD in machine learning for molecular design from MIT and an MBA from MIT Sloan's Leaders for Global Operations program.
+Somesh Mohapatra, PhD, MBA, is an AI and data leader, Director, Analytics at Caterpillar, with an MIT PhD and MBA, who leads enterprise data, AI platform and manufacturing AI teams and still builds hands-on.
 
 ### What does Somesh Mohapatra do at Caterpillar?
 
-He is Director of Analytics and Head of Data Science and Product Management for Caterpillar's Modern Manufacturing digital platform, covering predictive maintenance, inventory, dynamic scheduling, connected assets and operational metrics across 150+ facilities. Earlier at Caterpillar he was chief of staff for strategy in the $15B Resource Industries segment, led minesite electrification analytics, and built ChatDocs, a GenAI platform for supplier contracts that earned the CEO Award.
+He leads the enterprise data context layer, an enterprise AI experience platform, rapid prototyping, and data science and AI engineering for manufacturing. Earlier at Caterpillar he headed data science and product management for the Modern Manufacturing digital platform, was chief of staff in the $15B Resource Industries segment, led minesite electrification analytics, and designed and led GenAI document processing.
 
 ### How large are the teams and programs Somesh Mohapatra has led?
 
-He is accountable for a 100+ person organization as a leader of leaders, with nine direct reports and managers of data scientists, AI and GenAI engineers, simulation developers and product managers across the US and India, and owns the AI and product roadmap for a manufacturing digital platform scoped to 150+ facilities; the platform program runs on a $30M annual budget. Earlier at Caterpillar he co-led a supply resiliency program covering 1.5 million parts, 7,000+ suppliers and $20B of annual spend, and did strategy and capital-allocation work for the $15B Resource Industries segment. As a startup co-founder he grew a team from two to 30 people with full P&L ownership.
+120 people today, as a leader of leaders, with an AI platform that is designed for about 150,000 people. Earlier: a team of about 90 that he built in India for the manufacturing digital platform, including full-time employees and contractors, and a 30-person team at his startup.
 
 ### Where did Somesh Mohapatra study?
 
-He earned a PhD in machine learning for molecular design at MIT, advised by Prof. Rafael Gómez-Bombarelli, a dual-degree MBA from the MIT Sloan Leaders for Global Operations program, and a B.Tech from IIT Roorkee, where he won the Institute Gold Medal as rank 1 of 110.
+He earned a PhD in AI for Materials Science and Manufacturing at MIT, advised by Prof. Rafael Gómez-Bombarelli, a dual-degree MBA from the MIT Sloan Leaders for Global Operations program, and a B.Tech from IIT Roorkee, where he won the Institute Gold Medal as rank 1 of 110.
 
 ### What is Somesh Mohapatra's research about?
 
-His research applies machine learning to molecules, materials and manufacturing: graph representations of macromolecules (GLAMOUR), deep learning for peptide design and fast-flow peptide synthesis, and reaction impurity prediction for drug manufacturing. He has 15+ peer-reviewed papers, including two in Nature Chemistry and several in ACS Central Science, and a US patent application on AI-designed drug delivery peptides.
+His research applies machine learning to molecules, materials and manufacturing: graph representations of macromolecules (GLAMOUR), deep learning for peptide design and fast-flow peptide synthesis, and reaction impurity prediction for drug manufacturing. He has 15+ publications, including Nature journals and American Chemical Society (ACS) journals, with work in top AI conferences such as NeurIPS, ICML and ICLR (including workshops). He is a co-inventor on US Patent 12,806,277 (2026).
 
 ### How does Somesh Mohapatra approach enterprise AI?
 
@@ -44,52 +44,80 @@ He is based in the Dallas–Fort Worth area of Texas and works across the US, UK
 
 ## Experience
 
-### Director, Analytics · Head of Data Science & Product Management · Caterpillar Inc. (2025 – now)
+### Director, Analytics · Caterpillar Inc. (2026 – now)
 
-- Accountable for a 100+ person organization as a leader of leaders, with nine direct reports: managers of data scientists, AI/GenAI engineers, simulation developers and product managers across the US and India.
-- Own the AI and product roadmap for the Modern Manufacturing digital platform: predictive maintenance, inventory, dynamic scheduling, connected assets and operational metrics.
-- With the team, architected a conversational assistant over a 3D digital twin on CUDA-accelerated NVIDIA AI Factory, Omniverse and NeMo agents; piloted across four US and UK plants.
-- Two invention disclosures: hierarchical clustering for predictive maintenance in low-data regimes, and hybrid RAG for supply chain.
-- Outcomes: $30M (Annual program budget for the platform); GTC · CES (Work shown at NVIDIA GTC DC 2025 and CES 2026); 4 plants (US and UK pilots)
+- Leader of leaders for 120 people across the US and India, through 6 direct reports, with a $30M annual budget.
+- Lead the enterprise data strategy: a context layer and knowledge graph over about 30,000 tables in Snowflake, SharePoint, shared drives and local databases, for people and AI agents.
+- Automating data health checks and cleanup (completeness, consistency, conformance, accuracy and integrity) and setting up data governance: lineage, ownership, documentation and data dictionaries.
+- Lead an AI experience platform designed for about 150,000 people, with locally hosted (on-premises) models, a model router that sends to cloud-hosted APIs as needed, and a knowledge base (vector database, graph database and vectorless index), with permission-based access to enterprise data.
+- Take ideas from prototype to production: people get live access to data based on their entitlements, build the prototype in a sandbox container, share it for feedback, iterate there and release it as a container, with CI/CD pipelines taken care of.
+- Continue to lead data science and AI engineering for manufacturing, with digital twins from 3D scans in NVIDIA Omniverse at a major component facility of 2.54 million square feet.
+- Teams span data engineering, data science, AI engineering, application development and operations.
+- Outcomes: 120 (People, US and India); $30M (Annual budget)
 
-### Senior Manager, Strategy & Analytics · Chief of Staff to SVP · Caterpillar Resource Industries ($15B segment) (2025)
+### Senior Manager, Analytics · Head of Data Science & Product Management · Caterpillar Inc. (2025 – 2026)
 
-- Ran strategy for the segment as chief of staff to the senior vice president.
+- Built the entire team of about 90 in India, a greenfield effort for the Modern Manufacturing Digital Platform, including full-time employees and contractors.
+- Team of data scientists, AI/ML engineers, GenAI specialists, data engineers, application and simulation developers, and product managers.
+- Launched predictive maintenance at Lafayette (about 50 users, $12M a year in realized cost savings) and Clear to Build at Sanford for supply chain and material planners (30 to 40 users, $3M a year in realized cost savings), with 30+ reusable data objects and 15+ reusable agents available through agent-to-agent (A2A) protocols and APIs for use anywhere.
+- With the team, architected a conversational assistant over a 3D digital twin on CUDA-accelerated NVIDIA AI Factory, Omniverse and NeMo agents.
+- Accountable for deployment of digital capabilities across four manufacturing facilities (Sanford, Decatur, Peterborough, Lafayette).
+- Designed a 5-year deployment strategy for 50+ manufacturing capabilities across 160+ global facilities, and designed and built the accounting plan around it.
+- Work featured in Jensen Huang’s keynote at NVIDIA GTC DC 2025; presented manufacturing digital twins and AI-powered assistants at CES 2026.
+- Filed 7 invention disclosures, including in predictive maintenance and supply chain.
+- Outcomes: CEO Award (2026, for work on Modern Manufacturing); GTC · CES (Work shown at NVIDIA GTC DC 2025 and CES 2026); 4 plants (Digital capability deployment, US and UK)
+
+### Chief of Staff to SVP and Division CFO, Resource Industries · Caterpillar Resource Industries ($15B segment) (Jan – Jul 2025)
+
+- Ran strategy for the segment as chief of staff to the senior vice president, with direct exposure to C-suite decisions.
 - Led the enterprise strategy workstream for sustainable mining, reporting into the Group President's office.
 - Built the TAM/SAM framework with AI-driven adoption modelling across diesel, electric and hybrid propulsion.
-- Informed M&A and venture decisions in autonomy and digital mine software; prepared board-level and Investor Day material.
+- Created value simulation tools quantifying total cost of ownership gains for customers moving to lower-carbon operations.
+- Led M&A and venture capital investment decisions for autonomy, automation and digital mine solutions, and did technical due diligence and integration planning for the acquisition of RPMGlobal, a mining software provider.
+- Prepared and presented board-level and Investor Day material on the strategy.
+- Coordinated work across Product, Engineering, Sales and Finance, and managed capital allocation discussions, balancing growth investment with discipline.
+- Recognized by the Group President on LinkedIn for leading the sustainable mining strategy.
 - Outcomes: $3B+ (Market opportunity identified); Board (Level strategy and capital-allocation work)
 
 ### Manager, Analytics · Minesite Electrification · Caterpillar Inc. (2024 – 2025)
 
 - Architected an OEM-agnostic data platform linking 10+ subsystems: battery trucks, fast chargers, energy storage, fleet and energy management.
-- Negotiated interoperability and encryption protocols with OEM partners, enabling commercial data services.
-- Shipped Early Learner dashboards with agentic workflows and natural-language query for the top five global miners.
+- Partnered with 14 OEM vendors on interoperability standards, data-sharing protocols and encryption frameworks, enabling commercial data services.
+- Shipped Early Learner dashboards with agentic workflows and natural-language query for BHP, Rio Tinto, Vale, Fortescue and Anglo American, which are investing $50M to $500M in electrification.
+- Built agentic RAG workflows with tabular LLMs for automated hypothesis generation, and predictive models for battery health, charging optimization and energy arbitrage.
+- Developed a return-on-investment framework for the data platform, and cost models across geographies, autonomy levels and mine types.
 - Outcomes: 10+ (Subsystems on one data platform); 60% (Less analyst reporting time)
 
-### Manager, Analytics · Strategic Procurement & Supply Resiliency · Caterpillar Inc. (2023 – 2024)
+### Manager, Analytics · Strategic Procurement & Planning · Caterpillar Inc. (2023 – 2024)
 
-- Co-led the enterprise supply resiliency digital thread: scenario planning and risk across 1.5M parts, 7,000+ suppliers and $20B of annual spend.
-- Designed ChatDocs, a GenAI platform (LLMs, hybrid RAG, fine-tuning) that extracts terms from contracts, quality certificates and risk reports.
-- Led 12 Purdue Data Mine students building predictive risk analytics over 110+ datasets for 180 countries.
-- Outcomes: $1M+ (Annual savings from ChatDocs); CEO Award (Top 1% of 120K+ employees)
+- Led Caterpillar's enterprise-wide supply resiliency digital thread, with scenario planning and risk assessment: 7,000 suppliers sending 1.5 million parts to 160 facilities, where we build 3,500 sales models and sell them to dealers in 192 countries.
+- Integrated analytics across procurement, planning, manufacturing and logistics, with 110+ external data sources on political, regulatory, financial and market indicators; the platform is now a core enterprise capability.
+- Designed and led GenAI document processing (LLMs, hybrid RAG, fine-tuning) that extracts terms from contracts, quality certificates and risk reports.
+- Led 3 data scientists directly and a team of 5 data analysts, and wrote the enterprise AI and procurement roadmap, presented quarterly to VPs and SVPs.
+- Led 12 Purdue graduate students building predictive risk analytics over 110+ datasets for 180 countries.
+- Outcomes: $10M+ (Realized savings a year from GenAI document processing); CEO Award (2023, top 1% of 120K+ employees); Chairman's (Enterprise Excellence Award, 2025)
 
-### AI/ML Fellow, Future Operations Leader program · Amgen · MIT LGO (2022)
+### AI/ML Research Fellow · Amgen · MIT LGO (2022)
 
-- Built graph neural networks that predict reaction impurities in small-molecule drug synthesis, and an impurity propagation framework across multi-step routes.
-- Adapted inverse structure elucidation from mass spec and NMR, cutting unknown-compound identification from weeks to hours.
-- Presented at NeurIPS 2022 (AI for Accelerated Materials Design workshop) within four months; became my MIT Sloan thesis.
+- Selected for Amgen’s FUEL program, an MIT LGO partnership, at the $27B biotech company.
+- Built graph neural networks that predict reaction impurities in small-molecule drug synthesis, and an impurity propagation framework across multi-step routes, saving $25K+ and 120+ hours per synthesis step.
+- Adapted inverse structure elucidation from mass spec and NMR, cutting unknown-compound identification from weeks to hours and saving 80+ hours and $120K+ per identification.
+- Ran 70+ interviews with scientists, engineers and leaders to build the project roadmap across Process Development, Manufacturing and Quality.
+- Presented at the Amgen Science Symposium and at NeurIPS 2022 (AI for Accelerated Materials Design workshop), with a preprint within four months; the work became my MIT Sloan thesis.
 - Outcomes: $120K+ (Saved per unknown identification); Weeks → hours (Structure elucidation time)
 
-### PhD, Machine Learning for Molecular Design · MBA, Leaders for Global Operations · Massachusetts Institute of Technology (2018 – 2022)
+### PhD, AI for Materials Science and Manufacturing · MBA, Leaders for Global Operations · Massachusetts Institute of Technology (2018 – 2022)
 
 - Advised by Prof. Rafael Gómez-Bombarelli. Thesis: Designing Macromolecules Using Machine Learning and Simulations.
-- Closed AI → synthesis → experiment loops with 30+ researchers across five labs, raising experimental throughput 10x.
-- Open-sourced GLAMOUR and Peptimizer; helped secure $2.27M in grants; mentored nine students.
-- TEDxBoston speaker on how AI can make rare diseases rarer.
-- Outcomes: 15+ (Papers · Nature Chemistry, ACS Central Science); 1 (US patent application (AI-designed delivery peptides))
+- Led 8+ projects with 30+ researchers across five labs at MIT and UIUC, and closed AI → synthesis → experiment loops that raised experimental throughput 10x.
+- Built AI methods that speed drug discovery and materials design 10–100x, with 10–250% property improvements and $1M+ in annual savings across collaborating labs.
+- Open-sourced GLAMOUR and Peptimizer; helped secure $2.27M+ in grants to the principal investigator (Novo Nordisk $2.1M, JClinic $70K, MIT-SenseTime $100K).
+- Mentored nine students, who went on to Google, Meta and top PhD programs.
+- TEDxBoston speaker on how AI can make rare diseases rarer, with a Google seminar and 10+ conference presentations.
+- Held MIT-Takeda, MIT-MISTI and Leaders for Global Operations fellowships.
+- Outcomes: 15+ (Publications, incl. Nature journals and ACS journals); 1 (US patent, co-inventor: 12,806,277 (2026))
 
-### Research Scientist (intern), Google Accelerated Sciences · Google Research (2020)
+### Research Scientist, Google Accelerated Sciences · Google Research (2020)
 
 - Built ML models for CRISPRi guide RNA design across all 20,000 human genes, beating the prior state of the art by 20%+.
 - Co-developed tooling for automated model building, hyperparameter tuning, architecture search and feature attribution.
@@ -98,6 +126,7 @@ He is based in the Dallas–Fort Worth area of Texas and works across the US, UK
 ### Co-Founder & Head of Business Operations · MatSci AI (2018 – 2020)
 
 - Scaled from two founders to a 30-person team across the US and India, with full P&L ownership.
+- Grew recurring revenue to over $500K a year.
 - Ran the sales cycle end to end and built the customer success function.
 - Flagship RPA/ML product automated customer-inquiry processing for an oil and gas pipeline client.
 - Outcomes: 30 (Person team built from zero); $3M+ (Annual client savings)
@@ -106,27 +135,44 @@ He is based in the Dallas–Fort Worth area of Texas and works across the US, UK
 
 - Institute Gold Medal (rank 1 of 110); finished a four-year degree in three.
 - SN Bose Scholar at Harvard (cancer immunotherapy) and OIST fellow (computational genomics).
+- Also held research fellowships at EPFL and IIT Roorkee.
 - Quantitative researcher at EIS Global, Singapore: 20%+ lift in high-frequency trading models.
 - Technical Executive at UIDAI (Aadhaar), delivering $3M analytics programs and privacy policy analysis.
 - Outcomes: Rank 1 (Of 110, IIT Roorkee)
 
 ## Selected work
 
-### A factory you can ask questions (Caterpillar · 2025 – now)
+### Company data you can find and trust (Caterpillar · 2026 – now)
 
-Conversational AI over a 3D digital twin of the plant, so planners and maintenance leads ask about constraints, inventory and schedules in plain language and see the answer on the line. Impact: 4 plants US & UK pilots; GTC · CES NVIDIA showcases. Press: https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-and-US-Manufacturing-and-Robotics-Leaders-Drive-Americas-Reindustrialization-With-Physical-AI/default.aspx
+An enterprise context layer and knowledge graph, so people and AI agents can find the right data, see who owns it and how complete it is, and learn how to get access. Impact: 30,000 Tables, about, in scope.
 
-### ChatDocs: reading 7,000 suppliers' fine print (Caterpillar · 2023)
+### An AI platform for the whole company (Caterpillar · 2026 – now)
 
-Hybrid-RAG extraction over supplier contracts, quality certificates and risk reports, feeding the supply resiliency digital thread. Impact: $1M+ Annual savings; 1,500+ h Hours returned.
+One AI experience where employees ask questions of the live data they are entitled to see, and build workflows on it. Locally hosted (on-premises) models, a model router that sends to cloud-hosted APIs as needed, and a knowledge base (vector database, graph database and vectorless index). Designed for about 150,000 people. Impact: 150,000 People designed for.
+
+### Idea to prototype to production (Caterpillar · 2026 – now)
+
+People get live access to data based on their entitlements, build the prototype in a sandbox container, share it for feedback, iterate there and release it as a container, with CI/CD pipelines taken care of.
+
+### Live on the plant floor (Caterpillar · 2025 – 2026)
+
+Predictive maintenance at Lafayette (about 50 users) and Clear to Build at Sanford for supply chain and material planners (30 to 40 users). 30+ reusable data objects and 15+ reusable agents are available through agent-to-agent (A2A) protocols and APIs. Impact: $12M Realized a year, predictive maintenance; $3M Realized a year, Clear to Build.
+
+### A factory you can ask questions (Caterpillar · since 2025)
+
+With the team, architected conversational AI over a 3D digital twin of the plant, so planners and maintenance leads can ask about constraints, inventory and schedules in plain language. Impact: GTC · CES NVIDIA showcases. Press: https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-and-US-Manufacturing-and-Robotics-Leaders-Drive-Americas-Reindustrialization-With-Physical-AI/default.aspx
+
+### Reading suppliers' fine print (Caterpillar · 2023)
+
+GenAI document processing with hybrid RAG over supplier contracts, quality certificates and risk reports, feeding the supply resiliency digital thread. Impact: $10M+ Realized savings a year; 1,500+ h Hours saved a year.
 
 ### Supply resiliency digital thread (Caterpillar · 2023 – 2024)
 
-Scenario planning and supplier risk across 1.5M parts and $20B of spend, with 110+ external signals on politics, regulation and markets. Impact: 1.5M Parts; $20B Spend in scope.
+Led Caterpillar's enterprise-wide digital thread: 7,000 suppliers sending 1.5 million parts to 160 facilities, where we build 3,500 sales models and sell them to dealers in 192 countries. Scenario planning and supplier risk, with 110+ external signals on politics, regulation and markets. Impact: 7,000 Suppliers; 1.5M Parts; 160 Facilities; 192 Countries; 2025 Chairman's Enterprise Excellence Award.
 
 ### One data language for an electric mine (Caterpillar · 2024 – 2025)
 
-An OEM-agnostic platform linking battery trucks, chargers and energy systems, with natural-language dashboards for the world's largest miners. Impact: 10+ Subsystems; Top 5 Global miners.
+An OEM-agnostic platform linking battery trucks, chargers and energy systems, with natural-language dashboards for BHP, Rio Tinto, Vale, Fortescue and Anglo American. Impact: 10+ Subsystems; Top 5 Global miners.
 
 ### Sizing the sustainable-mining market (Caterpillar · 2025)
 
@@ -134,14 +180,23 @@ TAM/SAM with AI-driven adoption curves by propulsion type, used to steer product
 
 ### AI that designs molecules, then makes them (MIT · Google · Amgen)
 
-GLAMOUR graph representations, deep learning for fast-flow peptide synthesis and impurity prediction for drug manufacturing. Impact: 2× Nature Chemistry; 10× Lab throughput.
+GLAMOUR graph representations, deep learning for fast-flow peptide synthesis and impurity prediction for drug manufacturing. Impact: 15+ Publications, Nature and ACS journals; 10× Lab throughput.
 
 ## Capabilities
 
-- Industrial AI & digital twins: Physics-grounded twins of factories and fleets that people can query in plain language, built on Omniverse, OpenUSD and CUDA.
 - Governed agentic & GenAI platforms: Agents, hybrid RAG and evaluation harnesses, with identity, guardrails and audit built into the platform, so the safe path is the fast path and the second team ships faster than the first.
+- Industrial AI & digital twins: Physics-grounded twins of factories and fleets that people can query in plain language, built on Omniverse, OpenUSD and CUDA.
 - Machine learning research: Graph neural networks, generative models and closed-loop experimentation, from molecules to machines.
 - Strategy & operating leadership: Market sizing, capital allocation, org design and P&L, the work that decides whether AI changes the business.
+
+## Awards
+
+- 2026: Caterpillar CEO Award. For work on Modern Manufacturing. Second CEO Award.
+- 2025: Chairman's Enterprise Excellence Award. For the supply resiliency digital thread. One project a year across Caterpillar.
+- 2023: Caterpillar CEO Award. For AI and GenAI for supply chain contracts. Top 1% of 120K+ employees.
+- 2017: Institute Gold Medal, IIT Roorkee. Rank 1 of 110. Institute Merit Award.
+- MIT: MIT fellowships. MIT-Takeda, MIT-MISTI and Leaders for Global Operations (full tuition waiver).
+- Earlier: Research fellowships. OIST Japan (2017, top 30 worldwide); S.N. Bose Fellow at Harvard (2016, top 50 in India); EPFL (2015, top 20 worldwide); IIT Roorkee (2014, top 100 in India).
 
 ## Recognition
 
@@ -149,24 +204,23 @@ GLAMOUR graph representations, deep learning for fast-flow peptide synthesis and
 - 2026: In Production Podcast. Guest, on process debt and why industrial AI stalls.
 - 2026: CES 2026, NVIDIA booth. Presented Caterpillar's manufacturing digital platform built on Omniverse.
 - 2025: NVIDIA GTC Washington DC. Digital-twin work featured in the keynote.
-- 2025: Chairman's Enterprise Excellence Award. One project selected across Caterpillar, for supply resiliency.
-- 2023: Caterpillar CEO Award. Top 1% of 120K+ employees, for GenAI in supply chain.
 - 2023: TEDxBoston. How AI can make rare diseases rarer.
-- 2017: Institute Gold Medal, IIT Roorkee. Rank 1 of 110.
+- To date: 7 invention disclosures filed. At Caterpillar.
 
 ## Education
 
-- PhD, Machine Learning for Molecular Design, Massachusetts Institute of Technology (2018 – 2022). Advisor: Prof. Rafael Gómez-Bombarelli.
+- PhD, AI for Materials Science and Manufacturing, Massachusetts Institute of Technology (2018 – 2022). Advisor: Prof. Rafael Gómez-Bombarelli.
 - MBA, Leaders for Global Operations (dual degree), MIT Sloan School of Management (2021 – 2022).
 - B.Tech, Indian Institute of Technology Roorkee (2014 – 2017). Institute Gold Medal, rank 1 of 110.
 
 ## Certifications
 
-- Certified Supply Chain Professional (ASCM)
-- CFA Program Level I
-- CMA Part 1 (IMA)
-- AI Leadership: Strategy, Governance and Agentic Systems (Harvard Data Science Review)
-- NVIDIA: Observable, Scalable Multi-Agent Workflows
+- Chief AI Officer (Leadership Development Track), Harvard Data Science Initiative, 2026
+- Certified Management Accountant (CMA), IMA, 2025
+- Chartered Financial Analyst L1, 2026
+- Certified Supply Chain Professional (CSCP), ASCM, 2024
+- Building Observable and Scalable Multi-Agent Workflows for Asset Lifecycle Management, NVIDIA, 2026
+- Caterpillar Lean Leadership Training, 2023
 
 ## Research
 
@@ -193,6 +247,7 @@ OpenAlex (Dec 2026): 753 citations, h-index 13.
 
 ### Preprints
 
+- An explicit flip rule for the Big-3 pancake network. Zenodo, 2026. https://doi.org/10.5281/zenodo.25805758
 - India Iceberg Index: Measuring AI Occupational Exposure Across 744 Districts. SSRN, 2026. https://doi.org/10.2139/ssrn.5943635
 - From Video to Digital Twin: An Exploratory Study of World Models and Gaussian Splatting on In-the-Wild Video. arXiv · cs.CV, 2026. https://arxiv.org/abs/2611.10013
 - Simulating Infant Senses with Age-Tuned Networks. arXiv · cs.LG, 2026. https://arxiv.org/abs/2610.25377
@@ -211,7 +266,7 @@ OpenAlex (Dec 2026): 753 citations, h-index 13.
 
 ### Patent
 
-- Designing Antisense Oligonucleotide Delivery Peptides by Interpretable Machine Learning. US 2025/0228954 A1 · provisional filed Jan 24, 2020. https://patents.google.com/patent/US20250228954A1
+- Designing Antisense Oligonucleotide Delivery Peptides by Interpretable Machine Learning. US 12,806,277 (2026) · co-inventor · provisional filed Jan 24, 2020. https://patents.google.com/patent/US20250228954A1
 
 ### Invited talks
 
@@ -225,6 +280,7 @@ OpenAlex (Dec 2026): 753 citations, h-index 13.
 - AI, autonomy and sustainability in heavy industry. Massachusetts Institute of Technology, 2024.
 - Innovation capabilities of generative AI for materials scientists. Northeastern University, 2023.
 - AI to make rare diseases rarer. TEDxBoston, 2023.
+- PhD thesis defense: Designing Macromolecules Using Machine Learning and Simulations. MIT, 2022.
 - AI, drug discovery and the future of work. AI at UC Irvine speaker series, 2022.
 - How does AI help in drug discovery?. The Sci-AI Podcast, 2022.
 - Machine learning for (non)linear (non)canonical peptides. American Peptide Symposium e-Seminar, 2021.
@@ -234,6 +290,7 @@ OpenAlex (Dec 2026): 753 citations, h-index 13.
 
 ## Recent builds
 
+- Open-Weight Model Atlas (Open models; Live): Every team that wants to run AI on its own hardware hits the same question early: which model? A monthly map of open models that run on a phone or laptop: 5,225 models and 16,965 quantized versions across 24 tasks at launch. Stack: Open-weight models, Benchmarks, Model licensing. https://pikulsomesh.github.io/open-weight-model-atlas/
 - Food Bank Spatial Twin (Spatial AI; Live · paper on arXiv): Digital twins usually start from CAD drawings and laser scans, which puts them out of reach for most non-profits. Is a public video tour enough to start one? Frames of a public news tour of a food bank become Gaussian-splat captures through a world model, a scripted Blender model fills in the parts the video never showed, and OpenUSD ties both to operations data served from a serverless AWS backend. The twin runs in the browser and in NVIDIA Omniverse on EC2 GPUs. Built in seven days for about $1.54 of compute, with a reference architecture mapped to AWS, Azure and Google Cloud and real sensors priced at about $12 a month to run. Stack: World model API, 3D Gaussian splatting, Blender, OpenUSD, AWS SAM + Lambda, Omniverse on EC2, three.js. https://pikulsomesh.github.io/foodbank-spatial-twin/
 - Michelin Kitchen Twin (Digital twin; Live): Factory planning ideas like MRP, routings and OEE are hard to show with plant data nobody can share. A famous kitchen makes them visible to anyone. A 3D twin of The French Laundry's three-star kitchen running a full tasting-menu service. Covers are the build plan, 53 recipes are bills of materials and routings, and a discrete-event simulation plays out tickets, stations and bottlenecks minute by minute. Parallel coding agents built the product, data, simulation and 3D layers. Stack: three.js, Discrete-event simulation, MRP and BOMs, OpenUSD export, Coding agents. https://pikulsomesh.github.io/michelin-kitchen-twin/
 - Baby Senses Lab (World models; Live · paper on arXiv): AI world models train on adult-quality data from day one. Infants start with blurry, muffled input and still learn fast. What does that staging buy a model? One world model per sense (vision, hearing, touch, body position), each fed through an age-tuned filter and grown as it trains, then fused. The public site lets parents see and hear like a baby of any age; researchers get the findings, papers and code. Stack: PyTorch, World models, Network growth, Multisensory fusion. https://pikulsomesh.github.io/developmental-world-models/
@@ -1655,7 +1712,10 @@ None of this is new. Interfaces before implementation, clear ownership and conti
 
 ## Writing on LinkedIn
 
+- 2026-12-30 · Models & inference: Three flips through every stack of pancakes. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7544130615764267008
 - 2026-12-14 · Models & inference: An atlas of open-weight models you can run on your own laptop. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7538080793982685184
+- 2026-12-10 · AI & work: Ed Rapp and leadership. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7536634721263312896
+- 2026-12-02 · AI & work: Day 1 at NVIDIA GTC in Washington, D.C.. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7533925192012775424
 - 2026-11-04 · Physical AI: From one walkthrough video to a food bank digital twin. https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7523785482208673792
 - 2026-10-31 · Models & inference: Academic Matchmaker, part 2: matching on concepts, not words. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7522101124892549120
 - 2026-10-31 · Models & inference: Academic Matchmaker: who is working on what I care about?. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7522100212362940416
@@ -1665,6 +1725,10 @@ None of this is new. Interfaces before implementation, clear ownership and conti
 - 2026-10-09 · Physical AI: An open history of digital twins. https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7514413206941937664
 - 2026-10-06 · Agents & software: LabTrends: on-device AI for scattered lab reports. https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7513335281089970176
 - 2026-09-27 · Models & inference, Lab Series: System One Models will optimize tokenomics and latency. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7510033655008792576
+- 2026-09-15 · AI & work: An MBA in 2026/27: to do or not to do. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7505597564180643840
+- 2026-09-11 · Agents & software: Reading Addy's work on agentic engineering. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7504313028306432001
+- 2026-09-08 · AI & work: Operationalizing AI safely at scale. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7502913778188144640
+- 2026-09-04 · AI & work: With MIT LGO alumni and interns at Caterpillar. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7501431793787498496
 - 2026-08-31 · Agents & software, Lab Series: Spec-Driven Development for AI Agents. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7500309594141986816
 - 2026-08-23 · AI & work, The Human Loop: The Automation Trap in Innovation. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7497393297020104704
 - 2026-08-18 · Models & inference, Lab Series: The State of Open Models and the Infrastructure Shift. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7495277695715409922
@@ -1692,6 +1756,7 @@ None of this is new. Interfaces before implementation, clear ownership and conti
 - 2026-05-14 · Physical AI, Digital Iron: Cooling the Cloud with Intelligence. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7460686237503275008
 - 2026-05-14 · Agents & software, Lab Series: Agentic AI Meets the Mainframe. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7460685152793509888
 - 2026-05-14 · AI & work, The Human Loop: When Software Loses Its Head. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7460683811186638848
+- 2026-05-08 · AI & work: Meeting the incoming MIT LGO interns. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7458621491811708928
 - 2026-05-07 · Physical AI, Digital Iron: Powering Up the Predictive Plant. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7458290985446580224
 - 2026-05-07 · Agents & software, Lab Series: The Consumerization of the Local Agent. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7458289590999785472
 - 2026-05-07 · AI & work, The Human Loop: The New Lunar Society. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7457972904589201409
@@ -1700,11 +1765,15 @@ None of this is new. Interfaces before implementation, clear ownership and conti
 - 2026-04-30 · AI & work, The Human Loop: The Human Accelerator. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7455445788111060992
 - 2026-04-27 · Physical AI, Digital Iron: Warehouse Workhorses Go Smart. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7454364479850643456
 - 2026-04-24 · Agents & software, Lab Series: The Autonomous Research Architecture of Deep Research Max. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7453242483007967232
+- 2026-04-24 · AI & work: Weekend read: The Infinity Machine. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7453495477934804992
 - 2026-04-23 · AI & work, The Human Loop: Ground Truth in Manufacturing. https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7452901629839724545
 - 2026-04-21 · Talks & appearances: On the In Production Podcast: you cannot automate a secret. https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7452164828829458432
 - 2026-04-19 · Physical AI, Digital Iron: When Bolts Become Smart. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7451438534856441856
+- 2026-04-17 · AI & work: Completing the CMA and CFA Level I. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7450922775130845184
 - 2026-04-15 · Models & inference, Lab Series: Eliminating the KV Cache Bottleneck. https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7450200328219672576
 - 2026-04-15 · AI & work, The Human Loop: Closing the Gap in the Engine Center. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7450198966387785731
+- 2026-04-14 · AI & work: Congratulations to Soumya on SpaceRelays. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7449874087868391424
+- 2026-04-09 · AI & work: An interactive view of the India Iceberg Index. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7448109825173008384
 - 2026-04-08 · Physical AI, Digital Iron: The Construction Site Conductor. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7447747201235202048
 - 2026-04-08 · Agents & software, Lab Series: The Anatomy of the Agent Harness. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7447746538526765056
 - 2026-04-08 · AI & work, The Human Loop: Solving the Last Mile of AI Transformation. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7447744967734882304
@@ -1739,6 +1808,7 @@ None of this is new. Interfaces before implementation, clear ownership and conti
 - 2026-02-05 · AI & work, The Human Loop: Accounting and AI are best friends. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7425033846947008513
 - 2026-01-31 · Agents & software, Lab Series: The Scaling Laws of Agent Systems. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7423208499230347264
 - 2026-01-31 · Physical AI, Digital Iron: Tire Tracks of Insight. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7423207508862947329
+- 2026-01-30 · Physical AI: The digital twin isn't just a concept. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7422849791123980288
 - 2026-01-28 · Talks & appearances: From the keynote vision to the booth demo at CES 2026. https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7422276261064126465
 - 2026-01-21 · Physical AI, Digital Iron: Hydraulic Heartache to Harmony. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7419846718252404736
 - 2026-01-21 · Models & inference, Lab Series: The Inversion of the 80/20 Rule. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7419845350124892161
@@ -1749,19 +1819,34 @@ None of this is new. Interfaces before implementation, clear ownership and conti
 - 2026-01-15 · Physical AI: A timely read for predictive maintenance. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7417666605775736832
 - 2026-01-12 · AI & work, The Human Loop: The "Trust Gap" is widening. And it’s not about the technology. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7416605876175814656
 - 2026-01-10 · Physical AI, Digital Iron: The Billion-Dollar Wear Problem. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7415839536993210369
+- 2026-01-09 · Talks & appearances: CES 2026: from the keynote stage to the shop floor. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7415482675425136640
 - 2026-01-08 · Agents & software, Lab Series: Vector Search at 1.5 Billion Scale: It’s Not About the Embeddings, It’s About the Plumbing. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7414902339075186690
 - 2026-01-08 · AI & work: 40,000 Humans, 25,000 Agents: The New Workforce Ratio. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7414900928429973504
+- 2026-01-06 · Talks & appearances: Presenting at CES 2026: Caterpillar and NVIDIA. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7414131502076162049
+- 2026-01-05 · Physical AI: Caterpillar in Jensen Huang's CES 2026 keynote. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7414074299692539905
 - 2026-01-04 · Physical AI, Digital Iron: Hydraulic Safety. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7413441385640427520
 - 2026-01-02 · Agents & software, Lab Series: Stop trying to prompt your way to reliable AI agents. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7412895936772767744
 - 2025-12-23 · Models & inference: Performance Hints by Jeff Dean and Sanjay Ghemawat. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7409084538565328896
+- 2025-12-23 · AI & work: A shout-out to Junru on a Nike internship. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7409081566813073410
 - 2025-12-19 · AI & work: 42% of India’s workforce is exposed to AI. But not where you think. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7407910847194361856
+- 2025-12-12 · Agents & software: Trying Google Labs' Disco. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7405099821230886913
+- 2025-12-11 · AI & work: Resilient systems beat fast recovery. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7404773185839439875
+- 2025-12-08 · AI & work: Quiet excellence in GenAI leadership. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7403769067901317121
+- 2025-12-04 · AI & work: Leadership is neurological. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7402319522965168128
 - 2025-11-30 · Models & inference: A smart twist on SHAP for time‐series—“ShaTS”. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7400960390991388672
 - 2025-11-28 · Models & inference: DeepSeek Math-V2 and self-verifying reasoning. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7400239316913971200
 - 2025-11-26 · Models & inference: NVIDIA’s full-stack software ecosystem. https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7399521453387481089
 - 2025-11-22 · Models & inference: Exploring the Next Frontier in AI: General World Models Beyond LLMs. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7397811682980524032
+- 2025-11-22 · Physical AI: A new frontier for 3D modeling. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7397813419216834560
+- 2025-11-19 · Models & inference: A textbook on machine learning systems. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7396966750744952832
 - 2025-11-11 · Models & inference: Machine Learning is Just Nested Optimization. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7393833999363764225
+- 2025-11-11 · AI & work: We have all the data, but where is the information?. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7393831928539488256
 - 2025-10-30 · Talks & appearances: Our digital-twin work in the NVIDIA GTC DC keynote. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7389471213674414081
 - 2025-10-23 · AI & work: Why I stay hands-on. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7387084801759076352
+- 2025-09-17 · AI & work: Back at MIT for the LGO Operating Committee. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7374132397799321600
+- 2025-09-14 · AI & work: Finding our peptide patent on Google Patents. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7372848640937099264
+- 2025-08-28 · AI & work: 100 years of Caterpillar. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7366633225055555585
 - 2025-07-24 · Agents & software: Context Engineering >> Prompt Engineering. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7354146292031238147
+- 2025-07-19 · AI & work: Christopher Mark and mine safety. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7352440403779837952
 - 2025-06-13 · Talks & appearances: Fireside chat at Caterpillar’s Analytics Center of Excellence, Bangalore. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7339417071849545729
 - 2025-06-09 · Models & inference: Weekend reading: The Illusion of Thinking. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7337700582004006913

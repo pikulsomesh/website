@@ -12,39 +12,69 @@
   "_comment_proof": "Hero proof strip. Where LinkedIn and the resume disagree, see the 'Claims to confirm' table in the discovery doc.",
   "proof": [
     {
-      "value": "150+",
-      "label": "facilities in scope for the manufacturing digital platform"
+      "value": "120",
+      "label": "people, led through leaders, across the US and India"
     },
     {
-      "value": "15+",
-      "label": "peer-reviewed papers, incl. 2 in Nature Chemistry"
+      "value": "$10M+",
+      "label": "realized savings a year from GenAI document processing"
     },
     {
-      "value": "GTC · CES",
-      "label": "NVIDIA showcases of the team's digital-twin work"
+      "value": "$15M",
+      "label": "realized cost savings a year from predictive maintenance and Clear to Build"
     },
     {
-      "value": "US · UK · India",
-      "label": "teams and plants the work spans"
+      "value": "GTC DC · CES",
+      "label": "the team's digital-twin work, in NVIDIA's 2025 keynote and at CES 2026"
     }
   ],
   "timeline": [
     {
       "id": "cat-director",
-      "years": "2025 – now",
+      "years": "2026 – now",
       "tag": "operator",
-      "role": "Director, Analytics · Head of Data Science & Product Management",
+      "role": "Director, Analytics",
       "org": "Caterpillar Inc.",
       "points": [
-        "Accountable for a 100+ person organization as a leader of leaders, with nine direct reports: managers of data scientists, AI/GenAI engineers, simulation developers and product managers across the US and India.",
-        "Own the AI and product roadmap for the Modern Manufacturing digital platform: predictive maintenance, inventory, dynamic scheduling, connected assets and operational metrics.",
-        "With the team, architected a conversational assistant over a 3D digital twin on CUDA-accelerated NVIDIA AI Factory, Omniverse and NeMo agents; piloted across four US and UK plants.",
-        "Two invention disclosures: hierarchical clustering for predictive maintenance in low-data regimes, and hybrid RAG for supply chain."
+        "Leader of leaders for 120 people across the US and India, through 6 direct reports, with a $30M annual budget.",
+        "Lead the enterprise data strategy: a context layer and knowledge graph over about 30,000 tables in Snowflake, SharePoint, shared drives and local databases, for people and AI agents.",
+        "Automating data health checks and cleanup (completeness, consistency, conformance, accuracy and integrity) and setting up data governance: lineage, ownership, documentation and data dictionaries.",
+        "Lead an AI experience platform designed for about 150,000 people, with locally hosted (on-premises) models, a model router that sends to cloud-hosted APIs as needed, and a knowledge base (vector database, graph database and vectorless index), with permission-based access to enterprise data.",
+        "Take ideas from prototype to production: people get live access to data based on their entitlements, build the prototype in a sandbox container, share it for feedback, iterate there and release it as a container, with CI/CD pipelines taken care of.",
+        "Continue to lead data science and AI engineering for manufacturing, with digital twins from 3D scans in NVIDIA Omniverse at a major component facility of 2.54 million square feet.",
+        "Teams span data engineering, data science, AI engineering, application development and operations."
       ],
       "metrics": [
         {
+          "value": "120",
+          "label": "People, US and India"
+        },
+        {
           "value": "$30M",
-          "label": "Annual program budget for the platform"
+          "label": "Annual budget"
+        }
+      ]
+    },
+    {
+      "id": "cat-senior-manager",
+      "years": "2025 – 2026",
+      "tag": "operator",
+      "role": "Senior Manager, Analytics · Head of Data Science & Product Management",
+      "org": "Caterpillar Inc.",
+      "points": [
+        "Built the entire team of about 90 in India, a greenfield effort for the Modern Manufacturing Digital Platform, including full-time employees and contractors.",
+        "Team of data scientists, AI/ML engineers, GenAI specialists, data engineers, application and simulation developers, and product managers.",
+        "Launched predictive maintenance at Lafayette (about 50 users, $12M a year in realized cost savings) and Clear to Build at Sanford for supply chain and material planners (30 to 40 users, $3M a year in realized cost savings), with 30+ reusable data objects and 15+ reusable agents available through agent-to-agent (A2A) protocols and APIs for use anywhere.",
+        "With the team, architected a conversational assistant over a 3D digital twin on CUDA-accelerated NVIDIA AI Factory, Omniverse and NeMo agents.",
+        "Accountable for deployment of digital capabilities across four manufacturing facilities (Sanford, Decatur, Peterborough, Lafayette).",
+        "Designed a 5-year deployment strategy for 50+ manufacturing capabilities across 160+ global facilities, and designed and built the accounting plan around it.",
+        "Work featured in Jensen Huang’s keynote at NVIDIA GTC DC 2025; presented manufacturing digital twins and AI-powered assistants at CES 2026.",
+        "Filed 7 invention disclosures, including in predictive maintenance and supply chain."
+      ],
+      "metrics": [
+        {
+          "value": "CEO Award",
+          "label": "2026, for work on Modern Manufacturing"
         },
         {
           "value": "GTC · CES",
@@ -52,21 +82,25 @@
         },
         {
           "value": "4 plants",
-          "label": "US and UK pilots"
+          "label": "Digital capability deployment, US and UK"
         }
       ]
     },
     {
       "id": "cat-strategy",
-      "years": "2025",
+      "years": "Jan – Jul 2025",
       "tag": "executive",
-      "role": "Senior Manager, Strategy & Analytics · Chief of Staff to SVP",
+      "role": "Chief of Staff to SVP and Division CFO, Resource Industries",
       "org": "Caterpillar Resource Industries ($15B segment)",
       "points": [
-        "Ran strategy for the segment as chief of staff to the senior vice president.",
+        "Ran strategy for the segment as chief of staff to the senior vice president, with direct exposure to C-suite decisions.",
         "Led the enterprise strategy workstream for sustainable mining, reporting into the Group President's office.",
         "Built the TAM/SAM framework with AI-driven adoption modelling across diesel, electric and hybrid propulsion.",
-        "Informed M&A and venture decisions in autonomy and digital mine software; prepared board-level and Investor Day material."
+        "Created value simulation tools quantifying total cost of ownership gains for customers moving to lower-carbon operations.",
+        "Led M&A and venture capital investment decisions for autonomy, automation and digital mine solutions, and did technical due diligence and integration planning for the acquisition of RPMGlobal, a mining software provider.",
+        "Prepared and presented board-level and Investor Day material on the strategy.",
+        "Coordinated work across Product, Engineering, Sales and Finance, and managed capital allocation discussions, balancing growth investment with discipline.",
+        "Recognized by the Group President on LinkedIn for leading the sustainable mining strategy."
       ],
       "metrics": [
         {
@@ -87,8 +121,10 @@
       "org": "Caterpillar Inc.",
       "points": [
         "Architected an OEM-agnostic data platform linking 10+ subsystems: battery trucks, fast chargers, energy storage, fleet and energy management.",
-        "Negotiated interoperability and encryption protocols with OEM partners, enabling commercial data services.",
-        "Shipped Early Learner dashboards with agentic workflows and natural-language query for the top five global miners."
+        "Partnered with 14 OEM vendors on interoperability standards, data-sharing protocols and encryption frameworks, enabling commercial data services.",
+        "Shipped Early Learner dashboards with agentic workflows and natural-language query for BHP, Rio Tinto, Vale, Fortescue and Anglo American, which are investing $50M to $500M in electrification.",
+        "Built agentic RAG workflows with tabular LLMs for automated hypothesis generation, and predictive models for battery health, charging optimization and energy arbitrage.",
+        "Developed a return-on-investment framework for the data platform, and cost models across geographies, autonomy levels and mine types."
       ],
       "metrics": [
         {
@@ -105,21 +141,27 @@
       "id": "cat-procurement",
       "years": "2023 – 2024",
       "tag": "builder",
-      "role": "Manager, Analytics · Strategic Procurement & Supply Resiliency",
+      "role": "Manager, Analytics · Strategic Procurement & Planning",
       "org": "Caterpillar Inc.",
       "points": [
-        "Co-led the enterprise supply resiliency digital thread: scenario planning and risk across 1.5M parts, 7,000+ suppliers and $20B of annual spend.",
-        "Designed ChatDocs, a GenAI platform (LLMs, hybrid RAG, fine-tuning) that extracts terms from contracts, quality certificates and risk reports.",
-        "Led 12 Purdue Data Mine students building predictive risk analytics over 110+ datasets for 180 countries."
+        "Led Caterpillar's enterprise-wide supply resiliency digital thread, with scenario planning and risk assessment: 7,000 suppliers sending 1.5 million parts to 160 facilities, where we build 3,500 sales models and sell them to dealers in 192 countries.",
+        "Integrated analytics across procurement, planning, manufacturing and logistics, with 110+ external data sources on political, regulatory, financial and market indicators; the platform is now a core enterprise capability.",
+        "Designed and led GenAI document processing (LLMs, hybrid RAG, fine-tuning) that extracts terms from contracts, quality certificates and risk reports.",
+        "Led 3 data scientists directly and a team of 5 data analysts, and wrote the enterprise AI and procurement roadmap, presented quarterly to VPs and SVPs.",
+        "Led 12 Purdue graduate students building predictive risk analytics over 110+ datasets for 180 countries."
       ],
       "metrics": [
         {
-          "value": "$1M+",
-          "label": "Annual savings from ChatDocs"
+          "value": "$10M+",
+          "label": "Realized savings a year from GenAI document processing"
         },
         {
           "value": "CEO Award",
-          "label": "Top 1% of 120K+ employees"
+          "label": "2023, top 1% of 120K+ employees"
+        },
+        {
+          "value": "Chairman's",
+          "label": "Enterprise Excellence Award, 2025"
         }
       ]
     },
@@ -127,12 +169,14 @@
       "id": "amgen",
       "years": "2022",
       "tag": "scientist",
-      "role": "AI/ML Fellow, Future Operations Leader program",
+      "role": "AI/ML Research Fellow",
       "org": "Amgen · MIT LGO",
       "points": [
-        "Built graph neural networks that predict reaction impurities in small-molecule drug synthesis, and an impurity propagation framework across multi-step routes.",
-        "Adapted inverse structure elucidation from mass spec and NMR, cutting unknown-compound identification from weeks to hours.",
-        "Presented at NeurIPS 2022 (AI for Accelerated Materials Design workshop) within four months; became my MIT Sloan thesis."
+        "Selected for Amgen’s FUEL program, an MIT LGO partnership, at the $27B biotech company.",
+        "Built graph neural networks that predict reaction impurities in small-molecule drug synthesis, and an impurity propagation framework across multi-step routes, saving $25K+ and 120+ hours per synthesis step.",
+        "Adapted inverse structure elucidation from mass spec and NMR, cutting unknown-compound identification from weeks to hours and saving 80+ hours and $120K+ per identification.",
+        "Ran 70+ interviews with scientists, engineers and leaders to build the project roadmap across Process Development, Manufacturing and Quality.",
+        "Presented at the Amgen Science Symposium and at NeurIPS 2022 (AI for Accelerated Materials Design workshop), with a preprint within four months; the work became my MIT Sloan thesis."
       ],
       "metrics": [
         {
@@ -149,22 +193,25 @@
       "id": "mit",
       "years": "2018 – 2022",
       "tag": "scientist",
-      "role": "PhD, Machine Learning for Molecular Design · MBA, Leaders for Global Operations",
+      "role": "PhD, AI for Materials Science and Manufacturing · MBA, Leaders for Global Operations",
       "org": "Massachusetts Institute of Technology",
       "points": [
         "Advised by Prof. Rafael Gómez-Bombarelli. Thesis: Designing Macromolecules Using Machine Learning and Simulations.",
-        "Closed AI → synthesis → experiment loops with 30+ researchers across five labs, raising experimental throughput 10x.",
-        "Open-sourced GLAMOUR and Peptimizer; helped secure $2.27M in grants; mentored nine students.",
-        "TEDxBoston speaker on how AI can make rare diseases rarer."
+        "Led 8+ projects with 30+ researchers across five labs at MIT and UIUC, and closed AI → synthesis → experiment loops that raised experimental throughput 10x.",
+        "Built AI methods that speed drug discovery and materials design 10–100x, with 10–250% property improvements and $1M+ in annual savings across collaborating labs.",
+        "Open-sourced GLAMOUR and Peptimizer; helped secure $2.27M+ in grants to the principal investigator (Novo Nordisk $2.1M, JClinic $70K, MIT-SenseTime $100K).",
+        "Mentored nine students, who went on to Google, Meta and top PhD programs.",
+        "TEDxBoston speaker on how AI can make rare diseases rarer, with a Google seminar and 10+ conference presentations.",
+        "Held MIT-Takeda, MIT-MISTI and Leaders for Global Operations fellowships."
       ],
       "metrics": [
         {
           "value": "15+",
-          "label": "Papers · Nature Chemistry, ACS Central Science"
+          "label": "Publications, incl. Nature journals and ACS journals"
         },
         {
           "value": "1",
-          "label": "US patent application (AI-designed delivery peptides)"
+          "label": "US patent, co-inventor: 12,806,277 (2026)"
         }
       ]
     },
@@ -172,7 +219,7 @@
       "id": "google",
       "years": "2020",
       "tag": "scientist",
-      "role": "Research Scientist (intern), Google Accelerated Sciences",
+      "role": "Research Scientist, Google Accelerated Sciences",
       "org": "Google Research",
       "points": [
         "Built ML models for CRISPRi guide RNA design across all 20,000 human genes, beating the prior state of the art by 20%+.",
@@ -193,6 +240,7 @@
       "org": "MatSci AI",
       "points": [
         "Scaled from two founders to a 30-person team across the US and India, with full P&L ownership.",
+        "Grew recurring revenue to over $500K a year.",
         "Ran the sales cycle end to end and built the customer success function.",
         "Flagship RPA/ML product automated customer-inquiry processing for an oil and gas pipeline client."
       ],
@@ -216,6 +264,7 @@
       "points": [
         "Institute Gold Medal (rank 1 of 110); finished a four-year degree in three.",
         "SN Bose Scholar at Harvard (cancer immunotherapy) and OIST fellow (computational genomics).",
+        "Also held research fellowships at EPFL and IIT Roorkee.",
         "Quantitative researcher at EIS Global, Singapore: 20%+ lift in high-frequency trading models.",
         "Technical Executive at UIDAI (Aadhaar), delivering $3M analytics programs and privacy policy analysis."
       ],
@@ -229,17 +278,6 @@
   ],
   "pillars": [
     {
-      "title": "Industrial AI & digital twins",
-      "icon": "twin",
-      "text": "Physics-grounded twins of factories and fleets that people can query in plain language, built on Omniverse, OpenUSD and CUDA.",
-      "tags": [
-        "Omniverse",
-        "OpenUSD",
-        "Predictive maintenance",
-        "Scheduling"
-      ]
-    },
-    {
       "title": "Governed agentic & GenAI platforms",
       "icon": "agent",
       "text": "Agents, hybrid RAG and evaluation harnesses, with identity, guardrails and audit built into the platform, so the safe path is the fast path and the second team ships faster than the first.",
@@ -248,6 +286,17 @@
         "Hybrid RAG",
         "Evals",
         "AI governance"
+      ]
+    },
+    {
+      "title": "Industrial AI & digital twins",
+      "icon": "twin",
+      "text": "Physics-grounded twins of factories and fleets that people can query in plain language, built on Omniverse, OpenUSD and CUDA.",
+      "tags": [
+        "Omniverse",
+        "OpenUSD",
+        "Predictive maintenance",
+        "Scheduling"
       ]
     },
     {
@@ -275,17 +324,86 @@
   ],
   "work": [
     {
+      "id": "work-context",
+      "home": true,
+      "feature": true,
+      "kicker": "Caterpillar · 2026 – now",
+      "title": "Company data you can find and trust",
+      "text": "An enterprise context layer and knowledge graph, so people and AI agents can find the right data, see who owns it and how complete it is, and learn how to get access.",
+      "impact": [
+        {
+          "value": "30,000",
+          "label": "Tables, about, in scope"
+        }
+      ],
+      "tags": [
+        "Context layer",
+        "Knowledge graph",
+        "Data quality"
+      ],
+      "icon": "chain"
+    },
+    {
+      "id": "work-platform",
+      "home": true,
+      "feature": true,
+      "kicker": "Caterpillar · 2026 – now",
+      "title": "An AI platform for the whole company",
+      "text": "One AI experience where employees ask questions of the live data they are entitled to see, and build workflows on it. Locally hosted (on-premises) models, a model router that sends to cloud-hosted APIs as needed, and a knowledge base (vector database, graph database and vectorless index). Designed for about 150,000 people.",
+      "impact": [
+        {
+          "value": "150,000",
+          "label": "People designed for"
+        }
+      ],
+      "tags": [
+        "AI platform",
+        "Agentic AI"
+      ],
+      "icon": "agent"
+    },
+    {
+      "id": "work-prototyping",
+      "home": true,
+      "kicker": "Caterpillar · 2026 – now",
+      "title": "Idea to prototype to production",
+      "text": "People get live access to data based on their entitlements, build the prototype in a sandbox container, share it for feedback, iterate there and release it as a container, with CI/CD pipelines taken care of.",
+      "impact": [],
+      "tags": [
+        "Rapid prototyping"
+      ],
+      "icon": "bolt"
+    },
+    {
+      "id": "work-launches",
+      "home": true,
+      "kicker": "Caterpillar · 2025 – 2026",
+      "title": "Live on the plant floor",
+      "text": "Predictive maintenance at Lafayette (about 50 users) and Clear to Build at Sanford for supply chain and material planners (30 to 40 users). 30+ reusable data objects and 15+ reusable agents are available through agent-to-agent (A2A) protocols and APIs.",
+      "impact": [
+        {
+          "value": "$12M",
+          "label": "Realized a year, predictive maintenance"
+        },
+        {
+          "value": "$3M",
+          "label": "Realized a year, Clear to Build"
+        }
+      ],
+      "tags": [
+        "Predictive maintenance",
+        "Supply chain"
+      ],
+      "icon": "twin"
+    },
+    {
       "id": "work-twin",
       "home": true,
       "feature": true,
-      "kicker": "Caterpillar · 2025 – now",
+      "kicker": "Caterpillar · since 2025",
       "title": "A factory you can ask questions",
-      "text": "Conversational AI over a 3D digital twin of the plant, so planners and maintenance leads ask about constraints, inventory and schedules in plain language and see the answer on the line.",
+      "text": "With the team, architected conversational AI over a 3D digital twin of the plant, so planners and maintenance leads can ask about constraints, inventory and schedules in plain language.",
       "impact": [
-        {
-          "value": "4 plants",
-          "label": "US & UK pilots"
-        },
         {
           "value": "GTC · CES",
           "label": "NVIDIA showcases"
@@ -307,16 +425,16 @@
       "home": true,
       "feature": true,
       "kicker": "Caterpillar · 2023",
-      "title": "ChatDocs: reading 7,000 suppliers' fine print",
-      "text": "Hybrid-RAG extraction over supplier contracts, quality certificates and risk reports, feeding the supply resiliency digital thread.",
+      "title": "Reading suppliers' fine print",
+      "text": "GenAI document processing with hybrid RAG over supplier contracts, quality certificates and risk reports, feeding the supply resiliency digital thread.",
       "impact": [
         {
-          "value": "$1M+",
-          "label": "Annual savings"
+          "value": "$10M+",
+          "label": "Realized savings a year"
         },
         {
           "value": "1,500+ h",
-          "label": "Hours returned"
+          "label": "Hours saved a year"
         }
       ],
       "tags": [
@@ -330,15 +448,27 @@
       "id": "work-resiliency",
       "kicker": "Caterpillar · 2023 – 2024",
       "title": "Supply resiliency digital thread",
-      "text": "Scenario planning and supplier risk across 1.5M parts and $20B of spend, with 110+ external signals on politics, regulation and markets.",
+      "text": "Led Caterpillar's enterprise-wide digital thread: 7,000 suppliers sending 1.5 million parts to 160 facilities, where we build 3,500 sales models and sell them to dealers in 192 countries. Scenario planning and supplier risk, with 110+ external signals on politics, regulation and markets.",
       "impact": [
+        {
+          "value": "7,000",
+          "label": "Suppliers"
+        },
         {
           "value": "1.5M",
           "label": "Parts"
         },
         {
-          "value": "$20B",
-          "label": "Spend in scope"
+          "value": "160",
+          "label": "Facilities"
+        },
+        {
+          "value": "192",
+          "label": "Countries"
+        },
+        {
+          "value": "2025",
+          "label": "Chairman's Enterprise Excellence Award"
         }
       ],
       "tags": [
@@ -351,7 +481,7 @@
       "id": "work-mining",
       "kicker": "Caterpillar · 2024 – 2025",
       "title": "One data language for an electric mine",
-      "text": "An OEM-agnostic platform linking battery trucks, chargers and energy systems, with natural-language dashboards for the world's largest miners.",
+      "text": "An OEM-agnostic platform linking battery trucks, chargers and energy systems, with natural-language dashboards for BHP, Rio Tinto, Vale, Fortescue and Anglo American.",
       "impact": [
         {
           "value": "10+",
@@ -397,8 +527,8 @@
       "text": "GLAMOUR graph representations, deep learning for fast-flow peptide synthesis and impurity prediction for drug manufacturing.",
       "impact": [
         {
-          "value": "2×",
-          "label": "Nature Chemistry"
+          "value": "15+",
+          "label": "Publications, Nature and ACS journals"
         },
         {
           "value": "10×",
@@ -435,34 +565,47 @@
       "text": "Digital-twin work featured in the keynote."
     },
     {
-      "year": "2025",
-      "title": "Chairman's Enterprise Excellence Award",
-      "text": "One project selected across Caterpillar, for supply resiliency."
-    },
-    {
-      "year": "2023",
-      "title": "Caterpillar CEO Award",
-      "text": "Top 1% of 120K+ employees, for GenAI in supply chain."
-    },
-    {
       "year": "2023",
       "title": "TEDxBoston",
       "text": "How AI can make rare diseases rarer."
     },
     {
-      "year": "2017",
-      "title": "Institute Gold Medal, IIT Roorkee",
-      "text": "Rank 1 of 110."
+      "year": "To date",
+      "title": "7 invention disclosures filed",
+      "text": "At Caterpillar."
     }
   ],
   "certifications": [
-    "Certified Supply Chain Professional (ASCM)",
-    "CFA Program Level I",
-    "CMA Part 1 (IMA)",
-    "AI Leadership: Strategy, Governance and Agentic Systems (Harvard Data Science Review)",
-    "NVIDIA: Observable, Scalable Multi-Agent Workflows"
+    "Chief AI Officer (Leadership Development Track), Harvard Data Science Initiative, 2026",
+    "Certified Management Accountant (CMA), IMA, 2025",
+    "Chartered Financial Analyst L1, 2026",
+    "Certified Supply Chain Professional (CSCP), ASCM, 2024",
+    "Building Observable and Scalable Multi-Agent Workflows for Asset Lifecycle Management, NVIDIA, 2026",
+    "Caterpillar Lean Leadership Training, 2023"
   ],
   "builds": [
+    {
+      "title": "Open-Weight Model Atlas",
+      "theme": "Open models",
+      "status": "Live",
+      "state": "live",
+      "updated": "2026-12-23",
+      "problem": "Every team that wants to run AI on its own hardware hits the same question early: which model?",
+      "text": "A monthly map of open models that run on a phone or laptop: 5,225 models and 16,965 quantized versions across 24 tasks at launch.",
+      "stack": [
+        "Open-weight models",
+        "Benchmarks",
+        "Model licensing"
+      ],
+      "url": "https://pikulsomesh.github.io/open-weight-model-atlas/",
+      "repo": "https://github.com/pikulsomesh/open-weight-model-atlas",
+      "links": [
+        {
+          "label": "Build notes",
+          "url": "/writing/open-weight-model-atlas/"
+        }
+      ]
+    },
     {
       "title": "Food Bank Spatial Twin",
       "theme": "Spatial AI",
@@ -634,6 +777,38 @@
           "url": "https://doi.org/10.2139/ssrn.5943635"
         }
       ]
+    }
+  ],
+  "awards": [
+    {
+      "year": "2026",
+      "title": "Caterpillar CEO Award",
+      "text": "For work on Modern Manufacturing. Second CEO Award."
+    },
+    {
+      "year": "2025",
+      "title": "Chairman's Enterprise Excellence Award",
+      "text": "For the supply resiliency digital thread. One project a year across Caterpillar."
+    },
+    {
+      "year": "2023",
+      "title": "Caterpillar CEO Award",
+      "text": "For AI and GenAI for supply chain contracts. Top 1% of 120K+ employees."
+    },
+    {
+      "year": "2017",
+      "title": "Institute Gold Medal, IIT Roorkee",
+      "text": "Rank 1 of 110. Institute Merit Award."
+    },
+    {
+      "year": "MIT",
+      "title": "MIT fellowships",
+      "text": "MIT-Takeda, MIT-MISTI and Leaders for Global Operations (full tuition waiver)."
+    },
+    {
+      "year": "Earlier",
+      "title": "Research fellowships",
+      "text": "OIST Japan (2017, top 30 worldwide); S.N. Bose Fellow at Harvard (2016, top 50 in India); EPFL (2015, top 20 worldwide); IIT Roorkee (2014, top 100 in India)."
     }
   ]
 }

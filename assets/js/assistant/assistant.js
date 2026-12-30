@@ -13,7 +13,7 @@ const SUGGESTIONS = [
   'Digital twins at Caterpillar',
   'How does he think about AI governance?',
   'GenAI that saved money',
-  'Nature Chemistry papers',
+  'Nature journal papers',
   'Startup experience',
   'Google Scholar',
 ];

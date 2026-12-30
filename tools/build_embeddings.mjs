@@ -41,6 +41,9 @@ function collectEntries() {
   profile.recognition.forEach((r, i) => entries.push({
     id: `recog-${i}`, kind: 'Recognition', title: r.title, url: '#recognition', text: `${r.year}. ${r.text}`,
   }));
+  profile.awards.forEach((r, i) => entries.push({
+    id: `award-${i}`, kind: 'Recognition', title: r.title, url: '#awards', text: `${r.year}. ${r.text}`,
+  }));
   playbook.principles.forEach((b, i) => entries.push({
     id: `principle-${i + 1}`, kind: 'Playbook', title: b.title, url: 'playbook/', text: b.text,
   }));

@@ -6,14 +6,14 @@
       "kind": "About",
       "title": "Who Somesh is",
       "url": "#top",
-      "text": "Somesh Mohapatra is an AI and analytics executive: Director of Analytics at Caterpillar leading data science, AI engineering and product management, with an MIT PhD in machine learning for materials and an MIT Sloan MBA in operations. A scientist, builder and operator who turns frontier AI research into running industrial systems."
+      "text": "Somesh Mohapatra is an AI and data leader: Director, Analytics at Caterpillar leading enterprise data strategy, an enterprise AI platform, rapid prototyping and manufacturing AI, with an MIT PhD in AI for Materials Science and Manufacturing and an MIT Sloan MBA in operations. A scientist, builder and operator."
     },
     {
       "id": "role-now",
       "kind": "About",
       "title": "Current role at Caterpillar",
       "url": "#trajectory",
-      "text": "Director of Analytics, Head of Data Science and Head of Product Management for Caterpillar's Modern Manufacturing digital platform. Accountable for a 100+ person organization, with nine direct reports, across the US and India."
+      "text": "Director, Analytics since June 2026: enterprise data strategy and context layer, an AI experience platform with on-premises models, a model router that uses cloud APIs as needed, and vector, graph and vectorless knowledge base, rapid prototyping, and data science and AI engineering for manufacturing. A leader of leaders for 120 people across the US and India, through 6 direct reports."
     },
     {
       "id": "location",
@@ -69,7 +69,7 @@
       "kind": "Expertise",
       "title": "Generative AI and RAG in the enterprise",
       "url": "work/#work-chatdocs",
-      "text": "Designed ChatDocs, an enterprise GenAI platform using large language models, hybrid retrieval-augmented generation and fine-tuning to extract terms from supplier contracts and quality certificates, saving over a million dollars a year."
+      "text": "Designed and led GenAI document processing using large language models, hybrid retrieval-augmented generation and fine-tuning to extract terms from supplier contracts and quality certificates, with realized savings of $10M+ a year and 1,500+ hours saved a year."
     },
     {
       "id": "tedx",
@@ -83,14 +83,14 @@
       "kind": "Education",
       "title": "Education: MIT PhD, MIT Sloan MBA, IIT Roorkee",
       "url": "resume/",
-      "text": "Studied at MIT (PhD in machine learning for molecular design), MIT Sloan (MBA, Leaders for Global Operations) and IIT Roorkee (B.Tech, Institute Gold Medalist, rank 1 of 110). University degrees and schooling."
+      "text": "Studied at MIT (PhD in AI for Materials Science and Manufacturing), MIT Sloan (MBA, Leaders for Global Operations) and IIT Roorkee (B.Tech, Institute Gold Medalist, rank 1 of 110). University degrees and schooling."
     },
     {
       "id": "scholar",
       "kind": "Link",
       "title": "Google Scholar profile",
       "url": "https://scholar.google.com/citations?user=xIx9ENcAAAAJ&hl=en",
-      "text": "Full publication list on Google Scholar; citation counts on the research page come from OpenAlex and refresh weekly. Nature Chemistry, ACS Central Science, Nature Machine Intelligence, JACS Au, Accounts of Materials Research."
+      "text": "Full publication list on Google Scholar; citation counts on the research page come from OpenAlex and refresh weekly. Nature journals and American Chemical Society (ACS) journals, JACS Au, Accounts of Materials Research."
     },
     {
       "id": "linkedin",
@@ -125,7 +125,14 @@
       "kind": "Credentials",
       "title": "Certifications",
       "url": "resume/#certifications",
-      "text": "Certified Supply Chain Professional (CSCP), CFA Level I, CMA Part 1, Harvard AI Leadership program, NVIDIA multi-agent workflows, Lean Six Sigma."
+      "text": "Chief AI Officer (Leadership Development Track) from the Harvard Data Science Initiative, Certified Management Accountant (CMA), Chartered Financial Analyst L1, Certified Supply Chain Professional (CSCP), NVIDIA multi-agent workflows, Caterpillar Lean Leadership Training."
+    },
+    {
+      "id": "patent",
+      "kind": "Credentials",
+      "title": "US patent",
+      "url": "research/#patents",
+      "text": "Does he have a patent? Yes: co-inventor, US Patent 12,806,277 (2026), on designing antisense oligonucleotide delivery peptides with interpretable machine learning."
     }
   ]
 }
