@@ -127,6 +127,12 @@
   "preprints": [
     {
       "year": 2026,
+      "venue": "Zenodo",
+      "title": "An explicit flip rule for the Big-3 pancake network",
+      "url": "https://doi.org/10.5281/zenodo.25805758"
+    },
+    {
+      "year": 2026,
       "venue": "SSRN",
       "title": "India Iceberg Index: Measuring AI Occupational Exposure Across 744 Districts",
       "url": "https://doi.org/10.2139/ssrn.5943635"
@@ -382,6 +388,12 @@
     },
     {
       "year": 2022,
+      "venue": "MIT",
+      "title": "PhD thesis defense: Designing Macromolecules Using Machine Learning and Simulations",
+      "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A6918649643396395008"
+    },
+    {
+      "year": 2022,
       "venue": "AI at UC Irvine speaker series",
       "title": "AI, drug discovery and the future of work"
     },
@@ -414,7 +426,7 @@
   "patents": [
     {
       "title": "Designing Antisense Oligonucleotide Delivery Peptides by Interpretable Machine Learning",
-      "number": "US 2025/0228954 A1 · provisional filed Jan 24, 2020",
+      "number": "US 12,806,277 (2026) · co-inventor · provisional filed Jan 24, 2020",
       "url": "https://patents.google.com/patent/US20250228954A1"
     }
   ],
@@ -426,7 +438,8 @@
     "Reviewer: NeurIPS Machine Learning for Molecules (2020)",
     "Reviewer: Representation Learning in Biology Conference (2021)",
     "Reviewer: MIT Machine Intelligence and Manufacturing Operations Symposium (2023)",
-    "Mentor to nine MIT students and interns, now at Google, Meta and top PhD programs"
+    "Mentor to nine MIT students and interns, now at Google, Meta and top PhD programs",
+    "MIT Educational Counselor (admissions interviewer), 2026 – now"
   ],
   "theses": [
     {
@@ -474,6 +487,20 @@
   ],
   "latest": [
     {
+      "date": "Dec 2026",
+      "kind": "Preprint",
+      "venue": "Zenodo",
+      "title": "An explicit flip rule for the Big-3 pancake network",
+      "url": "https://doi.org/10.5281/zenodo.25805758",
+      "text": "A short rule that says which flip to do next by looking only at the current stack, and visits every stack of 5 or more pancakes exactly once. The theorem is checked in the Lean proof assistant. A different proof of the conjecture was announced in October 2026 by the trureturing project.",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/pikulsomesh/big3-pancake"
+        }
+      ]
+    },
+    {
       "date": "Nov 2026",
       "kind": "Preprint",
       "venue": "arXiv",
@@ -488,24 +515,6 @@
         {
           "label": "Build notes",
           "url": "https://someshmohapatra.in/writing/foodbank-spatial-twin/"
-        }
-      ]
-    },
-    {
-      "date": "Oct 2026",
-      "kind": "Preprint",
-      "venue": "arXiv",
-      "title": "Simulating Infant Senses with Age-Tuned Networks",
-      "url": "https://arxiv.org/abs/2610.25377",
-      "text": "Brings together what newborns see, hear and feel over the first two years of life, and asks whether small neural networks tuned to a given age can turn those measurements into a quick, inspectable simulation of sensory perception. Part of the Baby Senses Lab.",
-      "links": [
-        {
-          "label": "Baby Senses Lab",
-          "url": "https://pikulsomesh.github.io/developmental-world-models/"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/pikulsomesh/developmental-world-models"
         }
       ]
     }

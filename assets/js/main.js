@@ -117,7 +117,7 @@ function workCard(w) {
   return `<article class="card work reveal${w.feature ? ' feature' : ''}" id="${esc(w.id)}"><span class="kicker mono">${esc(w.kicker)}</span>
     <h3>${w.href ? `<a href="${ROOT}${esc(w.href)}">${esc(w.title)}</a>` : esc(w.title)}</h3>
     <p>${esc(w.text)}</p>
-    <div class="impact">${w.impact.map((m) => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('')}</div>
+    ${w.impact.length ? `<div class="impact">${w.impact.map((m) => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('')}</div>` : ''}
     ${links ? `<div class="build-links">${links}</div>` : ''}</article>`;
 }
 function renderWork(p) {
