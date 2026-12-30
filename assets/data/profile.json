@@ -12,16 +12,16 @@
   "_comment_proof": "Hero proof strip. Where LinkedIn and the resume disagree, see the 'Claims to confirm' table in the discovery doc.",
   "proof": [
     {
-      "value": "120",
-      "label": "people, led through leaders, across the US and India"
-    },
-    {
       "value": "$10M+",
       "label": "realized savings a year from GenAI document processing"
     },
     {
       "value": "$15M",
       "label": "realized cost savings a year from predictive maintenance and Clear to Build"
+    },
+    {
+      "value": "120",
+      "label": "people, led through leaders, across the US and India"
     },
     {
       "value": "GTC DC · CES",
@@ -41,6 +41,8 @@
         "Automating data health checks and cleanup (completeness, consistency, conformance, accuracy and integrity) and setting up data governance: lineage, ownership, documentation and data dictionaries.",
         "Lead an AI experience platform designed for about 150,000 people, with locally hosted (on-premises) models, a model router that sends to cloud-hosted APIs as needed, and a knowledge base (vector database, graph database and vectorless index), with permission-based access to enterprise data.",
         "Take ideas from prototype to production: people get live access to data based on their entitlements, build the prototype in a sandbox container, share it for feedback, iterate there and release it as a container, with CI/CD pipelines taken care of.",
+        "AI quality: automated all testing with AI, from unit and regression tests to UI, UX and AI agent tests, with monitoring; token-use tracking and model routing, including local models.",
+        "Responsible AI: tiered risk levels with people in the loop, including human approval for finance, accounting and HR, working with compliance teams.",
         "Continue to lead data science and AI engineering for manufacturing, with digital twins from 3D scans in NVIDIA Omniverse at a major component facility of 2.54 million square feet.",
         "Teams span data engineering, data science, AI engineering, application development and operations."
       ],
@@ -167,7 +169,7 @@
     },
     {
       "id": "amgen",
-      "years": "2022",
+      "years": "May – Dec 2022",
       "tag": "scientist",
       "role": "AI/ML Research Fellow",
       "org": "Amgen · MIT LGO",
@@ -191,7 +193,7 @@
     },
     {
       "id": "mit",
-      "years": "2018 – 2022",
+      "years": "2018 – 2023",
       "tag": "scientist",
       "role": "PhD, AI for Materials Science and Manufacturing · MBA, Leaders for Global Operations",
       "org": "Massachusetts Institute of Technology",
@@ -217,7 +219,7 @@
     },
     {
       "id": "google",
-      "years": "2020",
+      "years": "May – Aug 2020",
       "tag": "scientist",
       "role": "Research Scientist, Google Accelerated Sciences",
       "org": "Google Research",
@@ -576,7 +578,7 @@
     }
   ],
   "certifications": [
-    "Chief AI Officer (Leadership Development Track), Harvard Data Science Initiative, 2026",
+    "Chief AI Officer Program (Leadership Development Track), Harvard Data Science Initiative, 2026",
     "Certified Management Accountant (CMA), IMA, 2025",
     "Chartered Financial Analyst L1, 2026",
     "Certified Supply Chain Professional (CSCP), ASCM, 2024",
@@ -591,7 +593,7 @@
       "state": "live",
       "updated": "2026-12-23",
       "problem": "Every team that wants to run AI on its own hardware hits the same question early: which model?",
-      "text": "A monthly map of open models that run on a phone or laptop: 5,225 models and 16,965 quantized versions across 24 tasks at launch.",
+      "text": "A map, updated daily, of open models that run on a phone or laptop: 5,225 models and 16,965 quantized versions across 24 tasks at launch.",
       "stack": [
         "Open-weight models",
         "Benchmarks",

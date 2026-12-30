@@ -51,6 +51,8 @@ He is based in the Dallas–Fort Worth area of Texas and works across the US, UK
 - Automating data health checks and cleanup (completeness, consistency, conformance, accuracy and integrity) and setting up data governance: lineage, ownership, documentation and data dictionaries.
 - Lead an AI experience platform designed for about 150,000 people, with locally hosted (on-premises) models, a model router that sends to cloud-hosted APIs as needed, and a knowledge base (vector database, graph database and vectorless index), with permission-based access to enterprise data.
 - Take ideas from prototype to production: people get live access to data based on their entitlements, build the prototype in a sandbox container, share it for feedback, iterate there and release it as a container, with CI/CD pipelines taken care of.
+- AI quality: automated all testing with AI, from unit and regression tests to UI, UX and AI agent tests, with monitoring; token-use tracking and model routing, including local models.
+- Responsible AI: tiered risk levels with people in the loop, including human approval for finance, accounting and HR, working with compliance teams.
 - Continue to lead data science and AI engineering for manufacturing, with digital twins from 3D scans in NVIDIA Omniverse at a major component facility of 2.54 million square feet.
 - Teams span data engineering, data science, AI engineering, application development and operations.
 - Outcomes: 120 (People, US and India); $30M (Annual budget)
@@ -97,7 +99,7 @@ He is based in the Dallas–Fort Worth area of Texas and works across the US, UK
 - Led 12 Purdue graduate students building predictive risk analytics over 110+ datasets for 180 countries.
 - Outcomes: $10M+ (Realized savings a year from GenAI document processing); CEO Award (2023, top 1% of 120K+ employees); Chairman's (Enterprise Excellence Award, 2025)
 
-### AI/ML Research Fellow · Amgen · MIT LGO (2022)
+### AI/ML Research Fellow · Amgen · MIT LGO (May – Dec 2022)
 
 - Selected for Amgen’s FUEL program, an MIT LGO partnership, at the $27B biotech company.
 - Built graph neural networks that predict reaction impurities in small-molecule drug synthesis, and an impurity propagation framework across multi-step routes, saving $25K+ and 120+ hours per synthesis step.
@@ -106,7 +108,7 @@ He is based in the Dallas–Fort Worth area of Texas and works across the US, UK
 - Presented at the Amgen Science Symposium and at NeurIPS 2022 (AI for Accelerated Materials Design workshop), with a preprint within four months; the work became my MIT Sloan thesis.
 - Outcomes: $120K+ (Saved per unknown identification); Weeks → hours (Structure elucidation time)
 
-### PhD, AI for Materials Science and Manufacturing · MBA, Leaders for Global Operations · Massachusetts Institute of Technology (2018 – 2022)
+### PhD, AI for Materials Science and Manufacturing · MBA, Leaders for Global Operations · Massachusetts Institute of Technology (2018 – 2023)
 
 - Advised by Prof. Rafael Gómez-Bombarelli. Thesis: Designing Macromolecules Using Machine Learning and Simulations.
 - Led 8+ projects with 30+ researchers across five labs at MIT and UIUC, and closed AI → synthesis → experiment loops that raised experimental throughput 10x.
@@ -117,7 +119,7 @@ He is based in the Dallas–Fort Worth area of Texas and works across the US, UK
 - Held MIT-Takeda, MIT-MISTI and Leaders for Global Operations fellowships.
 - Outcomes: 15+ (Publications, incl. Nature journals and ACS journals); 1 (US patent, co-inventor: 12,806,277 (2026))
 
-### Research Scientist, Google Accelerated Sciences · Google Research (2020)
+### Research Scientist, Google Accelerated Sciences · Google Research (May – Aug 2020)
 
 - Built ML models for CRISPRi guide RNA design across all 20,000 human genes, beating the prior state of the art by 20%+.
 - Co-developed tooling for automated model building, hyperparameter tuning, architecture search and feature attribution.
@@ -209,12 +211,12 @@ GLAMOUR graph representations, deep learning for fast-flow peptide synthesis and
 ## Education
 
 - PhD, AI for Materials Science and Manufacturing, Massachusetts Institute of Technology (2018 – 2022). Advisor: Prof. Rafael Gómez-Bombarelli.
-- MBA, Leaders for Global Operations (dual degree), MIT Sloan School of Management (2021 – 2022).
+- MBA, Leaders for Global Operations (dual degree), MIT Sloan School of Management (2021 – 2023).
 - B.Tech, Indian Institute of Technology Roorkee (2014 – 2017). Institute Gold Medal, rank 1 of 110.
 
 ## Certifications
 
-- Chief AI Officer (Leadership Development Track), Harvard Data Science Initiative, 2026
+- Chief AI Officer Program (Leadership Development Track), Harvard Data Science Initiative, 2026
 - Certified Management Accountant (CMA), IMA, 2025
 - Chartered Financial Analyst L1, 2026
 - Certified Supply Chain Professional (CSCP), ASCM, 2024
@@ -227,6 +229,7 @@ OpenAlex (Dec 2026): 753 citations, h-index 13.
 
 ### Peer-reviewed papers
 
+- Governance Radar: Continuous, Standards-Aligned Monitoring of Startups and Agentic AI Features in the Era of 'Vibe Coding'. AAAI 2026 Workshop on AI Governance (accepted, non-archival), 2026.
 - Design of Cytotoxic T Cell Epitopes by Machine Learning of Human Degrons. ACS Central Science, 2024. https://doi.org/10.1021/acscentsci.3c01544
 - DISPEL: Database for Ascertaining the Best Medicinal Plants to Cure Human Diseases. Database, 2023. https://doi.org/10.1093/database/baad073
 - A Model Ensemble Approach Enables Data-Driven Property Prediction for Chemically Deconstructable Thermosets in the Low-Data Regime. ACS Central Science, 2023. https://doi.org/10.1021/acscentsci.3c00502
@@ -289,7 +292,7 @@ OpenAlex (Dec 2026): 753 citations, h-index 13.
 
 ## Recent builds
 
-- Open-Weight Model Atlas (Open models; Live): Every team that wants to run AI on its own hardware hits the same question early: which model? A monthly map of open models that run on a phone or laptop: 5,225 models and 16,965 quantized versions across 24 tasks at launch. Stack: Open-weight models, Benchmarks, Model licensing. https://pikulsomesh.github.io/open-weight-model-atlas/
+- Open-Weight Model Atlas (Open models; Live): Every team that wants to run AI on its own hardware hits the same question early: which model? A map, updated daily, of open models that run on a phone or laptop: 5,225 models and 16,965 quantized versions across 24 tasks at launch. Stack: Open-weight models, Benchmarks, Model licensing. https://pikulsomesh.github.io/open-weight-model-atlas/
 - Food Bank Spatial Twin (Spatial AI; Live · paper on arXiv): Digital twins usually start from CAD drawings and laser scans, which puts them out of reach for most non-profits. Is a public video tour enough to start one? Frames of a public news tour of a food bank become Gaussian-splat captures through a world model, a scripted Blender model fills in the parts the video never showed, and OpenUSD ties both to operations data served from a serverless AWS backend. The twin runs in the browser and in NVIDIA Omniverse on EC2 GPUs. Built in seven days for about $1.54 of compute, with a reference architecture mapped to AWS, Azure and Google Cloud and real sensors priced at about $12 a month to run. Stack: World model API, 3D Gaussian splatting, Blender, OpenUSD, AWS SAM + Lambda, Omniverse on EC2, three.js. https://pikulsomesh.github.io/foodbank-spatial-twin/
 - Michelin Kitchen Twin (Digital twin; Live): Factory planning ideas like MRP, routings and OEE are hard to show with plant data nobody can share. A famous kitchen makes them visible to anyone. A 3D twin of The French Laundry's three-star kitchen running a full tasting-menu service. Covers are the build plan, 53 recipes are bills of materials and routings, and a discrete-event simulation plays out tickets, stations and bottlenecks minute by minute. Parallel coding agents built the product, data, simulation and 3D layers. Stack: three.js, Discrete-event simulation, MRP and BOMs, OpenUSD export, Coding agents. https://pikulsomesh.github.io/michelin-kitchen-twin/
 - Baby Senses Lab (World models; Live · paper on arXiv): AI world models train on adult-quality data from day one. Infants start with blurry, muffled input and still learn fast. What does that staging buy a model? One world model per sense (vision, hearing, touch, body position), each fed through an age-tuned filter and grown as it trains, then fused. The public site lets parents see and hear like a baby of any age; researchers get the findings, papers and code. Stack: PyTorch, World models, Network growth, Multisensory fusion. https://pikulsomesh.github.io/developmental-world-models/
