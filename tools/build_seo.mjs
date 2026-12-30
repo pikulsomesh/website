@@ -217,7 +217,7 @@ const BLOCKS = {
   },
   'research/index.html': {
     latest: () => rows((pubs.latest || []).map((p) => `<article class="card latest-pub"><span class="kicker mono">${esc(p.kind)} · ${esc(p.venue)} · ${esc(p.date)}</span><h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3><p>${esc(p.text)}</p><div class="build-links"><a href="${esc(p.url)}" target="_blank" rel="noopener">Read the paper ↗</a>${(p.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div></article>`)),
-    pubs: () => rows(pubs.papers.map((p) => pubRow(p, 'Journal'))),
+    pubs: () => rows(pubs.papers.map((p) => pubRow(p, p.kind || 'Journal'))),
     talks: () => rows(pubs.talks.map((t) => `<li class="pub"><span class="yr">${esc(t.year)}</span><div><b>${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>` : esc(t.title)}</b><span>Invited</span></div><span class="venue">${esc(t.venue)}</span></li>`)),
     patents: () => rows(pubs.patents.map((p) => `<li class="pub"><span class="yr">Patent</span><div><b><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></b><span>${esc(p.number)}</span></div><span class="venue">USPTO</span></li>`)),
   },
@@ -339,7 +339,7 @@ ${profile.recognition.map((r) => `- ${r.year}: ${r.title}. ${r.text}`).join('\n'
 ## Education
 
 - PhD, AI for Materials Science and Manufacturing, Massachusetts Institute of Technology (2018 – 2022). Advisor: Prof. Rafael Gómez-Bombarelli.
-- MBA, Leaders for Global Operations (dual degree), MIT Sloan School of Management (2021 – 2022).
+- MBA, Leaders for Global Operations (dual degree), MIT Sloan School of Management (2021 – 2023).
 - B.Tech, Indian Institute of Technology Roorkee (2014 – 2017). Institute Gold Medal, rank 1 of 110.
 
 ## Certifications

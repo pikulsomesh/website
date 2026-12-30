@@ -9,6 +9,12 @@
   },
   "papers": [
     {
+      "year": 2026,
+      "venue": "AAAI 2026 Workshop on AI Governance (accepted, non-archival)",
+      "kind": "Workshop paper",
+      "title": "Governance Radar: Continuous, Standards-Aligned Monitoring of Startups and Agentic AI Features in the Era of 'Vibe Coding'"
+    },
+    {
       "year": 2024,
       "venue": "ACS Central Science",
       "title": "Design of Cytotoxic T Cell Epitopes by Machine Learning of Human Degrons",
@@ -431,6 +437,7 @@
     }
   ],
   "service": [
+    "Reviewer: AAAI 2026 Workshop on AI Governance (2025)",
     "Reviewer: ICML Workshop on Computational Biology (2023, 2024)",
     "Reviewer: NeurIPS AI for Drug Discovery, AI for Science and Generative Biology workshops (2023)",
     "Reviewer: NeurIPS AI4Molecules and ML for Health workshops (2022)",
