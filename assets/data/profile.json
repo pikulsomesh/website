@@ -65,7 +65,7 @@
         "Built the entire team of about 90 across the US and India, a greenfield effort for the Modern Manufacturing Digital Platform, including full-time employees and contractors.",
         "Team of data scientists, AI/ML engineers, GenAI specialists, data engineers, application and simulation developers, and product managers.",
         "Launched predictive maintenance at Lafayette (about 50 users, $12M a year in realized cost savings) and Clear to Build at Sanford for supply chain and material planners (30 to 40 users, $3M a year in realized cost savings), with 30+ reusable data objects and 15+ reusable agents available through agent-to-agent (A2A) protocols and APIs for use anywhere.",
-        "With the team, architected a conversational assistant over a 3D digital twin on CUDA-accelerated NVIDIA AI Factory, Omniverse and NeMo agents.",
+        "Architected a conversational assistant over a 3D digital twin on CUDA-accelerated NVIDIA AI Factory, Omniverse and NeMo agents.",
         "Accountable for deployment of digital capabilities across four manufacturing facilities (Sanford, Decatur, Peterborough, Lafayette).",
         "Designed a 5-year deployment strategy for 50+ manufacturing capabilities across 160+ global facilities, and designed and built the accounting plan around it.",
         "Work featured in Jensen Huang’s keynote at NVIDIA GTC DC 2025; presented manufacturing digital twins and AI-powered assistants at CES 2026.",
@@ -402,7 +402,7 @@
       "feature": true,
       "kicker": "Caterpillar · since 2025",
       "title": "A factory you can ask questions",
-      "text": "With the team, architected conversational AI over a 3D digital twin of the plant, so planners and maintenance leads can ask about constraints, inventory and schedules in plain language.",
+      "text": "Architected conversational AI over a 3D digital twin of the plant, so planners and maintenance leads can ask about constraints, inventory and schedules in plain language.",
       "impact": [
         {
           "value": "GTC · CES",
