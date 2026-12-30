@@ -16,7 +16,7 @@ He leads the enterprise data context layer, an enterprise AI experience platform
 
 ### How large are the teams and programs Somesh Mohapatra has led?
 
-120 people today, as a leader of leaders, with an AI platform that is designed for about 150,000 people. Earlier: a team of about 90 that he built in India for the manufacturing digital platform, including full-time employees and contractors, and a 30-person team at his startup.
+120 people today, as a leader of leaders, with an AI platform that is designed for about 150,000 people. Earlier: a team of about 90 that he built across the US and India for the manufacturing digital platform, including full-time employees and contractors, and a 30-person team at his startup.
 
 ### Where did Somesh Mohapatra study?
 
@@ -57,7 +57,7 @@ He is based in the Dallas–Fort Worth area of Texas and works across the US, UK
 
 ### Senior Manager, Analytics · Head of Data Science & Product Management · Caterpillar Inc. (2025 – 2026)
 
-- Built the entire team of about 90 in India, a greenfield effort for the Modern Manufacturing Digital Platform, including full-time employees and contractors.
+- Built the entire team of about 90 across the US and India, a greenfield effort for the Modern Manufacturing Digital Platform, including full-time employees and contractors.
 - Team of data scientists, AI/ML engineers, GenAI specialists, data engineers, application and simulation developers, and product managers.
 - Launched predictive maintenance at Lafayette (about 50 users, $12M a year in realized cost savings) and Clear to Build at Sanford for supply chain and material planners (30 to 40 users, $3M a year in realized cost savings), with 30+ reusable data objects and 15+ reusable agents available through agent-to-agent (A2A) protocols and APIs for use anywhere.
 - With the team, architected a conversational assistant over a 3D digital twin on CUDA-accelerated NVIDIA AI Factory, Omniverse and NeMo agents.
