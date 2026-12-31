@@ -69,7 +69,7 @@ He is based in the Dallas–Fort Worth area of Texas and works across the US, UK
 - Filed 7 invention disclosures, including in predictive maintenance and supply chain.
 - Outcomes: CEO Award (2026, for work on Modern Manufacturing); GTC · CES (Work shown at NVIDIA GTC DC 2025 and CES 2026); 4 plants (Digital capability deployment, US and UK)
 
-### Chief of Staff to SVP and Division CFO, Resource Industries · Caterpillar Resource Industries ($15B segment) (Jan – Jul 2025)
+### Chief of Staff to SVP and Division CFO, Resource Industries · Caterpillar Resource Industries ($15B segment) (2025)
 
 - Ran strategy for the segment as chief of staff to the senior vice president, with direct exposure to C-suite decisions.
 - Led the enterprise strategy workstream for sustainable mining, reporting into the Group President's office.
@@ -99,7 +99,7 @@ He is based in the Dallas–Fort Worth area of Texas and works across the US, UK
 - Led 12 Purdue graduate students building predictive risk analytics over 110+ datasets for 180 countries.
 - Outcomes: $10M+ (Realized savings a year from GenAI document processing); CEO Award (2023, top 1% of 120K+ employees); Chairman's (Enterprise Excellence Award, 2025)
 
-### AI/ML Research Fellow · Amgen · MIT LGO (May – Dec 2022)
+### AI/ML Research Fellow · Amgen · MIT LGO (2022)
 
 - Selected for Amgen’s FUEL program, an MIT LGO partnership, at the $27B biotech company.
 - Built graph neural networks that predict reaction impurities in small-molecule drug synthesis, and an impurity propagation framework across multi-step routes, saving $25K+ and 120+ hours per synthesis step.
@@ -119,7 +119,7 @@ He is based in the Dallas–Fort Worth area of Texas and works across the US, UK
 - Held MIT-Takeda, MIT-MISTI and Leaders for Global Operations fellowships.
 - Outcomes: 15+ (Publications, incl. Nature journals and ACS journals); 1 (US patent, co-inventor: 12,806,277 (2026))
 
-### Research Scientist, Google Accelerated Sciences · Google Research (May – Aug 2020)
+### Research Scientist, Google Accelerated Sciences · Google Research (2020)
 
 - Built ML models for CRISPRi guide RNA design across all 20,000 human genes, beating the prior state of the art by 20%+.
 - Co-developed tooling for automated model building, hyperparameter tuning, architecture search and feature attribution.
