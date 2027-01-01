@@ -225,7 +225,7 @@ GLAMOUR graph representations, deep learning for fast-flow peptide synthesis and
 
 ## Research
 
-OpenAlex (Dec 2026): 753 citations, h-index 13.
+Google Scholar (Jan 2027): 766 citations, h-index 13.
 
 ### Peer-reviewed papers
 

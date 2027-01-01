@@ -4,9 +4,11 @@
 //   node tools/sync_openalex.mjs          # update publications.json and site.json
 //   node tools/sync_openalex.mjs --dry    # print what would change, write nothing
 //
-// OpenAlex is the only source for the numbers on the site (total citations,
-// h-index, i10-index and per-paper counts), so they never mix with Google
-// Scholar's. A paper on the site that OpenAlex does not have shows no count.
+// OpenAlex is the fallback source for citation numbers; Google Scholar is the
+// main one. This stores OpenAlex's reading (total, h-index, i10-index and
+// per-paper counts) and the site shows the higher of the two sources, so a
+// lower OpenAlex number never replaces a higher Scholar one (see
+// tools/lib/citations.mjs).
 //
 // Works OpenAlex credits to Somesh that the site does not list yet are added
 // automatically (journal articles to papers, preprints to preprints, and so
@@ -20,6 +22,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { setReading, recompute, stampSite } from './lib/citations.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'assets/data');
@@ -80,19 +83,17 @@ const SITE = path.join(DATA, 'site.json');
 const site = JSON.parse(fs.readFileSync(SITE, 'utf8'));
 
 // Refuse a reply that looks broken rather than wipe counts off the site.
-const prev = pubs.stats.source === 'OpenAlex' ? Number(pubs.stats.citations) : 0;
+const prev = pubs.stats.bySource?.openalex?.citations ?? (pubs.stats.source === 'OpenAlex' ? Number(pubs.stats.citations) : 0);
 if (works.length < 20 || !author.summary_stats || author.cited_by_count < prev * 0.8) {
   throw new Error(`OpenAlex reply looks incomplete (${works.length} works, ${author.cited_by_count} citations, site has ${prev}); nothing changed`);
 }
 
 const report = { source: 'OpenAlex', author: author.id, statsChanged: false, citesChanged: [], unmatchedOnSite: [], added: [] };
 
-const asOf = new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-const stats = { citations: String(author.cited_by_count), hIndex: author.summary_stats.h_index, i10: author.summary_stats.i10_index, asOf, source: 'OpenAlex' };
-if (['citations', 'hIndex', 'i10', 'source'].some((k) => String(pubs.stats[k]) !== String(stats[k]))) {
-  report.statsChanged = { from: { ...pubs.stats }, to: stats };
-}
-pubs.stats = stats;
+const reading = { citations: author.cited_by_count, hIndex: author.summary_stats.h_index, i10: author.summary_stats.i10_index, date: today };
+const before = { ...pubs.stats, bySource: undefined };
+const shownCites = new Map(); // listed item -> count shown before this run
+const perPaper = new Map(); // listed item -> OpenAlex count
 
 // Match each listed item to one OpenAlex record: DOI first, then title
 // (highest count wins when a paper has several records, e.g. preprint copies).
@@ -102,15 +103,13 @@ for (const list of LISTS) {
     const doi = doiOf(p.url);
     const hit = (doi && works.find((w) => w.doi && w.doi.toLowerCase().endsWith(doi)))
       || works.filter((w) => sameTitle(w.title, p.title)).sort((a, b) => b.cited_by_count - a.cited_by_count)[0];
+    shownCites.set(p, p.cites ?? 0);
     if (!hit) {
-      if (p.cites) report.unmatchedOnSite.push({ title: p.title, droppedCount: p.cites });
-      delete p.cites;
+      if (p.citesBy?.openalex) report.unmatchedOnSite.push({ title: p.title, droppedOpenAlexCount: p.citesBy.openalex });
       continue;
     }
     used.add(hit.id);
-    const next = hit.cited_by_count || undefined;
-    if ((p.cites || undefined) !== next) report.citesChanged.push({ title: p.title, from: p.cites ?? 0, to: next ?? 0 });
-    if (next) p.cites = next; else delete p.cites;
+    if (hit.cited_by_count) perPaper.set(p, hit.cited_by_count);
   }
 }
 
@@ -141,16 +140,28 @@ for (const w of found) {
   const at = pubs[list].findIndex((p) => (p.year || 0) <= entry.year);
   pubs[list].splice(at < 0 ? pubs[list].length : at, 0, entry);
   listedTitles.push(entry.title);
+  if (w.cited_by_count) perPaper.set(entry, w.cited_by_count);
   report.added.push({ list, title: entry.title, year: entry.year, venue: entry.venue, url: entry.url });
 }
 
-console.error(`OpenAlex: read ${works.length} works; ${author.cited_by_count} citations, h-index ${stats.hIndex}`);
+// Store this reading, then show the higher of OpenAlex and Scholar.
+setReading(pubs, 'openalex', reading, perPaper);
+const shownDate = recompute(pubs);
+const stats = { ...pubs.stats, bySource: undefined };
+if (['citations', 'hIndex', 'i10', 'source'].some((k) => String(before[k]) !== String(stats[k]))) {
+  report.statsChanged = { from: before, to: stats };
+}
+for (const [p, was] of shownCites) {
+  if ((p.cites ?? 0) !== was) report.citesChanged.push({ title: p.title, from: was, to: p.cites ?? 0 });
+}
+report.openalex = reading;
+
+console.error(`OpenAlex: read ${works.length} works; ${author.cited_by_count} citations, h-index ${reading.hIndex}; site shows ${stats.citations} (${stats.source})`);
 const changed = report.statsChanged || report.citesChanged.length || report.unmatchedOnSite.length || report.added.length;
-pubs._comment = (pubs._comment || '').replace("'cites' = Google Scholar count", "'cites' = OpenAlex count, refreshed weekly by tools/sync_openalex.mjs");
+pubs._comment = (pubs._comment || '').replace("'cites' = OpenAlex count, refreshed weekly by tools/sync_openalex.mjs", "'cites' = higher of Google Scholar and OpenAlex ('citesBy' keeps each source's count; see tools/lib/citations.mjs)");
 writeJSON('publications.json', pubs);
-site.citations = today;
+stampSite(site, shownDate);
 if (changed) site.updated = today;
-delete site.scholar;
 if (!DRY) fs.writeFileSync(SITE, `${JSON.stringify(site, null, 2)}\n`);
 
 console.log(JSON.stringify(report));

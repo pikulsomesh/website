@@ -1,4 +1,7 @@
 # Weekly citation refresh from OpenAlex (tools/sync_openalex.mjs).
+# OpenAlex is the fallback source: Google Scholar is the main one, read by the
+# Monday site refresh. The site always shows the higher of the two, so this
+# never lowers a Scholar number (tools/lib/citations.mjs).
 # Updates the numbers on the research page, rebuilds the static SEO files,
 # runs the site check and commits to main only when something changed.
 # Works OpenAlex credits to Somesh that the site does not list yet are added

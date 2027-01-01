@@ -7,10 +7,12 @@
 //
 // Add --dry to print what would change without writing.
 //
-// Google Scholar: parses the public profile page only to spot papers the site
-// does not list yet; it never changes counts. Citation numbers come from
-// OpenAlex (tools/sync_openalex.mjs, run weekly by GitHub Actions). If Scholar
-// blocks the request (captcha), Semantic Scholar is used for the same check.
+// Google Scholar: reads the public profile page with curl to spot papers the
+// site does not list yet, and stores its citation numbers; the site shows the
+// higher of Scholar and OpenAlex (tools/lib/citations.mjs). The Monday refresh
+// reads Scholar through Chrome first (tools/apply_scholar.mjs); this curl read
+// is the second try. If Scholar blocks the request (captcha), Semantic Scholar
+// is used for the new-papers check and the counts stay as they are.
 //
 // LinkedIn: there is no way to list a profile's posts without signing in, so
 // new posts come from links. Paste post URLs, one per line, into
@@ -28,6 +30,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { parseScholar, applyScholar, stampSite } from './lib/citations.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'assets/data');
@@ -73,24 +76,10 @@ function sameTitle(a, b) {
 
 // ---------- Google Scholar ----------
 
-function parseScholar(html) {
-  const std = [...html.matchAll(/<td class="gsc_rsb_std">(\d+)<\/td>/g)].map((m) => Number(m[1]));
-  if (std.length < 6) return null;
-  const rows = [...html.matchAll(/<tr class="gsc_a_tr">([\s\S]*?)<\/tr>/g)].map(([, r]) => {
-    const title = strip((r.match(/class="gsc_a_at"[^>]*>([\s\S]*?)<\/a>/) || [])[1] || '');
-    const grays = [...r.matchAll(/<div class="gs_gray">([\s\S]*?)<\/div>/g)].map((m) => strip(m[1]));
-    const cites = Number(strip((r.match(/class="gsc_a_ac[^"]*"[^>]*>([\s\S]*?)<\/a>/) || [])[1] || '')) || 0;
-    const year = Number(strip((r.match(/class="gsc_a_h gsc_a_hc[^"]*"[^>]*>([\s\S]*?)<\/span>/) || [])[1] || '')) || null;
-    const link = unescape((r.match(/href="(\/citations\?view_op=view_citation[^"]+)"/) || [])[1] || '');
-    return { title, authors: grays[0] || '', venue: (grays[1] || '').replace(/,\s*\d{4}$/, ''), year, cites, link: link && `https://scholar.google.com${link}` };
-  }).filter((r) => r.title);
-  return { citations: std[0], hIndex: std[2], i10: std[4], rows };
-}
-
 async function scholar() {
   const pubs = read('publications.json');
   const listed = ['papers', 'preprints', 'chapters', 'patents', 'theses', 'other'].flatMap((k) => (pubs[k] || []).map((p) => ({ list: k, p })));
-  const out = { source: 'Google Scholar (new papers only; counts come from OpenAlex)', newOnScholar: [] };
+  const out = { source: 'Google Scholar', newOnScholar: [] };
   // Scholar items left off the site on purpose (thesis, reviews, other authors' merges).
   const ignored = fs.existsSync(IGNORE) ? fs.readFileSync(IGNORE, 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')) : [];
   const isIgnored = (t) => ignored.some((i) => sameTitle(i, t));
@@ -103,9 +92,16 @@ async function scholar() {
   } catch (e) { out.blocked = e.message; }
 
   if (page) {
-    // Counts on the site come from OpenAlex (tools/sync_openalex.mjs); Scholar
-    // is only read here to spot papers the site does not list yet.
     out.scholarStats = { citations: page.citations, hIndex: page.hIndex, i10: page.i10 };
+    // Store Scholar's numbers; the site shows the higher of Scholar and OpenAlex.
+    try {
+      const before = JSON.stringify([pubs.stats.citations, pubs.stats.hIndex, pubs.stats.i10, pubs.stats.source]);
+      const date = applyScholar(pubs, page, today);
+      stampSite(site, date);
+      out.shown = { citations: pubs.stats.citations, hIndex: pubs.stats.hIndex, i10: pubs.stats.i10, source: pubs.stats.source };
+      if (JSON.stringify([pubs.stats.citations, pubs.stats.hIndex, pubs.stats.i10, pubs.stats.source]) !== before) changed = true;
+      write('publications.json', pubs, 2);
+    } catch (e) { out.countsError = e.message; }
     for (const row of page.rows) {
       if (!listed.some(({ p }) => sameTitle(p.title, row.title)) && !isIgnored(row.title)) out.newOnScholar.push(row);
     }
