@@ -271,7 +271,7 @@ This is his personal site. Every page is static HTML; the content also lives in 
 - [Work](${SITE}work/): programs at Caterpillar with their business outcomes, open-source builds, and research
 - [Playbook](${SITE}playbook/): a complete point of view on running data and AI in an enterprise, in ${playbook.chapters.length} chapters
 ${playbook.chapters.map((c) => `  - [${c.num}. ${c.title}](${SITE}${chapterPath(c)}): ${c.lead}`).join('\n')}
-- [Research](${SITE}research/): 15+ publications, preprints, talks and a US patent
+- [Research](${SITE}research/): 30+ publications, preprints, talks and a US patent
 ${longform.series.filter((s) => s.published).map((s) => `- [${s.title}](${SITE}${s.path}): ${SERIES_NAME}, a build series in ${s.planned} parts. ${s.description}`).join('\n')}${longform.pages.some((p) => p.kind === 'series') ? '\n' : ''}- [Writing](${SITE}writing/): long-form build notes and essays, plus ${posts.length} essays published on LinkedIn on models and inference, agents and software, physical AI and AI at work, most in the Lab Series, The Human Loop and Digital Iron series
 - [Resume](${SITE}resume/): experience, education, certifications and FAQ
 ${buildNotesTxt()}

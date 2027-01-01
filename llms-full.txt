@@ -24,7 +24,7 @@ He earned a PhD in AI for Materials Science and Manufacturing at MIT, advised by
 
 ### What is Somesh Mohapatra's research about?
 
-His research applies machine learning to molecules, materials and manufacturing: graph representations of macromolecules (GLAMOUR), deep learning for peptide design and fast-flow peptide synthesis, and reaction impurity prediction for drug manufacturing. He has 15+ publications, including Nature journals and American Chemical Society (ACS) journals, with work in top AI conferences such as NeurIPS, ICML and ICLR (including workshops). He is a co-inventor on US Patent 12,806,277 (2026).
+His research applies machine learning to molecules, materials and manufacturing: graph representations of macromolecules (GLAMOUR), deep learning for peptide design and fast-flow peptide synthesis, and reaction impurity prediction for drug manufacturing. He has 30+ publications, including Nature journals and American Chemical Society (ACS) journals, with work in top AI conferences such as NeurIPS, ICML and ICLR (including workshops). He is a co-inventor on US Patent 12,806,277 (2026).
 
 ### How does Somesh Mohapatra approach enterprise AI?
 
@@ -117,7 +117,7 @@ He is based in the Dallas–Fort Worth area of Texas and works across the US, UK
 - Mentored nine students, who went on to Google, Meta and top PhD programs.
 - TEDxBoston speaker on how AI can make rare diseases rarer, with a Google seminar and 10+ conference presentations.
 - Held MIT-Takeda, MIT-MISTI and Leaders for Global Operations fellowships.
-- Outcomes: 15+ (Publications, incl. Nature journals and ACS journals); 1 (US patent, co-inventor: 12,806,277 (2026))
+- Outcomes: 30+ (Publications, incl. Nature journals and ACS journals); 1 (US patent, co-inventor: 12,806,277 (2026))
 
 ### Research Scientist, Google Accelerated Sciences · Google Research (2020)
 
@@ -182,7 +182,7 @@ TAM/SAM with AI-driven adoption curves by propulsion type, used to steer product
 
 ### AI that designs molecules, then makes them (MIT · Google · Amgen)
 
-GLAMOUR graph representations, deep learning for fast-flow peptide synthesis and impurity prediction for drug manufacturing. Impact: 15+ Publications, Nature and ACS journals; 10× Lab throughput.
+GLAMOUR graph representations, deep learning for fast-flow peptide synthesis and impurity prediction for drug manufacturing. Impact: 30+ Publications, Nature and ACS journals; 10× Lab throughput.
 
 ## Capabilities
 
