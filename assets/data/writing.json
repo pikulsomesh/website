@@ -2,6 +2,22 @@
   {
     "series": null,
     "vol": null,
+    "title": "How many flips does it take to sort a stack of pancakes?",
+    "date": "2027-01-01",
+    "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7544852212238368768",
+    "excerpt": "How many flips does it take to sort a stack of pancakes? Take a stack of pancakes, all of different sizes. The only move is to slide a spatula under one of them and flip everything above it. In 1979, Bill Gates and Christos Papadimitriou then at…",
+    "tags": [
+      "combinatorics",
+      "graphtheory",
+      "leanprover",
+      "mathematics",
+      "pancakesorting"
+    ],
+    "theme": "Models & inference"
+  },
+  {
+    "series": null,
+    "vol": null,
     "title": "Three flips through every stack of pancakes",
     "date": "2026-12-30",
     "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7544130615764267008",
