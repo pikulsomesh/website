@@ -205,6 +205,12 @@
   ],
   "preprints": [
     {
+      "year": 2027,
+      "venue": "Zenodo",
+      "title": "Pancake sorting with fewer than 4n/3 flips",
+      "url": "https://doi.org/10.5281/zenodo.25875757"
+    },
+    {
       "year": 2026,
       "venue": "Zenodo",
       "title": "An explicit flip rule for the Big-3 pancake network",
@@ -605,6 +611,20 @@
   ],
   "latest": [
     {
+      "date": "Jan 2027",
+      "kind": "Preprint",
+      "venue": "Zenodo",
+      "title": "Pancake sorting with fewer than 4n/3 flips",
+      "url": "https://doi.org/10.5281/zenodo.25875757",
+      "text": "A proof that slightly fewer than 4n/3 flips, plus a constant, are enough to sort every stack of n pancakes. The saving is extremely small and its size has not been computed. All theorems are checked in the Lean proof assistant.",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/pikulsomesh/big3-pancake/tree/1a0affd70faf8900f3aeb7afa2d7515069800cac/pancake-bounds"
+        }
+      ]
+    },
+    {
       "date": "Dec 2026",
       "kind": "Preprint",
       "venue": "Zenodo",
@@ -615,24 +635,6 @@
         {
           "label": "Code",
           "url": "https://github.com/pikulsomesh/big3-pancake"
-        }
-      ]
-    },
-    {
-      "date": "Nov 2026",
-      "kind": "Preprint",
-      "venue": "arXiv",
-      "title": "From Video to Digital Twin: An Exploratory Study of World Models and Gaussian Splatting on In-the-Wild Video",
-      "url": "https://arxiv.org/abs/2611.10013",
-      "text": "Tests whether a single public walkthrough video, run through a world model and Gaussian splatting, is enough to start a usable digital twin of a real facility, with no CAD drawings, laser scans or site visit. Part of the Food Bank Spatial Twin.",
-      "links": [
-        {
-          "label": "Food Bank Spatial Twin",
-          "url": "https://pikulsomesh.github.io/foodbank-spatial-twin/"
-        },
-        {
-          "label": "Build notes",
-          "url": "https://someshmohapatra.in/writing/foodbank-spatial-twin/"
         }
       ]
     }

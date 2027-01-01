@@ -249,6 +249,7 @@ Google Scholar (Jan 2027): 766 citations, h-index 13.
 
 ### Preprints
 
+- Pancake sorting with fewer than 4n/3 flips. Zenodo, 2027. https://doi.org/10.5281/zenodo.25875757
 - An explicit flip rule for the Big-3 pancake network. Zenodo, 2026. https://doi.org/10.5281/zenodo.25805758
 - India Iceberg Index: Measuring AI Occupational Exposure Across 744 Districts. SSRN, 2026. https://doi.org/10.2139/ssrn.5943635
 - From Video to Digital Twin: An Exploratory Study of World Models and Gaussian Splatting on In-the-Wild Video. arXiv · cs.CV, 2026. https://arxiv.org/abs/2611.10013
@@ -1714,6 +1715,7 @@ None of this is new. Interfaces before implementation, clear ownership and conti
 
 ## Writing on LinkedIn
 
+- 2027-01-01 · Models & inference: How many flips does it take to sort a stack of pancakes?. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7544852212238368768
 - 2026-12-30 · Models & inference: Three flips through every stack of pancakes. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7544130615764267008
 - 2026-12-14 · Models & inference: An atlas of open-weight models you can run on your own laptop. https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7538080793982685184
 - 2026-12-10 · AI & work: Ed Rapp and leadership. https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7536634721263312896
